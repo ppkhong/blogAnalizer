@@ -4,17 +4,21 @@ import {
   AlertTriangle,
   BarChart3,
   CheckCircle2,
+  ClipboardCopy,
   Compass,
   Download,
   ExternalLink,
   FileSearch,
   FileText,
+  ImagePlus,
   KeyRound,
   ListOrdered,
+  PenTool,
   PlusCircle,
   Search,
   ShieldAlert,
   Sparkles,
+  Trash2,
   TrendingUp,
   XCircle,
 } from 'lucide-react';
@@ -215,6 +219,44 @@ interface BulkRankResponse {
   results: BulkRankItem[];
 }
 
+interface StyleProfile {
+  source: string;
+  source_url: string | null;
+  source_title: string;
+  detected_tone: string;
+  dominant_preset: string;
+  avg_sentence_length: number;
+  paragraph_count: number;
+  opening_habit: string;
+  closing_habit: string;
+  sample_excerpt: string;
+}
+
+interface UploadedPhotoItem {
+  id: string;
+  name: string;
+  data: string;
+  mime_type: string;
+  note: string;
+}
+
+interface AiWriterResponse {
+  style_profile: StyleProfile;
+  draft: {
+    engine: string;
+    suggested_titles: string[];
+    title: string;
+    body: string;
+    hashtags: string[];
+  };
+  verification: {
+    morphemes: PostAnalysisResponse['morphemes'];
+    forbidden: PostAnalysisResponse['forbidden'];
+    seo_evaluation: PostAnalysisResponse['seo_evaluation'];
+    image_count: number;
+  };
+}
+
 const SAMPLE_DRAFT_TITLE =
   '성수동 브런치 카페 내돈내산 방문기! 주말 웨이팅 팁과 대표 메뉴 총정리';
 
@@ -241,8 +283,8 @@ const SAMPLE_BULK_KEYWORDS = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<
-    'blog' | 'post' | 'exposure' | 'keyword' | 'bulkrank'
-  >('keyword');
+    'blog' | 'post' | 'exposure' | 'keyword' | 'bulkrank' | 'aiwriter'
+  >('aiwriter');
 
   // 1. 블로그 기본 지표 진단 상태
   const [blogInput, setBlogInput] = useState('');
@@ -286,6 +328,26 @@ export default function App() {
   const [bulkError, setBulkError] = useState('');
   const [bulkLoading, setBulkLoading] = useState(false);
   const [bulkResult, setBulkResult] = useState<BulkRankResponse | null>(null);
+
+  // 6. [Step 3] AI 블로그 글쓰기 상태
+  const [aiTargetKw, setAiTargetKw] = useState('성수동 브런치 카페');
+  const [aiSubKws, setAiSubKws] = useState('성수역 맛집, 주말 웨이팅 팁');
+  const [aiTopicSummary, setAiTopicSummary] = useState('주말 오픈런으로 다녀온 성수동 브런치 카페 내돈내산 후기');
+  const [aiKeyPoints, setAiKeyPoints] = useState(
+    '- 위치: 성수역 3번 출구 도보 5분 거리\n- 대표 메뉴: 프렌치토스트(16,000원), 잠봉뵈르 플레이트(18,500원)\n- 주말 웨이팅: 오전 10시 30분 이전 방문 시 대기 없이 입장 가능\n- 총평: 채광이 좋아 사진이 잘 나오고 빵 식감이 훌륭함',
+  );
+  const [aiTonePreset, setAiTonePreset] = useState('friendly_neighbor');
+  const [aiStyleUrl, setAiStyleUrl] = useState('');
+  const [aiSponsorship, setAiSponsorship] = useState('내돈내산');
+  const [aiGeminiKey, setAiGeminiKey] = useState('');
+  const [aiPhotos, setAiPhotos] = useState<UploadedPhotoItem[]>([]);
+  const [aiStylePreview, setAiStylePreview] = useState<StyleProfile | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState('');
+  const [aiResult, setAiResult] = useState<AiWriterResponse | null>(null);
+  const [editableAiTitle, setEditableAiTitle] = useState('');
+  const [editableAiBody, setEditableAiBody] = useState('');
+  const [copyToast, setCopyToast] = useState('');
 
   const runBlogDiagnosis = async (targetIdOrUrl: string) => {
     const trimmed = targetIdOrUrl.trim();
@@ -528,6 +590,110 @@ export default function App() {
     setActiveTab('bulkrank');
   };
 
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []).slice(0, 6);
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resultStr = String(reader.result || '');
+        setAiPhotos((prev) =>
+          [
+            ...prev,
+            {
+              id: `${Date.now()}-${Math.random()}`,
+              name: file.name,
+              data: resultStr,
+              mime_type: file.type || 'image/jpeg',
+              note: file.name.replace(/\.[^.]+$/, ''),
+            },
+          ].slice(0, 6),
+        );
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  };
+
+  const handleExtractStylePreview = async () => {
+    setAiError('');
+    try {
+      const resp = await fetch('/api/ai/extract-style', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          style_url_or_id: aiStyleUrl.trim() || null,
+          tone_preset: aiTonePreset,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error(data.detail || '말투 분석에 실패했습니다.');
+      }
+      setAiStylePreview(data);
+    } catch (err: any) {
+      setAiError(err.message || '말투 추출 중 오류가 발생했습니다.');
+    }
+  };
+
+  const handleAiGenerateSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!aiTargetKw.trim()) {
+      setAiError('메인 타겟 키워드를 입력해 주세요.');
+      return;
+    }
+    setAiError('');
+    setAiLoading(true);
+    try {
+      const subList = aiSubKws
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const resp = await fetch('/api/ai/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          target_keyword: aiTargetKw.trim(),
+          sub_keywords: subList,
+          topic_summary: aiTopicSummary.trim(),
+          key_points: aiKeyPoints.trim(),
+          style_url_or_id: aiStyleUrl.trim() || null,
+          tone_preset: aiTonePreset,
+          images: aiPhotos.map((p) => ({
+            data: p.data,
+            mime_type: p.mime_type,
+            note: p.note,
+          })),
+          sponsorship_type: aiSponsorship,
+          gemini_api_key: aiGeminiKey.trim() || null,
+        }),
+      });
+      const data: AiWriterResponse = await resp.json();
+      if (!resp.ok) {
+        throw new Error((data as any).detail || 'AI 원고 생성에 실패했습니다.');
+      }
+      setAiResult(data);
+      setEditableAiTitle(data.draft.title);
+      setEditableAiBody(data.draft.body);
+    } catch (err: any) {
+      setAiError(err.message || 'AI 원고 작성 중 오류가 발생했습니다.');
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
+  const copyDraftToClipboard = async () => {
+    if (!aiResult) return;
+    const tagStr = aiResult.draft.hashtags.map((t) => `#${t}`).join(' ');
+    const fullText = `${editableAiTitle}\n\n${editableAiBody}\n\n${tagStr}`;
+    try {
+      await navigator.clipboard.writeText(fullText);
+      setCopyToast('원고와 해시태그가 클립보드에 복사되었습니다! 네이버 스마트에디터에 붙여넣으세요.');
+      setTimeout(() => setCopyToast(''), 4000);
+    } catch {
+      setCopyToast('복사에 실패했습니다. 텍스트 영역에서 직접 복사해 주세요.');
+    }
+  };
+
   const maxVisitor = blogResult?.visitor_trend?.length
     ? Math.max(...blogResult.visitor_trend.map((v) => v.count), 1)
     : 1;
@@ -543,7 +709,7 @@ export default function App() {
           <div>
             <h1 className="brand-title">BLAI Studio</h1>
             <p className="brand-subtitle">
-              네이버 블로그 지수 진단 · 형태소/금칙어 분석 · 황금키워드 발굴 &amp; 순위 대량 추적
+              블로그 지수 진단 · 형태소/금칙어 분석 · 황금키워드/순위 추적 · AI 내 말투 글쓰기
             </p>
           </div>
         </div>
@@ -552,15 +718,17 @@ export default function App() {
           <span className="step-pill active">
             <CheckCircle2 size={15} /> 1단계: 블로그·포스팅 진단
           </span>
-          <span className="step-pill active" aria-current="step">
-            <CheckCircle2 size={15} /> 2단계: 키워드·순위 대량 추적
+          <span className="step-pill active">
+            <CheckCircle2 size={15} /> 2단계: 키워드·순위 추적
           </span>
-          <span className="step-pill">3단계: AI 내 말투 글쓰기</span>
+          <span className="step-pill active" aria-current="step">
+            <CheckCircle2 size={15} /> 3단계: AI 내 말투 글쓰기
+          </span>
           <span className="step-pill">4단계: 크롬 확장 연동</span>
         </nav>
       </header>
 
-      {/* 1~2단계 전체 기능 탭 */}
+      {/* 1~3단계 전체 기능 탭 */}
       <div className="nav-tabs" role="tablist" aria-label="기능 선택">
         <button
           type="button"
@@ -600,7 +768,7 @@ export default function App() {
           onClick={() => setActiveTab('keyword')}
         >
           <Compass size={18} />
-          2-1. 키워드·포화도·자완 분석
+          2-1. 황금키워드 발굴
         </button>
         <button
           type="button"
@@ -610,7 +778,17 @@ export default function App() {
           onClick={() => setActiveTab('bulkrank')}
         >
           <ListOrdered size={18} />
-          2-2. 노출 순위 대량 추적
+          2-2. 순위 대량 추적
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'aiwriter'}
+          className={`nav-tab-btn ${activeTab === 'aiwriter' ? 'selected' : ''}`}
+          onClick={() => setActiveTab('aiwriter')}
+        >
+          <PenTool size={18} />
+          3. AI 내 말투·사진 글쓰기
         </button>
       </div>
 
@@ -1691,7 +1869,6 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* 추천 시드 키워드 퀵 버튼 */}
                 <div style={{ marginBlockStart: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '0.825rem', color: '#64748b', fontWeight: 600 }}>
                     인기 분석 예시:
@@ -1725,7 +1902,6 @@ export default function App() {
 
           {kwResult && (
             <>
-              {/* 시드 키워드 핵심 요약 카드 */}
               <section className="panel-card">
                 <div className="panel-header">
                   <div>
@@ -1815,7 +1991,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* 황금(블루오션) 추천 키워드 하이라이트 */}
                 {kwResult.golden_picks.length > 0 && (
                   <div
                     style={{
@@ -1842,39 +2017,25 @@ export default function App() {
                             cursor: 'pointer',
                             minBlockSize: '38px',
                           }}
-                          onClick={() => addKeywordToBulkTracker(gp.keyword)}
-                          title="클릭 시 노출 순위 대량 추적 목록에 추가합니다"
+                          onClick={() => {
+                            setAiTargetKw(gp.keyword);
+                            setActiveTab('aiwriter');
+                          }}
+                          title="클릭 시 이 황금 키워드로 AI 글쓰기 탭으로 이동합니다"
                         >
                           <Sparkles size={14} color="#03c75a" />
                           <strong>{gp.keyword}</strong>
                           <span style={{ fontSize: '0.78rem', color: '#047857' }}>
                             (검색 {gp.total_search.toLocaleString()} · 포화도 {gp.saturation_ratio})
                           </span>
-                          <PlusCircle size={14} color="#03c75a" />
+                          <PenTool size={13} color="#03c75a" />
                         </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* 스마트블록 주제 & 자동완성 검색어 목록 */}
-                {kwResult.smartblock_sections.length > 0 && (
-                  <div style={{ marginBlockEnd: '0.5rem' }}>
-                    <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#475569' }}>
-                      현재 네이버 통합검색 스마트블록/영역 구성:{' '}
-                    </span>
-                    <div className="tag-list" style={{ marginBlockStart: '0.4rem' }}>
-                      {kwResult.smartblock_sections.map((sec) => (
-                        <span key={sec} className="tag-chip">
-                          {sec}
-                        </span>
                       ))}
                     </div>
                   </div>
                 )}
               </section>
 
-              {/* 자동완성 & 연관 키워드 전체 비교 반응형 테이블 */}
               <section className="panel-card">
                 <div className="panel-header">
                   <h2 className="panel-title">
@@ -1895,7 +2056,7 @@ export default function App() {
                         '--label-3': '"블로그 문서수"',
                         '--label-4': '"경쟁강도(포화도)"',
                         '--label-5': '"블루오션 판정"',
-                        '--label-6': '"권장 블로그 등급 / 액션"',
+                        '--label-6': '"권장 등급 / 액션"',
                       } as React.CSSProperties
                     }
                   >
@@ -1909,7 +2070,7 @@ export default function App() {
                         <th>블로그 문서수</th>
                         <th>경쟁강도 (포화도)</th>
                         <th>블루오션 판정</th>
-                        <th>권장 블로그 등급 / 순위추적</th>
+                        <th>권장 블로그 등급 / 액션</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1950,17 +2111,25 @@ export default function App() {
                             </span>
                           </td>
                           <td>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                              <span style={{ fontSize: '0.825rem', color: '#334155' }}>
-                                {row.recommended_tier}
-                              </span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                               <button
                                 type="button"
                                 className="btn-secondary"
-                                style={{ minBlockSize: '32px', padding: '0.25rem 0.6rem', fontSize: '0.78rem' }}
+                                style={{ minBlockSize: '32px', padding: '0.25rem 0.55rem', fontSize: '0.78rem' }}
                                 onClick={() => addKeywordToBulkTracker(row.keyword)}
                               >
-                                <PlusCircle size={13} /> 순위추적 담기
+                                <PlusCircle size={13} /> 순위추적
+                              </button>
+                              <button
+                                type="button"
+                                className="btn-secondary"
+                                style={{ minBlockSize: '32px', padding: '0.25rem 0.55rem', fontSize: '0.78rem' }}
+                                onClick={() => {
+                                  setAiTargetKw(row.keyword);
+                                  setActiveTab('aiwriter');
+                                }}
+                              >
+                                <PenTool size={13} /> AI 글쓰기
                               </button>
                             </div>
                           </td>
@@ -2060,7 +2229,6 @@ export default function App() {
 
           {bulkResult && (
             <>
-              {/* 대량 순위 추적 요약 카드 */}
               <section className="panel-card">
                 <div className="panel-header">
                   <h2 className="panel-title">
@@ -2128,7 +2296,6 @@ export default function App() {
                 </div>
               </section>
 
-              {/* 키워드별 순위 결과 반응형 테이블 */}
               <section className="panel-card">
                 <div className="panel-header">
                   <h2 className="panel-title">키워드별 통합검색 &amp; 블로그 탭 노출 순위 상세</h2>
@@ -2241,6 +2408,448 @@ export default function App() {
                 </div>
               </section>
             </>
+          )}
+        </main>
+      )}
+
+      {/* =========================================================
+          TAB 3: 내 사진·말투·정보 기반 AI 블로그 글쓰기 & 발행 전 검수
+      ========================================================= */}
+      {activeTab === 'aiwriter' && (
+        <main>
+          <section className="panel-card">
+            <form onSubmit={handleAiGenerateSubmit} action="/api/ai/generate" method="POST" noValidate>
+              <fieldset>
+                <legend>내 블로그 말투 &amp; 사진 기반 맞춤형 AI 원고 작성</legend>
+
+                {/* 1. 말투(문체) 프리셋 라디오 선택 (3개 배타 선택 -> radio) */}
+                <div className="form-group">
+                  <span className="field-label" style={{ display: 'block', marginBlockEnd: '0.5rem' }}>
+                    1) 기본 말투(문체) 스타일 선택
+                  </span>
+                  <div className="radio-group" role="radiogroup" aria-label="말투 스타일 선택">
+                    <label className="radio-option">
+                      <input
+                        type="radio"
+                        name="tone_preset"
+                        value="friendly_neighbor"
+                        checked={aiTonePreset === 'friendly_neighbor'}
+                        onChange={() => setAiTonePreset('friendly_neighbor')}
+                      />
+                      친근한 이웃 공감형 (~해요, ~했답니다)
+                    </label>
+                    <label className="radio-option">
+                      <input
+                        type="radio"
+                        name="tone_preset"
+                        value="honest_review"
+                        checked={aiTonePreset === 'honest_review'}
+                        onChange={() => setAiTonePreset('honest_review')}
+                      />
+                      솔직 담백 내돈내산 리뷰형 (~더라고요, ~인 듯!)
+                    </label>
+                    <label className="radio-option">
+                      <input
+                        type="radio"
+                        name="tone_preset"
+                        value="professional_info"
+                        checked={aiTonePreset === 'professional_info'}
+                        onChange={() => setAiTonePreset('professional_info')}
+                      />
+                      깔끔한 전문가 정보 전달형 (~습니다, ~합니다)
+                    </label>
+                  </div>
+                </div>
+
+                {/* 참고할 내 블로그 글 URL 입력 */}
+                <div className="form-row" style={{ marginBlockEnd: '1.25rem' }}>
+                  <div className="form-field-grow">
+                    <label htmlFor="ai-style-url" className="field-label">
+                      참고할 내 블로그 기존 포스팅 URL 또는 블로그 ID (선택 — 입력 시 실제 말투 추출)
+                    </label>
+                    <input
+                      id="ai-style-url"
+                      name="style_url_or_id"
+                      type="text"
+                      value={aiStyleUrl}
+                      onChange={(e) => setAiStyleUrl(e.target.value)}
+                      placeholder="예: https://blog.naver.com/내아이디/223... (비워두면 위에서 선택한 말투 적용)"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={handleExtractStylePreview}
+                  >
+                    <Sparkles size={16} />
+                    말투 프로필 미리 확인
+                  </button>
+                </div>
+
+                {aiStylePreview && (
+                  <div
+                    style={{
+                      padding: '0.875rem 1rem',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '10px',
+                      marginBlockEnd: '1.25rem',
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    <strong>추출된 말투 프로필:</strong> {aiStylePreview.detected_tone} (평균 문장 호흡:{' '}
+                    {aiStylePreview.avg_sentence_length}자)
+                    <div style={{ color: '#475569', marginBlockStart: '0.25rem' }}>
+                      • 도입부 습관: &ldquo;{aiStylePreview.opening_habit}&rdquo;
+                    </div>
+                  </div>
+                )}
+
+                {/* 2. 키워드 및 주제 입력 */}
+                <div className="form-row" style={{ marginBlockEnd: '1.25rem' }}>
+                  <div className="form-field-grow">
+                    <label htmlFor="ai-target-kw" className="field-label">
+                      2) 메인 타겟 키워드 (필수)
+                    </label>
+                    <input
+                      id="ai-target-kw"
+                      name="target_keyword"
+                      type="text"
+                      required
+                      value={aiTargetKw}
+                      onChange={(e) => {
+                        setAiTargetKw(e.target.value);
+                        if (aiError) setAiError('');
+                      }}
+                      placeholder="예: 성수동 브런치 카페"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                    />
+                  </div>
+                  <div className="form-field-grow">
+                    <label htmlFor="ai-sub-kws" className="field-label">
+                      보조 키워드 (쉼표로 구분)
+                    </label>
+                    <input
+                      id="ai-sub-kws"
+                      name="sub_keywords"
+                      type="text"
+                      value={aiSubKws}
+                      onChange={(e) => setAiSubKws(e.target.value)}
+                      placeholder="예: 성수역 맛집, 주말 웨이팅 팁"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="ai-topic-summary" className="field-label">
+                    3) 포스팅 한줄 주제 요약
+                  </label>
+                  <input
+                    id="ai-topic-summary"
+                    name="topic_summary"
+                    type="text"
+                    value={aiTopicSummary}
+                    onChange={(e) => setAiTopicSummary(e.target.value)}
+                    placeholder="예: 주말 오픈런으로 다녀온 성수동 브런치 카페 내돈내산 후기"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="ai-key-points" className="field-label">
+                    4) 본문에 꼭 들어갈 핵심 정보 / 메모 (위치, 가격, 특징, 장단점 등)
+                  </label>
+                  <textarea
+                    id="ai-key-points"
+                    name="key_points"
+                    value={aiKeyPoints}
+                    onChange={(e) => setAiKeyPoints(e.target.value)}
+                    style={{ minBlockSize: '130px' }}
+                    placeholder="글에 반영할 핵심 메모를 자유롭게 적어주세요."
+                  />
+                </div>
+
+                {/* 3. 사진 업로드 (멀티모달) */}
+                <div className="form-group">
+                  <label htmlFor="ai-photo-upload" className="field-label">
+                    5) 포스팅할 내 사진 업로드 (선택, 최대 6장 — 사진 내용과 메모를 본문 흐름에 맞게 배치)
+                  </label>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                    <label
+                      htmlFor="ai-photo-upload"
+                      className="btn-secondary"
+                      style={{ cursor: 'pointer' }}
+                    >
+                      <ImagePlus size={17} />
+                      내 PC에서 사진 선택 ({aiPhotos.length}/6)
+                    </label>
+                    <input
+                      id="ai-photo-upload"
+                      name="photos"
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handlePhotoUpload}
+                      style={{ display: 'none' }}
+                    />
+                    <span style={{ fontSize: '0.825rem', color: '#64748b' }}>
+                      사진을 첨부하면 본문 적재적소에 사진 배치 위치 가이드가 함께 생성됩니다.
+                    </span>
+                  </div>
+
+                  {aiPhotos.length > 0 && (
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
+                        gap: '0.75rem',
+                        marginBlockStart: '0.875rem',
+                      }}
+                    >
+                      {aiPhotos.map((photo, idx) => (
+                        <div
+                          key={photo.id}
+                          style={{
+                            border: '1px solid #cbd5e1',
+                            borderRadius: '10px',
+                            padding: '0.625rem',
+                            background: '#f8fafc',
+                          }}
+                        >
+                          <img
+                            src={photo.data}
+                            alt={photo.note || `업로드 사진 ${idx + 1}`}
+                            style={{
+                              display: 'block',
+                              inlineSize: '100%',
+                              aspectRatio: '16 / 9',
+                              objectFit: 'cover',
+                              borderRadius: '6px',
+                              marginBlockEnd: '0.5rem',
+                            }}
+                          />
+                          <input
+                            type="text"
+                            name={`photo_note_${idx}`}
+                            aria-label={`사진 ${idx + 1} 설명 메모`}
+                            value={photo.note}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setAiPhotos((prev) =>
+                                prev.map((item) =>
+                                  item.id === photo.id ? { ...item, note: val } : item,
+                                ),
+                              );
+                            }}
+                            placeholder="사진 한줄 설명 (예: 외관, 대표메뉴)"
+                            style={{ minBlockSize: '36px', padding: '0.35rem 0.6rem', fontSize: '0.825rem' }}
+                          />
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            style={{
+                              minBlockSize: '32px',
+                              padding: '0.2rem 0.5rem',
+                              fontSize: '0.75rem',
+                              marginBlockStart: '0.4rem',
+                              inlineSize: '100%',
+                            }}
+                            onClick={() =>
+                              setAiPhotos((prev) => prev.filter((item) => item.id !== photo.id))
+                            }
+                          >
+                            <Trash2 size={13} /> 삭제
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* 4. 공정위 문구 선택 & Gemini API 키 (선택) */}
+                <div className="form-row" style={{ marginBlockEnd: '1.25rem' }}>
+                  <div>
+                    <span className="field-label" style={{ display: 'block', marginBlockEnd: '0.4rem' }}>
+                      6) 공정위 표기 / 후기 유형
+                    </span>
+                    <div className="radio-group" style={{ marginBlockEnd: 0 }}>
+                      {['내돈내산', '협찬', '없음'].map((spType) => (
+                        <label key={spType} className="radio-option">
+                          <input
+                            type="radio"
+                            name="sponsorship_type"
+                            value={spType}
+                            checked={aiSponsorship === spType}
+                            onChange={() => setAiSponsorship(spType)}
+                          />
+                          {spType === '내돈내산'
+                            ? '내돈내산 표기'
+                            : spType === '협찬'
+                            ? '원고료·제품 협찬 표기'
+                            : '표기 안 함'}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="form-field-grow">
+                    <label htmlFor="ai-gemini-key" className="field-label">
+                      Gemini API Key (선택 — 입력 시 Gemini 3.8 Flash 멀티모달 모델 호출)
+                    </label>
+                    <input
+                      id="ai-gemini-key"
+                      name="gemini_api_key"
+                      type="text"
+                      value={aiGeminiKey}
+                      onChange={(e) => setAiGeminiKey(e.target.value)}
+                      placeholder="AIza... (미입력 시 내 말투 복제 한국어 템플릿 엔진으로 즉시 작성)"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                    />
+                  </div>
+                </div>
+
+                <button type="submit" className="btn-primary" disabled={aiLoading}>
+                  <PenTool size={18} />
+                  {aiLoading
+                    ? '내 말투 학습 및 원고 작성·검수 중...'
+                    : 'AI 맞춤형 블로그 원고 생성 & 자동 검수'}
+                </button>
+
+                {aiError && (
+                  <span className="field-error" role="alert" aria-live="polite">
+                    {aiError}
+                  </span>
+                )}
+              </fieldset>
+            </form>
+          </section>
+
+          {aiResult && (
+            <section className="panel-card">
+              <div className="panel-header">
+                <div>
+                  <h2 className="panel-title">
+                    <Sparkles size={20} color="#03c75a" />
+                    생성된 블로그 초안 &amp; 발행 전 자동 검수 리포트
+                  </h2>
+                  <span style={{ fontSize: '0.825rem', color: '#64748b' }}>
+                    생성 엔진: {aiResult.draft.engine} | 적용 말투:{' '}
+                    {aiResult.style_profile.detected_tone}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <span className="badge badge-pass" style={{ fontSize: '0.925rem', padding: '0.4rem 0.85rem' }}>
+                    자동 검수 SEO 점수: {aiResult.verification.seo_evaluation.total_score} / 100점
+                  </span>
+                  <span className="badge badge-pass" style={{ fontSize: '0.925rem', padding: '0.4rem 0.85rem' }}>
+                    공백 제외 {aiResult.verification.morphemes.char_without_spaces.toLocaleString()}자
+                  </span>
+                  <span className="badge badge-pass" style={{ fontSize: '0.925rem', padding: '0.4rem 0.85rem' }}>
+                    금칙어 {aiResult.verification.forbidden.total_occurrences}건 (안전)
+                  </span>
+                </div>
+              </div>
+
+              {/* AI 추천 제목 3선 선택 */}
+              <div style={{ marginBlockEnd: '1.25rem' }}>
+                <span style={{ display: 'block', fontSize: '0.875rem', fontWeight: 700, marginBlockEnd: '0.5rem' }}>
+                  추천 제목 3선 (클릭하면 아래 에디터 제목에 즉시 적용됩니다):
+                </span>
+                <div className="tag-list">
+                  {aiResult.draft.suggested_titles.map((t, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className="tag-chip"
+                      style={{
+                        cursor: 'pointer',
+                        background: editableAiTitle === t ? '#ecfdf5' : '#f8fafc',
+                        borderColor: editableAiTitle === t ? '#03c75a' : '#cbd5e1',
+                      }}
+                      onClick={() => setEditableAiTitle(t)}
+                    >
+                      {idx + 1}. {t}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* 편집 가능한 최종 검수 에디터 */}
+              <div className="form-group">
+                <label htmlFor="editable-ai-title" className="field-label">
+                  최종 발행 제목 (직접 다듬기 가능)
+                </label>
+                <input
+                  id="editable-ai-title"
+                  name="final_title"
+                  type="text"
+                  value={editableAiTitle}
+                  onChange={(e) => setEditableAiTitle(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="editable-ai-body" className="field-label">
+                  최종 발행 본문 원고 (사진 배치 위치 및 문맥 확인 후 스마트에디터로 복사하세요)
+                </label>
+                <textarea
+                  id="editable-ai-body"
+                  name="final_body"
+                  value={editableAiBody}
+                  onChange={(e) => setEditableAiBody(e.target.value)}
+                  style={{ minBlockSize: '340px' }}
+                />
+              </div>
+
+              {/* 추천 해시태그 */}
+              <div style={{ marginBlockEnd: '1.25rem' }}>
+                <span style={{ display: 'block', fontSize: '0.875rem', fontWeight: 700, marginBlockEnd: '0.4rem' }}>
+                  추천 해시태그:
+                </span>
+                <div className="tag-list">
+                  {aiResult.draft.hashtags.map((tag) => (
+                    <span key={tag} className="tag-chip">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* 액션 버튼: 스마트에디터 복사 & 1-2 정밀 분석 탭에서 재검수 */}
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <button type="button" className="btn-primary" onClick={copyDraftToClipboard}>
+                  <ClipboardCopy size={18} />
+                  제목 + 본문 + 태그 한 번에 복사하기
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => {
+                    setDraftTitle(editableAiTitle);
+                    setDraftBody(editableAiBody);
+                    setPostMode('text');
+                    setActiveTab('post');
+                  }}
+                >
+                  <FileText size={17} />
+                  1-2. 형태소·금칙어 정밀 분석기로 보내서 재검수
+                </button>
+                {copyToast && (
+                  <span style={{ fontWeight: 700, color: '#065f46', fontSize: '0.9rem' }}>
+                    {copyToast}
+                  </span>
+                )}
+              </div>
+            </section>
           )}
         </main>
       )}

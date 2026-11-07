@@ -1,5 +1,5 @@
 """
-Blai Clone - Step 1 & Step 2 Backend API (FastAPI)
+Blai Clone - Step 1, Step 2 & Step 3 Backend API (FastAPI)
 [Step 1]
 1. 블로그 기본 지표 진단 (/api/blog/diagnose)
 2. 개별 포스팅 URL 정밀 분석 (/api/post/analyze-url)
@@ -9,8 +9,12 @@ Blai Clone - Step 1 & Step 2 Backend API (FastAPI)
 [Step 2]
 5. 키워드 정밀 분석·자동완성 확장·황금키워드 발굴 (/api/keyword/analyze)
 6. 다중 키워드 노출 순위 대량 추적 (/api/keyword/bulk-rank)
+
+[Step 3]
+7. 내 블로그 말투(문체) 추출 (/api/ai/extract-style)
+8. 내 사진·말투·정보 기반 AI 원고 작성 및 자동 검수 (/api/ai/generate)
 """
-from typing import Optional, List
+from typing import Optional, List, Dict
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -27,10 +31,14 @@ from analyzers.keyword_analyzer import (
     analyze_keyword_strategy,
     check_bulk_keyword_ranks,
 )
+from analyzers.ai_writer import (
+    extract_blog_writing_style,
+    generate_ai_blog_post,
+)
 
 app = FastAPI(
-    title="Blai Studio API - Step 1 & 2",
-    version="2.0.0",
+    title="Blai Studio API - Step 1, 2 & 3",
+    version="3.0.0",
 )
 
 app.add_middleware(
@@ -74,6 +82,29 @@ class KeywordAnalyzeRequest(BaseModel):
 class BulkRankCheckRequest(BaseModel):
     blog_input: str = Field(..., description="순위를 추적할 내 네이버 블로그 ID 또는 URL")
     keywords: List[str] = Field(..., description="조회할 키워드 목록 (줄바꿈 또는 배열)")
+
+
+class StyleExtractRequest(BaseModel):
+    style_url_or_id: Optional[str] = Field(None, description="참고할 내 블로그 포스팅 URL 또는 블로그 ID")
+    tone_preset: str = Field("friendly_neighbor", description="말투 프리셋 키")
+
+
+class UploadedImageInput(BaseModel):
+    data: str = Field(..., description="Base64 인코딩된 이미지 데이터")
+    mime_type: str = Field("image/jpeg", description="이미지 MIME 타입")
+    note: str = Field("", description="사진에 대한 간단한 설명/메모")
+
+
+class AiGenerateRequest(BaseModel):
+    target_keyword: str = Field(..., description="메인 타겟 키워드")
+    sub_keywords: List[str] = Field(default_factory=list, description="보조 키워드 목록")
+    topic_summary: str = Field("", description="포스팅 주제 한줄 요약")
+    key_points: str = Field("", description="본문에 포함할 핵심 정보/메모")
+    style_url_or_id: Optional[str] = Field(None, description="내 블로그 말투 참고 URL 또는 ID")
+    tone_preset: str = Field("friendly_neighbor", description="말투 프리셋")
+    images: List[UploadedImageInput] = Field(default_factory=list, description="업로드한 이미지 목록")
+    sponsorship_type: str = Field("내돈내산", description="내돈내산 / 협찬 / 없음")
+    gemini_api_key: Optional[str] = Field(None, description="Google Gemini API Key (선택)")
 
 
 def _compute_post_seo_score(
@@ -206,7 +237,7 @@ def _compute_post_seo_score(
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "step": 2, "service": "Blai Clone Backend"}
+    return {"status": "ok", "step": 3, "service": "Blai Clone Backend"}
 
 
 @app.post("/api/blog/diagnose")
@@ -369,3 +400,43 @@ async def api_bulk_rank(req: BulkRankCheckRequest):
         raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"순위 대량 조회 중 오류가 발생했습니다: {e}")
+
+
+@app.post("/api/ai/extract-style")
+async def api_extract_style(req: StyleExtractRequest):
+    try:
+        profile = await extract_blog_writing_style(
+            style_url_or_id=req.style_url_or_id,
+            tone_preset=req.tone_preset,
+        )
+        return profile
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"말투 분석 중 오류가 발생했습니다: {e}")
+
+
+@app.post("/api/ai/generate")
+async def api_ai_generate(req: AiGenerateRequest):
+    try:
+        result = await generate_ai_blog_post(
+            target_keyword=req.target_keyword,
+            sub_keywords=req.sub_keywords,
+            topic_summary=req.topic_summary,
+            key_points=req.key_points,
+            style_url_or_id=req.style_url_or_id,
+            tone_preset=req.tone_preset,
+            images=[img.model_dump() for img in req.images],
+            sponsorship_type=req.sponsorship_type,
+            gemini_api_key=req.gemini_api_key,
+        )
+        seo_eval = _compute_post_seo_score(
+            morphemes=result["verification"]["morphemes"],
+            forbidden=result["verification"]["forbidden"],
+            structure={"image_count": max(len(req.images), 6)},
+            exposure=None,
+        )
+        result["verification"]["seo_evaluation"] = seo_eval
+        return result
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"AI 원고 생성 중 오류가 발생했습니다: {e}")

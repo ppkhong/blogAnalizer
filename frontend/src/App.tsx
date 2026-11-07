@@ -257,6 +257,64 @@ interface AiWriterResponse {
   };
 }
 
+interface PumasiParticipantRow {
+  participant: string;
+  completed_posts: number;
+  missing_posts: number;
+  sincere_posts: number;
+  short_posts: number;
+  avg_char_count: number;
+  latest_comment: string;
+  status: 'pass' | 'warn' | 'fail';
+  status_label: string;
+}
+
+interface PumasiPostReport {
+  post_url: string;
+  blog_id: string;
+  log_no: string;
+  is_demo: boolean;
+  total_comments: number;
+  sincere_comments: number;
+  short_comments: number;
+  comments: Array<{
+    comment_no: string;
+    author_id: string;
+    nickname: string;
+    contents: string;
+    char_count: number;
+    is_secret: boolean;
+    registered_at: string;
+  }>;
+}
+
+interface PumasiCheckResponse {
+  min_char_length: number;
+  summary: {
+    total_posts_checked: number;
+    total_comments_collected: number;
+    sincere_comments_count: number;
+    short_comments_count: number;
+    total_participants: number;
+    fully_completed_participants: number;
+  };
+  participant_matrix: PumasiParticipantRow[];
+  posts_report: PumasiPostReport[];
+}
+
+const SAMPLE_PUMASI_URLS = [
+  'https://blog.naver.com/demo/223990011220',
+  'https://blog.naver.com/demo/223990011221',
+].join('\n');
+
+const SAMPLE_PUMASI_MEMBERS = [
+  'tech_lover99',
+  'seoul_foodie',
+  'daily_sunny',
+  'camper_jay',
+  'absent_blogger',
+].join('\n');
+
 const SAMPLE_DRAFT_TITLE =
   '성수동 브런치 카페 내돈내산 방문기! 주말 웨이팅 팁과 대표 메뉴 총정리';
 
@@ -283,8 +341,8 @@ const SAMPLE_BULK_KEYWORDS = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<
-    'blog' | 'post' | 'exposure' | 'keyword' | 'bulkrank' | 'aiwriter'
-  >('aiwriter');
+    'blog' | 'post' | 'exposure' | 'keyword' | 'bulkrank' | 'aiwriter' | 'pumasi'
+  >('pumasi');
 
   // 1. 블로그 기본 지표 진단 상태
   const [blogInput, setBlogInput] = useState('');
@@ -348,6 +406,80 @@ export default function App() {
   const [editableAiTitle, setEditableAiTitle] = useState('');
   const [editableAiBody, setEditableAiBody] = useState('');
   const [copyToast, setCopyToast] = useState('');
+
+  // 7. [Step 5] 블로그 품앗이 댓글 현황 점검 상태
+  const [pumasiUrls, setPumasiUrls] = useState(SAMPLE_PUMASI_URLS);
+  const [pumasiMembers, setPumasiMembers] = useState(SAMPLE_PUMASI_MEMBERS);
+  const [pumasiMinChars, setPumasiMinChars] = useState(15);
+  const [pumasiLoading, setPumasiLoading] = useState(false);
+  const [pumasiError, setPumasiError] = useState('');
+  const [pumasiResult, setPumasiResult] = useState<PumasiCheckResponse | null>(null);
+
+  const runPumasiCheck = async (urlsText: string, membersText: string, minLen: number) => {
+    const urlLines = urlsText
+      .split(/[\n,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const memberLines = membersText
+      .split(/[\n,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (urlLines.length === 0) {
+      setPumasiError('댓글을 집계할 블로그 포스팅 URL을 1개 이상 입력해 주세요.');
+      return;
+    }
+    setPumasiError('');
+    setPumasiLoading(true);
+    try {
+      const resp = await fetch('/api/pumasi/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          post_urls: urlLines,
+          participants: memberLines,
+          min_char_length: Number(minLen) || 15,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error(data.detail || '품앗이 댓글 현황 조회에 실패했습니다.');
+      }
+      setPumasiResult(data);
+    } catch (err: any) {
+      setPumasiError(err.message || '품앗이 댓글 점검 중 오류가 발생했습니다.');
+    } finally {
+      setPumasiLoading(false);
+    }
+  };
+
+  const handlePumasiSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await runPumasiCheck(pumasiUrls, pumasiMembers, pumasiMinChars);
+  };
+
+  const downloadPumasiCsv = () => {
+    if (!pumasiResult) return;
+    const header = ['참여멤버', '이행상태', '완료포스트수', '미참여포스트수', '성의댓글수', '단문댓글수', '평균글자수', '최근댓글내용'];
+    const rows = pumasiResult.participant_matrix.map((m) => [
+      `"${m.participant.replace(/"/g, '""')}"`,
+      `"${m.status_label}"`,
+      m.completed_posts,
+      m.missing_posts,
+      m.sincere_posts,
+      m.short_posts,
+      m.avg_char_count,
+      `"${m.latest_comment.replace(/"/g, '""')}"`,
+    ]);
+    const csvContent = '\uFEFF' + [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `blai_pumasi_report_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   const runBlogDiagnosis = async (targetIdOrUrl: string) => {
     const trimmed = targetIdOrUrl.trim();
@@ -791,6 +923,16 @@ export default function App() {
         >
           <PenTool size={18} />
           3. AI 내 말투·사진 글쓰기
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'pumasi'}
+          className={`nav-tab-btn ${activeTab === 'pumasi' ? 'selected' : ''}`}
+          onClick={() => setActiveTab('pumasi')}
+        >
+          <Activity size={18} />
+          5. 품앗이 댓글 현황 점검
         </button>
       </div>
 
@@ -2852,6 +2994,340 @@ export default function App() {
                 )}
               </div>
             </section>
+          )}
+        </main>
+      )}
+
+      {/* =========================================================
+          TAB 5: 블로그 품앗이 댓글 집계 및 참여 현황 교차 점검
+      ========================================================= */}
+      {activeTab === 'pumasi' && (
+        <main>
+          <section className="panel-card">
+            <form onSubmit={handlePumasiSubmit} action="/api/pumasi/check" method="POST" noValidate>
+              <fieldset>
+                <legend>블로그 품앗이 댓글 현황 집계 &amp; 참여자 교차 검증</legend>
+
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                    gap: '1.25rem',
+                    marginBlockEnd: '1.25rem',
+                  }}
+                >
+                  <div>
+                    <label htmlFor="pumasi-urls" className="field-label">
+                      1) 댓글을 점검할 블로그 포스팅 URL 목록 (줄바꿈 구분, 최대 10개)
+                    </label>
+                    <textarea
+                      id="pumasi-urls"
+                      name="post_urls"
+                      required
+                      value={pumasiUrls}
+                      onChange={(e) => {
+                        setPumasiUrls(e.target.value);
+                        if (pumasiError) setPumasiError('');
+                      }}
+                      placeholder="https://blog.naver.com/아이디/223..."
+                      style={{ minBlockSize: '140px' }}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="pumasi-members" className="field-label">
+                      2) 품앗이 참여 멤버 목록 (블로그 ID 또는 닉네임, 줄바꿈 구분)
+                    </label>
+                    <textarea
+                      id="pumasi-members"
+                      name="participants"
+                      value={pumasiMembers}
+                      onChange={(e) => setPumasiMembers(e.target.value)}
+                      placeholder="참여하기로 한 블로거의 아이디 또는 닉네임을 한 줄에 하나씩 입력하세요."
+                      style={{ minBlockSize: '140px' }}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-row" style={{ marginBlockEnd: '1rem' }}>
+                  <div style={{ flex: '0 1 260px' }}>
+                    <label htmlFor="pumasi-min-chars" className="field-label">
+                      성의 댓글 인정 최소 글자 수 (공백 제외)
+                    </label>
+                    <input
+                      id="pumasi-min-chars"
+                      name="min_char_length"
+                      type="text"
+                      inputMode="numeric"
+                      value={pumasiMinChars}
+                      onChange={(e) =>
+                        setPumasiMinChars(Number(e.target.value.replace(/\D/g, '')) || 15)
+                      }
+                    />
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                    <button type="submit" className="btn-primary" disabled={pumasiLoading}>
+                      <Search size={18} />
+                      {pumasiLoading ? '댓글 수집 및 교차 검증 중...' : '품앗이 댓글 현황 점검 시작'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => {
+                        setPumasiUrls(SAMPLE_PUMASI_URLS);
+                        setPumasiMembers(SAMPLE_PUMASI_MEMBERS);
+                        setPumasiMinChars(15);
+                        runPumasiCheck(SAMPLE_PUMASI_URLS, SAMPLE_PUMASI_MEMBERS, 15);
+                      }}
+                    >
+                      <Sparkles size={16} />
+                      샘플 품앗이 데이터로 즉시 테스트
+                    </button>
+                    {pumasiResult && (
+                      <button type="button" className="btn-secondary" onClick={downloadPumasiCsv}>
+                        <Download size={16} />
+                        품앗이 결과 CSV 다운로드
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {pumasiError && (
+                  <span className="field-error" role="alert" aria-live="polite">
+                    {pumasiError}
+                  </span>
+                )}
+              </fieldset>
+            </form>
+          </section>
+
+          {pumasiResult && (
+            <>
+              {/* 품앗이 종합 요약 지표 */}
+              <section className="panel-card">
+                <div className="panel-header">
+                  <h2 className="panel-title">
+                    <Activity size={20} color="#03c75a" />
+                    품앗이 댓글 집계 및 성의도 요약 (최소 {pumasiResult.min_char_length}자 기준)
+                  </h2>
+                </div>
+
+                <div className="metric-grid">
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>점검 포스팅 수</span>
+                      <FileText size={16} color="#475569" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">
+                        {pumasiResult.summary.total_posts_checked}개
+                      </div>
+                      <div className="metric-sub">포스팅 댓글 실시간 집계</div>
+                    </div>
+                  </div>
+
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>수집된 총 댓글 수</span>
+                      <BarChart3 size={16} color="#0b57d0" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">
+                        {pumasiResult.summary.total_comments_collected}건
+                      </div>
+                      <div className="metric-sub">
+                        성의 댓글 {pumasiResult.summary.sincere_comments_count}건 / 단문{' '}
+                        {pumasiResult.summary.short_comments_count}건
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>참여 멤버 전원 완료</span>
+                      <CheckCircle2 size={16} color="#03c75a" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">
+                        {pumasiResult.summary.fully_completed_participants} /{' '}
+                        {pumasiResult.summary.total_participants}명
+                      </div>
+                      <div className="metric-sub">
+                        미참여·부분참여{' '}
+                        {pumasiResult.summary.total_participants -
+                          pumasiResult.summary.fully_completed_participants}
+                        명
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* 참여 멤버별 교차 검증 매트릭스 테이블 */}
+              {pumasiResult.participant_matrix.length > 0 && (
+                <section className="panel-card">
+                  <div className="panel-header">
+                    <h2 className="panel-title">참여 멤버별 품앗이 이행 현황 교차 검증표</h2>
+                  </div>
+
+                  <div
+                    tabIndex={0}
+                    role="region"
+                    aria-labelledby="pumasi-matrix-caption"
+                    className="table-wrapper"
+                  >
+                    <table
+                      style={
+                        {
+                          '--label-2': '"이행 상태 판정"',
+                          '--label-3': '"완료 / 미참여 포스트"',
+                          '--label-4': '"성의 / 단문 댓글"',
+                          '--label-5': '"평균 댓글 글자 수"',
+                          '--label-6': '"최근 작성 댓글 미리보기"',
+                        } as React.CSSProperties
+                      }
+                    >
+                      <caption id="pumasi-matrix-caption">
+                        품앗이 참여 블로거별 댓글 작성 완료 여부 및 평균 글자 수 검증 결과
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th>참여 멤버 (ID/닉네임)</th>
+                          <th>이행 상태 판정</th>
+                          <th>완료 / 미참여</th>
+                          <th>성의 / 단문</th>
+                          <th>평균 글자 수</th>
+                          <th>최근 작성 댓글 미리보기</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {pumasiResult.participant_matrix.map((row) => (
+                          <tr key={row.participant}>
+                            <th>{row.participant}</th>
+                            <td>
+                              <span
+                                className={`badge ${
+                                  row.status === 'pass'
+                                    ? 'badge-pass'
+                                    : row.status === 'warn'
+                                    ? 'badge-warn'
+                                    : 'badge-fail'
+                                }`}
+                              >
+                                {row.status_label}
+                              </span>
+                            </td>
+                            <td>
+                              완료 <strong>{row.completed_posts}건</strong> / 미참여{' '}
+                              <span style={{ color: row.missing_posts > 0 ? '#991b1b' : '#64748b' }}>
+                                {row.missing_posts}건
+                              </span>
+                            </td>
+                            <td>
+                              성의 {row.sincere_posts}건 / 단문 {row.short_posts}건
+                            </td>
+                            <td>
+                              <strong>{row.avg_char_count}자</strong>
+                            </td>
+                            <td style={{ fontSize: '0.825rem', color: '#475569' }}>
+                              {row.latest_comment}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
+              {/* 포스팅별 전체 댓글 상세 내역 */}
+              {pumasiResult.posts_report.map((post, pIdx) => (
+                <section key={post.post_url} className="panel-card">
+                  <div className="panel-header">
+                    <h2 className="panel-title">
+                      포스팅 #{pIdx + 1} 댓글 목록 ({post.blog_id}/{post.log_no}) — 총{' '}
+                      {post.total_comments}건
+                    </h2>
+                    <a
+                      href={post.post_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        color: '#0b57d0',
+                        fontWeight: 600,
+                        fontSize: '0.875rem',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                      }}
+                    >
+                      포스팅 열기 <ExternalLink size={14} />
+                    </a>
+                  </div>
+
+                  <div
+                    tabIndex={0}
+                    role="region"
+                    aria-labelledby={`post-comments-caption-${pIdx}`}
+                    className="table-wrapper"
+                  >
+                    <table
+                      style={
+                        {
+                          '--label-2': '"댓글 본문"',
+                          '--label-3': '"공백제외 글자수"',
+                          '--label-4': '"성의 판정"',
+                          '--label-5': '"작성 시각"',
+                        } as React.CSSProperties
+                      }
+                    >
+                      <caption id={`post-comments-caption-${pIdx}`}>
+                        {post.post_url} 에 등록된 댓글 목록 및 글자 수 분석
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th>작성자 (닉네임 / ID)</th>
+                          <th>댓글 본문</th>
+                          <th>공백제외 글자수</th>
+                          <th>성의 판정</th>
+                          <th>작성 시각</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {post.comments.map((c) => (
+                          <tr key={c.comment_no}>
+                            <th>
+                              {c.nickname}{' '}
+                              <span style={{ fontWeight: 500, color: '#64748b', fontSize: '0.8rem' }}>
+                                ({c.author_id})
+                              </span>
+                            </th>
+                            <td>{c.contents}</td>
+                            <td>
+                              <strong>{c.char_count}자</strong>
+                            </td>
+                            <td>
+                              {c.char_count >= pumasiResult.min_char_length ? (
+                                <span className="badge badge-pass">성의 댓글</span>
+                              ) : (
+                                <span className="badge badge-warn">
+                                  단문 주의 ({pumasiResult.min_char_length}자 미만)
+                                </span>
+                              )}
+                            </td>
+                            <td style={{ fontSize: '0.825rem', color: '#64748b' }}>
+                              {c.registered_at}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              ))}
+            </>
           )}
         </main>
       )}

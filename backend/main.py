@@ -35,10 +35,11 @@ from analyzers.ai_writer import (
     extract_blog_writing_style,
     generate_ai_blog_post,
 )
+from analyzers.pumasi_tracker import analyze_pumasi_comments
 
 app = FastAPI(
-    title="Blai Studio API - Step 1, 2 & 3",
-    version="3.0.0",
+    title="Blai Studio API - Step 1 to 5",
+    version="5.0.0",
 )
 
 app.add_middleware(
@@ -414,6 +415,12 @@ async def api_extract_style(req: StyleExtractRequest):
         raise HTTPException(status_code=500, detail=f"말투 분석 중 오류가 발생했습니다: {e}")
 
 
+class PumasiCheckRequest(BaseModel):
+    post_urls: List[str] = Field(..., description="댓글을 집계할 블로그 포스팅 URL 목록")
+    participants: List[str] = Field(default_factory=list, description="품앗이 참여 블로그 ID 또는 닉네임 목록")
+    min_char_length: int = Field(15, description="성의 댓글 인정 최소 글자 수 (공백 제외)")
+
+
 @app.post("/api/ai/generate")
 async def api_ai_generate(req: AiGenerateRequest):
     try:
@@ -440,3 +447,19 @@ async def api_ai_generate(req: AiGenerateRequest):
         raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"AI 원고 생성 중 오류가 발생했습니다: {e}")
+
+
+@app.post("/api/pumasi/check")
+async def api_pumasi_check(req: PumasiCheckRequest):
+    try:
+        result = await analyze_pumasi_comments(
+            post_urls=req.post_urls,
+            participants=req.participants,
+            min_char_length=max(1, req.min_char_length),
+        )
+        return result
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"품앗이 댓글 현황 점검 중 오류가 발생했습니다: {e}")
+

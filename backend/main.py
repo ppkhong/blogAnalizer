@@ -1,11 +1,16 @@
 """
-Blai Clone - Step 1 Backend API (FastAPI)
+Blai Clone - Step 1 & Step 2 Backend API (FastAPI)
+[Step 1]
 1. 블로그 기본 지표 진단 (/api/blog/diagnose)
 2. 개별 포스팅 URL 정밀 분석 (/api/post/analyze-url)
 3. 발행 전 원고(텍스트) 정밀 분석 및 금칙어 점검 (/api/post/analyze-text)
 4. 포스팅 노출(색인/누락) 여부 점검 (/api/post/check-exposure)
+
+[Step 2]
+5. 키워드 정밀 분석·자동완성 확장·황금키워드 발굴 (/api/keyword/analyze)
+6. 다중 키워드 노출 순위 대량 추적 (/api/keyword/bulk-rank)
 """
-from typing import Optional
+from typing import Optional, List
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -18,10 +23,14 @@ from analyzers.naver_blog_scraper import (
 )
 from analyzers.morpheme_analyzer import analyze_text_morphemes
 from analyzers.forbidden_words import analyze_forbidden_words
+from analyzers.keyword_analyzer import (
+    analyze_keyword_strategy,
+    check_bulk_keyword_ranks,
+)
 
 app = FastAPI(
-    title="Blai Studio API - Step 1: 블로그 및 포스팅 진단/분석",
-    version="1.0.0",
+    title="Blai Studio API - Step 1 & 2",
+    version="2.0.0",
 )
 
 app.add_middleware(
@@ -51,6 +60,20 @@ class PostTextAnalyzeRequest(BaseModel):
 class ExposureCheckRequest(BaseModel):
     query: str = Field(..., description="검색할 포스팅 제목 또는 타겟 키워드")
     blog_input: Optional[str] = Field(None, description="내 블로그 ID 또는 포스팅 URL")
+
+
+class KeywordAnalyzeRequest(BaseModel):
+    keyword: str = Field(..., description="분석할 시드 키워드")
+    ad_api_key: Optional[str] = Field(None, description="네이버 검색광고 API 액세스 라이선스 (선택)")
+    ad_secret_key: Optional[str] = Field(None, description="네이버 검색광고 API 비밀키 (선택)")
+    ad_customer_id: Optional[str] = Field(None, description="네이버 검색광고 CUSTOMER_ID (선택)")
+    naver_client_id: Optional[str] = Field(None, description="네이버 오픈 API Client ID (선택)")
+    naver_client_secret: Optional[str] = Field(None, description="네이버 오픈 API Client Secret (선택)")
+
+
+class BulkRankCheckRequest(BaseModel):
+    blog_input: str = Field(..., description="순위를 추적할 내 네이버 블로그 ID 또는 URL")
+    keywords: List[str] = Field(..., description="조회할 키워드 목록 (줄바꿈 또는 배열)")
 
 
 def _compute_post_seo_score(
@@ -183,7 +206,7 @@ def _compute_post_seo_score(
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "step": 1, "service": "Blai Clone Backend"}
+    return {"status": "ok", "step": 2, "service": "Blai Clone Backend"}
 
 
 @app.post("/api/blog/diagnose")
@@ -204,7 +227,6 @@ async def api_analyze_post_url(req: PostUrlAnalyzeRequest):
         morphemes = analyze_text_morphemes(post_data["title"], post_data["body_text"])
         forbidden = analyze_forbidden_words(post_data["title"] + "\n" + post_data["body_text"])
 
-        # 제목 기준 색인 점검 + 선택적 타겟 키워드 노출 순위 점검
         title_exposure = await check_post_exposure(
             title=post_data["title"],
             blog_id=post_data["blog_id"],
@@ -315,3 +337,35 @@ async def api_check_exposure(req: ExposureCheckRequest):
         keyword=req.query,
     )
     return result
+
+
+@app.post("/api/keyword/analyze")
+async def api_analyze_keyword(req: KeywordAnalyzeRequest):
+    try:
+        result = await analyze_keyword_strategy(
+            seed_keyword=req.keyword,
+            ad_api_key=req.ad_api_key,
+            ad_secret_key=req.ad_secret_key,
+            ad_customer_id=req.ad_customer_id,
+            naver_client_id=req.naver_client_id,
+            naver_client_secret=req.naver_client_secret,
+        )
+        return result
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"키워드 분석 중 오류가 발생했습니다: {e}")
+
+
+@app.post("/api/keyword/bulk-rank")
+async def api_bulk_rank(req: BulkRankCheckRequest):
+    try:
+        result = await check_bulk_keyword_ranks(
+            blog_input=req.blog_input,
+            keywords=req.keywords,
+        )
+        return result
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"순위 대량 조회 중 오류가 발생했습니다: {e}")

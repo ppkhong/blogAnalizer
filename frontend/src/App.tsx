@@ -4,9 +4,14 @@ import {
   AlertTriangle,
   BarChart3,
   CheckCircle2,
+  Compass,
+  Download,
   ExternalLink,
   FileSearch,
   FileText,
+  KeyRound,
+  ListOrdered,
+  PlusCircle,
   Search,
   ShieldAlert,
   Sparkles,
@@ -158,6 +163,58 @@ interface PostAnalysisResponse {
   body_preview: string;
 }
 
+interface KeywordMetricRow {
+  keyword: string;
+  pc_search: number;
+  mobile_search: number;
+  total_search: number;
+  mobile_ratio_pct: number;
+  blog_doc_count: number;
+  saturation_ratio: number;
+  in_autocomplete: boolean;
+  opportunity_score: number;
+  grade: string;
+  badge_type: 'pass' | 'warn' | 'fail';
+  recommended_tier: string;
+}
+
+interface KeywordStrategyResponse {
+  seed_keyword: string;
+  data_source: string;
+  autocomplete_keywords: string[];
+  smartblock_sections: string[];
+  related_keywords: string[];
+  seed_summary: KeywordMetricRow;
+  golden_picks: KeywordMetricRow[];
+  keyword_table: KeywordMetricRow[];
+}
+
+interface BulkRankItem {
+  keyword: string;
+  is_exposed: boolean;
+  main_search_rank: number | null;
+  blog_tab_rank: number | null;
+  status_badge: 'pass' | 'warn' | 'fail';
+  status_text: string;
+  matched_post_title: string | null;
+  matched_post_url: string | null;
+  top1_blog_id: string | null;
+  top1_url: string | null;
+}
+
+interface BulkRankResponse {
+  blog_id: string;
+  summary: {
+    total_keywords: number;
+    exposed_count: number;
+    top3_count: number;
+    page1_count: number;
+    page1_rate_pct: number;
+    avg_exposed_rank: number | null;
+  };
+  results: BulkRankItem[];
+}
+
 const SAMPLE_DRAFT_TITLE =
   '성수동 브런치 카페 내돈내산 방문기! 주말 웨이팅 팁과 대표 메뉴 총정리';
 
@@ -171,8 +228,21 @@ const SAMPLE_DRAFT_BODY = `이번 주말에는 성수동 브런치 카페로 유
 
 성수동 브런치 약속이나 주말 데이트 코스를 고민 중이시라면 한 번쯤 방문해 보시길 바랍니다. 이상 직접 결제하고 다녀온 내돈내산 후기였습니다!`;
 
+const SAMPLE_BULK_KEYWORDS = [
+  '성수동 브런치 카페',
+  '성수동 브런치 내돈내산',
+  '맥북 프로 M4 후기',
+  '맥북 프로 M4 개발자 세팅',
+  '네이버 블로그 형태소 분석',
+  '블로그 상위노출 키워드 선정',
+  '성수역 데이트 코스 추천',
+  '직장인 부업 블로그 루틴',
+].join('\n');
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'blog' | 'post' | 'exposure'>('blog');
+  const [activeTab, setActiveTab] = useState<
+    'blog' | 'post' | 'exposure' | 'keyword' | 'bulkrank'
+  >('keyword');
 
   // 1. 블로그 기본 지표 진단 상태
   const [blogInput, setBlogInput] = useState('');
@@ -197,6 +267,25 @@ export default function App() {
   const [expError, setExpError] = useState('');
   const [expLoading, setExpLoading] = useState(false);
   const [expResult, setExpResult] = useState<ExposureResult | null>(null);
+
+  // 4. [Step 2] 키워드 정밀 분석 & 황금 키워드 발굴 상태
+  const [seedKeyword, setSeedKeyword] = useState('성수동 브런치');
+  const [showApiConfig, setShowApiConfig] = useState(false);
+  const [adApiKey, setAdApiKey] = useState('');
+  const [adSecretKey, setAdSecretKey] = useState('');
+  const [adCustomerId, setAdCustomerId] = useState('');
+  const [naverClientId, setNaverClientId] = useState('');
+  const [naverClientSecret, setNaverClientSecret] = useState('');
+  const [kwError, setKwError] = useState('');
+  const [kwLoading, setKwLoading] = useState(false);
+  const [kwResult, setKwResult] = useState<KeywordStrategyResponse | null>(null);
+
+  // 5. [Step 2] 노출 순위 대량 추적 상태
+  const [bulkBlogId, setBulkBlogId] = useState('demo');
+  const [bulkKeywordsText, setBulkKeywordsText] = useState(SAMPLE_BULK_KEYWORDS);
+  const [bulkError, setBulkError] = useState('');
+  const [bulkLoading, setBulkLoading] = useState(false);
+  const [bulkResult, setBulkResult] = useState<BulkRankResponse | null>(null);
 
   const runBlogDiagnosis = async (targetIdOrUrl: string) => {
     const trimmed = targetIdOrUrl.trim();
@@ -325,6 +414,120 @@ export default function App() {
     }
   };
 
+  const runKeywordAnalysis = async (targetKw: string) => {
+    const trimmed = targetKw.trim();
+    if (!trimmed) {
+      setKwError('분석할 키워드를 입력해 주세요.');
+      return;
+    }
+    setKwError('');
+    setKwLoading(true);
+    try {
+      const resp = await fetch('/api/keyword/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          keyword: trimmed,
+          ad_api_key: adApiKey.trim() || null,
+          ad_secret_key: adSecretKey.trim() || null,
+          ad_customer_id: adCustomerId.trim() || null,
+          naver_client_id: naverClientId.trim() || null,
+          naver_client_secret: naverClientSecret.trim() || null,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error(data.detail || '키워드 분석에 실패했습니다.');
+      }
+      setKwResult(data);
+    } catch (err: any) {
+      setKwError(err.message || '키워드 분석 중 오류가 발생했습니다.');
+    } finally {
+      setKwLoading(false);
+    }
+  };
+
+  const handleKeywordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await runKeywordAnalysis(seedKeyword);
+  };
+
+  const runBulkRankCheck = async (blogIdInput: string, rawKeywords: string) => {
+    const trimmedBlog = blogIdInput.trim();
+    const lines = rawKeywords
+      .split(/[\n,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (!trimmedBlog) {
+      setBulkError('순위를 추적할 내 블로그 아이디 또는 URL을 입력해 주세요.');
+      return;
+    }
+    if (lines.length === 0) {
+      setBulkError('조회할 키워드를 최소 1개 이상 입력해 주세요.');
+      return;
+    }
+
+    setBulkError('');
+    setBulkLoading(true);
+    try {
+      const resp = await fetch('/api/keyword/bulk-rank', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          blog_input: trimmedBlog,
+          keywords: lines,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error(data.detail || '순위 대량 조회에 실패했습니다.');
+      }
+      setBulkResult(data);
+    } catch (err: any) {
+      setBulkError(err.message || '순위 대량 조회 중 오류가 발생했습니다.');
+    } finally {
+      setBulkLoading(false);
+    }
+  };
+
+  const handleBulkRankSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await runBulkRankCheck(bulkBlogId, bulkKeywordsText);
+  };
+
+  const downloadBulkRankCsv = () => {
+    if (!bulkResult) return;
+    const header = ['키워드', '노출상태', '통합검색순위', '블로그탭순위', '노출포스팅제목', '노출포스팅URL'];
+    const rows = bulkResult.results.map((r) => [
+      `"${r.keyword.replace(/"/g, '""')}"`,
+      `"${r.status_text}"`,
+      r.main_search_rank ?? '-',
+      r.blog_tab_rank ?? '-',
+      `"${(r.matched_post_title || '').replace(/"/g, '""')}"`,
+      r.matched_post_url || '-',
+    ]);
+    const csvContent = '\uFEFF' + [header.join(','), ...rows.map((row) => row.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `blai_rank_${bulkResult.blog_id}_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const addKeywordToBulkTracker = (kw: string) => {
+    const existing = bulkKeywordsText
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!existing.includes(kw)) {
+      setBulkKeywordsText([...existing, kw].join('\n'));
+    }
+    setActiveTab('bulkrank');
+  };
+
   const maxVisitor = blogResult?.visitor_trend?.length
     ? Math.max(...blogResult.visitor_trend.map((v) => v.count), 1)
     : 1;
@@ -340,23 +543,25 @@ export default function App() {
           <div>
             <h1 className="brand-title">BLAI Studio</h1>
             <p className="brand-subtitle">
-              네이버 블로그 지수 진단 · 형태소/금칙어 정밀 분석 · 검색 노출(색인) 점검
+              네이버 블로그 지수 진단 · 형태소/금칙어 분석 · 황금키워드 발굴 &amp; 순위 대량 추적
             </p>
           </div>
         </div>
 
         <nav className="roadmap-bar" aria-label="구현 단계 로드맵">
-          <span className="step-pill active" aria-current="step">
-            <CheckCircle2 size={15} /> 1단계: 블로그·포스팅 진단/분석
+          <span className="step-pill active">
+            <CheckCircle2 size={15} /> 1단계: 블로그·포스팅 진단
           </span>
-          <span className="step-pill">2단계: 키워드·순위 대량 추적</span>
+          <span className="step-pill active" aria-current="step">
+            <CheckCircle2 size={15} /> 2단계: 키워드·순위 대량 추적
+          </span>
           <span className="step-pill">3단계: AI 내 말투 글쓰기</span>
           <span className="step-pill">4단계: 크롬 확장 연동</span>
         </nav>
       </header>
 
-      {/* 1단계 내 세부 기능 탭 */}
-      <div className="nav-tabs" role="tablist" aria-label="1단계 세부 기능 선택">
+      {/* 1~2단계 전체 기능 탭 */}
+      <div className="nav-tabs" role="tablist" aria-label="기능 선택">
         <button
           type="button"
           role="tab"
@@ -365,7 +570,7 @@ export default function App() {
           onClick={() => setActiveTab('blog')}
         >
           <BarChart3 size={18} />
-          1-1. 블로그 기본 지표·지수 진단
+          1-1. 블로그 지수 진단
         </button>
         <button
           type="button"
@@ -375,7 +580,7 @@ export default function App() {
           onClick={() => setActiveTab('post')}
         >
           <FileText size={18} />
-          1-2. 포스팅 형태소·금칙어 정밀 분석
+          1-2. 형태소·금칙어 분석
         </button>
         <button
           type="button"
@@ -385,12 +590,32 @@ export default function App() {
           onClick={() => setActiveTab('exposure')}
         >
           <FileSearch size={18} />
-          1-3. 포스팅 노출(색인/누락) 점검
+          1-3. 색인/누락 점검
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'keyword'}
+          className={`nav-tab-btn ${activeTab === 'keyword' ? 'selected' : ''}`}
+          onClick={() => setActiveTab('keyword')}
+        >
+          <Compass size={18} />
+          2-1. 키워드·포화도·자완 분석
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'bulkrank'}
+          className={`nav-tab-btn ${activeTab === 'bulkrank' ? 'selected' : ''}`}
+          onClick={() => setActiveTab('bulkrank')}
+        >
+          <ListOrdered size={18} />
+          2-2. 노출 순위 대량 추적
         </button>
       </div>
 
       {/* =========================================================
-          TAB 1: 블로그 기본 지표 및 지수 진단
+          TAB 1-1: 블로그 기본 지표 및 지수 진단
       ========================================================= */}
       {activeTab === 'blog' && (
         <main>
@@ -418,7 +643,7 @@ export default function App() {
                           setBlogFieldError('진단할 블로그 ID 또는 URL을 입력해 주세요.');
                         }
                       }}
-                      placeholder="예:naver_diary 또는 https://blog.naver.com/아이디"
+                      placeholder="예: naver_diary 또는 https://blog.naver.com/아이디"
                       autoCorrect="off"
                       autoCapitalize="off"
                       spellCheck={false}
@@ -459,7 +684,6 @@ export default function App() {
 
           {blogResult && (
             <>
-              {/* 블로그 종합 진단 요약 카드 */}
               <section className="panel-card">
                 <div className="panel-header">
                   <div>
@@ -501,7 +725,6 @@ export default function App() {
                   </p>
                 )}
 
-                {/* Subgrid 기반 6대 핵심 지표 */}
                 <div className="metric-grid">
                   <div className="metric-card">
                     <div className="metric-label">
@@ -580,7 +803,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* 일별 방문자 추이 바 차트 & 진단 코멘트 */}
                 <div
                   style={{
                     display: 'grid',
@@ -642,10 +864,9 @@ export default function App() {
                 </div>
               </section>
 
-              {/* 최근 발행 포스팅 및 노출 상태 반응형 테이블 */}
               <section className="panel-card">
                 <div className="panel-header">
-                  <h2 className="panel-title">최근 발행 포스팅 & 네이버 검색 노출(색인) 점검</h2>
+                  <h2 className="panel-title">최근 발행 포스팅 &amp; 네이버 검색 노출(색인) 점검</h2>
                 </div>
                 <div
                   tabIndex={0}
@@ -738,7 +959,7 @@ export default function App() {
       )}
 
       {/* =========================================================
-          TAB 2: 개별 포스팅 정밀 분석 & 금칙어/형태소 필터링
+          TAB 1-2: 개별 포스팅 정밀 분석 & 금칙어/형태소 필터링
       ========================================================= */}
       {activeTab === 'post' && (
         <main>
@@ -747,7 +968,6 @@ export default function App() {
               <fieldset>
                 <legend>포스팅 원고 / URL 정밀 분석 방식 선택</legend>
 
-                {/* 5개 이하 단일 선택이므로 Radio Button 노출 (forms 가이드 준수) */}
                 <div className="radio-group" role="radiogroup" aria-label="분석 방식 선택">
                   <label className="radio-option">
                     <input
@@ -906,7 +1126,6 @@ export default function App() {
 
           {postResult && (
             <>
-              {/* 포스팅 종합 최적화 점수 및 핵심 체크리스트 */}
               <section className="panel-card">
                 <div className="panel-header">
                   <div>
@@ -938,7 +1157,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* 5대 정밀 수치 카드 (Subgrid) */}
                 <div className="metric-grid">
                   <div className="metric-card">
                     <div className="metric-label">
@@ -1004,7 +1222,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* SEO & 품질 점검 체크리스트 */}
                 <h3 style={{ margin: '0 0 0.75rem', fontSize: '1rem' }}>
                   네이버 상위노출 품질 체크리스트
                 </h3>
@@ -1029,7 +1246,6 @@ export default function App() {
                 </div>
               </section>
 
-              {/* 금칙어·심의 주의어 필터링 상세 섹션 */}
               <section className="panel-card">
                 <div className="panel-header">
                   <h2 className="panel-title">
@@ -1114,7 +1330,6 @@ export default function App() {
                 )}
               </section>
 
-              {/* 한국어 형태소 & 키워드 빈도 분석 테이블 */}
               <section className="panel-card">
                 <div className="panel-header">
                   <h2 className="panel-title">
@@ -1226,7 +1441,7 @@ export default function App() {
       )}
 
       {/* =========================================================
-          TAB 3: 포스팅 노출(색인/누락) 여부 단독 점검
+          TAB 1-3: 포스팅 노출(색인/누락) 여부 단독 점검
       ========================================================= */}
       {activeTab === 'exposure' && (
         <main>
@@ -1356,6 +1571,676 @@ export default function App() {
                 </div>
               )}
             </section>
+          )}
+        </main>
+      )}
+
+      {/* =========================================================
+          TAB 2-1: 키워드 정밀 분석 · 포화도 · 자동완성(자완) 확장
+      ========================================================= */}
+      {activeTab === 'keyword' && (
+        <main>
+          <section className="panel-card">
+            <form onSubmit={handleKeywordSubmit} action="/api/keyword/analyze" method="POST" noValidate>
+              <fieldset>
+                <div className="panel-header" style={{ marginBlockEnd: '0.75rem' }}>
+                  <legend style={{ margin: 0 }}>
+                    키워드 검색량 · 문서 발행량 · 경쟁강도(포화도) 및 자동완성 분석
+                  </legend>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    style={{ minBlockSize: '38px', padding: '0.4rem 0.85rem', fontSize: '0.85rem' }}
+                    aria-expanded={showApiConfig}
+                    onClick={() => setShowApiConfig((prev) => !prev)}
+                  >
+                    <KeyRound size={15} />
+                    {showApiConfig ? '네이버 공식 API 설정 닫기' : '네이버 검색광고/오픈API 키 연동 (선택)'}
+                  </button>
+                </div>
+
+                {showApiConfig && (
+                  <div
+                    style={{
+                      padding: '1rem',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '10px',
+                      marginBlockEnd: '1.25rem',
+                    }}
+                  >
+                    <p style={{ margin: '0 0 0.75rem', fontSize: '0.85rem', color: '#475569' }}>
+                      API 키를 입력하지 않아도 실시간 네이버 자동완성(ac.search.naver.com)과 추정 모델로 즉시 동작하며,
+                      검색광고 API 및 오픈 API 키를 입력하면 공식 월간 검색량 및 정확한 총 문서 수가 연동됩니다.
+                    </p>
+                    <div className="form-row">
+                      <div className="form-field-grow">
+                        <label htmlFor="ad-api-key" className="field-label">
+                          검색광고 API Access License
+                        </label>
+                        <input
+                          id="ad-api-key"
+                          name="ad_api_key"
+                          type="text"
+                          value={adApiKey}
+                          onChange={(e) => setAdApiKey(e.target.value)}
+                          autoCorrect="off"
+                          autoCapitalize="off"
+                          spellCheck={false}
+                        />
+                      </div>
+                      <div className="form-field-grow">
+                        <label htmlFor="ad-secret-key" className="field-label">
+                          검색광고 Secret Key
+                        </label>
+                        <input
+                          id="ad-secret-key"
+                          name="ad_secret_key"
+                          type="text"
+                          value={adSecretKey}
+                          onChange={(e) => setAdSecretKey(e.target.value)}
+                          autoCorrect="off"
+                          autoCapitalize="off"
+                          spellCheck={false}
+                        />
+                      </div>
+                      <div style={{ flex: '0 1 180px' }}>
+                        <label htmlFor="ad-cid" className="field-label">
+                          Customer ID
+                        </label>
+                        <input
+                          id="ad-cid"
+                          name="ad_customer_id"
+                          type="text"
+                          value={adCustomerId}
+                          onChange={(e) => setAdCustomerId(e.target.value)}
+                          autoCorrect="off"
+                          autoCapitalize="off"
+                          spellCheck={false}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="form-row">
+                  <div className="form-field-grow">
+                    <label htmlFor="seed-kw-input" className="field-label">
+                      분석할 메인(시드) 키워드 입력 (필수)
+                    </label>
+                    <input
+                      id="seed-kw-input"
+                      name="keyword"
+                      type="text"
+                      required
+                      value={seedKeyword}
+                      onChange={(e) => {
+                        setSeedKeyword(e.target.value);
+                        if (kwError) setKwError('');
+                      }}
+                      placeholder="예: 성수동 브런치, 맥북 프로 M4, 제주도 가족여행"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      enterKeyHint="search"
+                    />
+                  </div>
+                  <button type="submit" className="btn-primary" disabled={kwLoading}>
+                    <Compass size={18} />
+                    {kwLoading ? '키워드·자동완성 분석 중...' : '황금 키워드 발굴 시작'}
+                  </button>
+                </div>
+
+                {/* 추천 시드 키워드 퀵 버튼 */}
+                <div style={{ marginBlockStart: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '0.825rem', color: '#64748b', fontWeight: 600 }}>
+                    인기 분석 예시:
+                  </span>
+                  {['성수동 브런치', '맥북 프로 M4', '강남역 데이트 맛집', '네이버 블로그 상위노출'].map(
+                    (sampleKw) => (
+                      <button
+                        key={sampleKw}
+                        type="button"
+                        className="btn-secondary"
+                        style={{ minBlockSize: '34px', padding: '0.25rem 0.7rem', fontSize: '0.8rem' }}
+                        onClick={() => {
+                          setSeedKeyword(sampleKw);
+                          runKeywordAnalysis(sampleKw);
+                        }}
+                      >
+                        {sampleKw}
+                      </button>
+                    ),
+                  )}
+                </div>
+
+                {kwError && (
+                  <span className="field-error" role="alert" aria-live="polite">
+                    {kwError}
+                  </span>
+                )}
+              </fieldset>
+            </form>
+          </section>
+
+          {kwResult && (
+            <>
+              {/* 시드 키워드 핵심 요약 카드 */}
+              <section className="panel-card">
+                <div className="panel-header">
+                  <div>
+                    <h2 className="panel-title">
+                      <Compass size={20} color="#03c75a" />
+                      &lsquo;{kwResult.seed_keyword}&rsquo; 키워드 정밀 진단
+                    </h2>
+                    <span style={{ fontSize: '0.825rem', color: '#64748b' }}>
+                      데이터 소스: {kwResult.data_source}
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <span
+                      className={`badge ${
+                        kwResult.seed_summary.badge_type === 'pass'
+                          ? 'badge-pass'
+                          : kwResult.seed_summary.badge_type === 'warn'
+                          ? 'badge-warn'
+                          : 'badge-fail'
+                      }`}
+                      style={{ fontSize: '0.925rem', padding: '0.4rem 0.85rem' }}
+                    >
+                      판정: {kwResult.seed_summary.grade} (기회점수{' '}
+                      {kwResult.seed_summary.opportunity_score}점)
+                    </span>
+                    <span className="badge badge-warn" style={{ fontSize: '0.925rem', padding: '0.4rem 0.85rem' }}>
+                      {kwResult.seed_summary.recommended_tier}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="metric-grid">
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>월간 총 검색량</span>
+                      <TrendingUp size={16} color="#03c75a" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">
+                        {kwResult.seed_summary.total_search.toLocaleString()}회
+                      </div>
+                      <div className="metric-sub">
+                        PC {kwResult.seed_summary.pc_search.toLocaleString()} / 모바일{' '}
+                        {kwResult.seed_summary.mobile_search.toLocaleString()} (
+                        {kwResult.seed_summary.mobile_ratio_pct}%)
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>블로그 총 문서 발행량</span>
+                      <FileText size={16} color="#0b57d0" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">
+                        {kwResult.seed_summary.blog_doc_count.toLocaleString()}건
+                      </div>
+                      <div className="metric-sub">누적 발행된 경쟁 블로그 포스트 수</div>
+                    </div>
+                  </div>
+
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>경쟁 강도 (포화도 지수)</span>
+                      <BarChart3 size={16} color="#03c75a" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">{kwResult.seed_summary.saturation_ratio}배</div>
+                      <div className="metric-sub">
+                        문서수 ÷ 월간검색량 (1.0 이하일수록 블루오션)
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>추천 진입 블루오션 키워드</span>
+                      <Sparkles size={16} color="#166534" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">{kwResult.golden_picks.length}개 발굴</div>
+                      <div className="metric-sub">
+                        자동완성 {kwResult.autocomplete_keywords.length}개 · 연관어 동시 분석
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 황금(블루오션) 추천 키워드 하이라이트 */}
+                {kwResult.golden_picks.length > 0 && (
+                  <div
+                    style={{
+                      padding: '1rem 1.25rem',
+                      background: '#ecfdf5',
+                      border: '1px solid #a7f3d0',
+                      borderRadius: '10px',
+                      marginBlockEnd: '1rem',
+                    }}
+                  >
+                    <h3 style={{ margin: '0 0 0.5rem', fontSize: '0.95rem', color: '#065f46' }}>
+                      블라이 가이드 추천: 검색량 대비 문서 발행량이 적은 블루오션 세부 키워드 TOP{' '}
+                      {kwResult.golden_picks.length}
+                    </h3>
+                    <div className="tag-list">
+                      {kwResult.golden_picks.map((gp) => (
+                        <button
+                          key={gp.keyword}
+                          type="button"
+                          className="tag-chip"
+                          style={{
+                            background: '#ffffff',
+                            borderColor: '#03c75a',
+                            cursor: 'pointer',
+                            minBlockSize: '38px',
+                          }}
+                          onClick={() => addKeywordToBulkTracker(gp.keyword)}
+                          title="클릭 시 노출 순위 대량 추적 목록에 추가합니다"
+                        >
+                          <Sparkles size={14} color="#03c75a" />
+                          <strong>{gp.keyword}</strong>
+                          <span style={{ fontSize: '0.78rem', color: '#047857' }}>
+                            (검색 {gp.total_search.toLocaleString()} · 포화도 {gp.saturation_ratio})
+                          </span>
+                          <PlusCircle size={14} color="#03c75a" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* 스마트블록 주제 & 자동완성 검색어 목록 */}
+                {kwResult.smartblock_sections.length > 0 && (
+                  <div style={{ marginBlockEnd: '0.5rem' }}>
+                    <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#475569' }}>
+                      현재 네이버 통합검색 스마트블록/영역 구성:{' '}
+                    </span>
+                    <div className="tag-list" style={{ marginBlockStart: '0.4rem' }}>
+                      {kwResult.smartblock_sections.map((sec) => (
+                        <span key={sec} className="tag-chip">
+                          {sec}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+
+              {/* 자동완성 & 연관 키워드 전체 비교 반응형 테이블 */}
+              <section className="panel-card">
+                <div className="panel-header">
+                  <h2 className="panel-title">
+                    자동완성(자완) 및 연관 키워드 경쟁강도 비교표 ({kwResult.keyword_table.length}개)
+                  </h2>
+                </div>
+
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-labelledby="keyword-table-caption"
+                  className="table-wrapper"
+                >
+                  <table
+                    style={
+                      {
+                        '--label-2': '"월간 총검색량 (PC/모바일)"',
+                        '--label-3': '"블로그 문서수"',
+                        '--label-4': '"경쟁강도(포화도)"',
+                        '--label-5': '"블루오션 판정"',
+                        '--label-6': '"권장 블로그 등급 / 액션"',
+                      } as React.CSSProperties
+                    }
+                  >
+                    <caption id="keyword-table-caption">
+                      시드 키워드 및 자동완성·연관 검색어별 월간 검색량, 문서 발행량, 포화도 비교
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th>키워드 (자완 여부)</th>
+                        <th>월간 총검색량 (PC / 모바일)</th>
+                        <th>블로그 문서수</th>
+                        <th>경쟁강도 (포화도)</th>
+                        <th>블루오션 판정</th>
+                        <th>권장 블로그 등급 / 순위추적</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {kwResult.keyword_table.map((row) => (
+                        <tr key={row.keyword}>
+                          <th>
+                            <span style={{ marginInlineEnd: '0.4rem' }}>{row.keyword}</span>
+                            {row.in_autocomplete && (
+                              <span
+                                className="badge badge-pass"
+                                style={{ fontSize: '0.7rem', padding: '0.15rem 0.45rem' }}
+                              >
+                                자완
+                              </span>
+                            )}
+                          </th>
+                          <td>
+                            <strong>{row.total_search.toLocaleString()}회</strong>{' '}
+                            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                              ({row.pc_search.toLocaleString()} / {row.mobile_search.toLocaleString()})
+                            </span>
+                          </td>
+                          <td>{row.blog_doc_count.toLocaleString()}건</td>
+                          <td>
+                            <strong>{row.saturation_ratio}배</strong>
+                          </td>
+                          <td>
+                            <span
+                              className={`badge ${
+                                row.badge_type === 'pass'
+                                  ? 'badge-pass'
+                                  : row.badge_type === 'warn'
+                                  ? 'badge-warn'
+                                  : 'badge-fail'
+                              }`}
+                            >
+                              {row.grade} ({row.opportunity_score}점)
+                            </span>
+                          </td>
+                          <td>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                              <span style={{ fontSize: '0.825rem', color: '#334155' }}>
+                                {row.recommended_tier}
+                              </span>
+                              <button
+                                type="button"
+                                className="btn-secondary"
+                                style={{ minBlockSize: '32px', padding: '0.25rem 0.6rem', fontSize: '0.78rem' }}
+                                onClick={() => addKeywordToBulkTracker(row.keyword)}
+                              >
+                                <PlusCircle size={13} /> 순위추적 담기
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </>
+          )}
+        </main>
+      )}
+
+      {/* =========================================================
+          TAB 2-2: 다중 키워드 노출 순위 대량 추적
+      ========================================================= */}
+      {activeTab === 'bulkrank' && (
+        <main>
+          <section className="panel-card">
+            <form onSubmit={handleBulkRankSubmit} action="/api/keyword/bulk-rank" method="POST" noValidate>
+              <fieldset>
+                <legend>다중 키워드 통합검색 &amp; 블로그 탭 노출 순위 대량 분석 (최대 30개 동시)</legend>
+
+                <div className="form-group">
+                  <label htmlFor="bulk-blog-id" className="field-label">
+                    내 네이버 블로그 ID 또는 URL (필수)
+                  </label>
+                  <input
+                    id="bulk-blog-id"
+                    name="blog_input"
+                    type="text"
+                    required
+                    value={bulkBlogId}
+                    onChange={(e) => {
+                      setBulkBlogId(e.target.value);
+                      if (bulkError) setBulkError('');
+                    }}
+                    placeholder="예: demo 또는 내 블로그 아이디 (https://blog.naver.com/아이디)"
+                    autoCorrect="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="bulk-kw-textarea" className="field-label">
+                    순위를 추적할 키워드 목록 (줄바꿈 또는 쉼표로 구분, 최대 30개)
+                  </label>
+                  <textarea
+                    id="bulk-kw-textarea"
+                    name="keywords"
+                    required
+                    value={bulkKeywordsText}
+                    onChange={(e) => {
+                      setBulkKeywordsText(e.target.value);
+                      if (bulkError) setBulkError('');
+                    }}
+                    placeholder="한 줄에 하나씩 키워드를 입력하세요."
+                    style={{ minBlockSize: '150px' }}
+                  />
+                </div>
+
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  <button type="submit" className="btn-primary" disabled={bulkLoading}>
+                    <ListOrdered size={18} />
+                    {bulkLoading ? '키워드 대량 순위 조회 중...' : '노출 순위 일괄 조회 시작'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => {
+                      setBulkBlogId('demo');
+                      setBulkKeywordsText(SAMPLE_BULK_KEYWORDS);
+                      runBulkRankCheck('demo', SAMPLE_BULK_KEYWORDS);
+                    }}
+                  >
+                    <Sparkles size={16} />
+                    데모 블로그로 8개 키워드 즉시 테스트
+                  </button>
+                  {bulkResult && (
+                    <button type="button" className="btn-secondary" onClick={downloadBulkRankCsv}>
+                      <Download size={16} />
+                      결과 CSV 다운로드
+                    </button>
+                  )}
+                </div>
+
+                {bulkError && (
+                  <span className="field-error" role="alert" aria-live="polite">
+                    {bulkError}
+                  </span>
+                )}
+              </fieldset>
+            </form>
+          </section>
+
+          {bulkResult && (
+            <>
+              {/* 대량 순위 추적 요약 카드 */}
+              <section className="panel-card">
+                <div className="panel-header">
+                  <h2 className="panel-title">
+                    <ListOrdered size={20} color="#03c75a" />
+                    &lsquo;{bulkResult.blog_id}&rsquo; 키워드 노출 순위 대량 분석 요약
+                  </h2>
+                  <span className="badge badge-pass" style={{ fontSize: '0.925rem', padding: '0.4rem 0.85rem' }}>
+                    1페이지(1~10위) 진입률: {bulkResult.summary.page1_rate_pct}%
+                  </span>
+                </div>
+
+                <div className="metric-grid">
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>총 조회 키워드</span>
+                      <Search size={16} color="#475569" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">{bulkResult.summary.total_keywords}개</div>
+                      <div className="metric-sub">동시 병렬 순위 점검 완료</div>
+                    </div>
+                  </div>
+
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>30위 내 노출 성공</span>
+                      <CheckCircle2 size={16} color="#03c75a" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">{bulkResult.summary.exposed_count}개</div>
+                      <div className="metric-sub">
+                        미노출{' '}
+                        {bulkResult.summary.total_keywords - bulkResult.summary.exposed_count}개
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>TOP 3 최상위 노출</span>
+                      <Sparkles size={16} color="#0b57d0" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">{bulkResult.summary.top3_count}개</div>
+                      <div className="metric-sub">
+                        1페이지(10위 내) {bulkResult.summary.page1_count}개
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="metric-card">
+                    <div className="metric-label">
+                      <span>노출 키워드 평균 순위</span>
+                      <TrendingUp size={16} color="#166534" />
+                    </div>
+                    <div className="metric-value-box">
+                      <div className="metric-value">
+                        {bulkResult.summary.avg_exposed_rank
+                          ? `${bulkResult.summary.avg_exposed_rank}위`
+                          : '-'}
+                      </div>
+                      <div className="metric-sub">노출된 포스트 기준 평균 순위</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* 키워드별 순위 결과 반응형 테이블 */}
+              <section className="panel-card">
+                <div className="panel-header">
+                  <h2 className="panel-title">키워드별 통합검색 &amp; 블로그 탭 노출 순위 상세</h2>
+                </div>
+
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-labelledby="bulk-rank-caption"
+                  className="table-wrapper"
+                >
+                  <table
+                    style={
+                      {
+                        '--label-2': '"노출 상태 요약"',
+                        '--label-3': '"통합검색 순위"',
+                        '--label-4': '"블로그 탭 순위"',
+                        '--label-5': '"노출된 내 포스팅"',
+                        '--label-6': '"현재 1위 블로그"',
+                      } as React.CSSProperties
+                    }
+                  >
+                    <caption id="bulk-rank-caption">
+                      입력한 키워드 목록에 대한 내 블로그의 네이버 통합검색 및 블로그 탭 노출 순위
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th>키워드</th>
+                        <th>노출 상태 요약</th>
+                        <th>통합검색(메인)</th>
+                        <th>블로그 탭(VIEW)</th>
+                        <th>노출된 내 포스팅</th>
+                        <th>현재 1위 블로그</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {bulkResult.results.map((item) => (
+                        <tr key={item.keyword}>
+                          <th>{item.keyword}</th>
+                          <td>
+                            <span
+                              className={`badge ${
+                                item.status_badge === 'pass'
+                                  ? 'badge-pass'
+                                  : item.status_badge === 'warn'
+                                  ? 'badge-warn'
+                                  : 'badge-fail'
+                              }`}
+                            >
+                              {item.status_text}
+                            </span>
+                          </td>
+                          <td>
+                            <strong>
+                              {item.main_search_rank ? `${item.main_search_rank}위` : '-'}
+                            </strong>
+                          </td>
+                          <td>
+                            <strong>
+                              {item.blog_tab_rank ? `${item.blog_tab_rank}위` : '순위 밖'}
+                            </strong>
+                          </td>
+                          <td>
+                            {item.matched_post_url ? (
+                              <a
+                                href={item.matched_post_url}
+                                target="_blank"
+                                rel="noreferrer"
+                                style={{
+                                  color: '#0b57d0',
+                                  textDecoration: 'none',
+                                  fontWeight: 600,
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.3rem',
+                                }}
+                              >
+                                {item.matched_post_title || '내 포스트 보기'}{' '}
+                                <ExternalLink size={13} />
+                              </a>
+                            ) : (
+                              <span style={{ color: '#94a3b8' }}>-</span>
+                            )}
+                          </td>
+                          <td>
+                            {item.top1_url ? (
+                              <a
+                                href={item.top1_url}
+                                target="_blank"
+                                rel="noreferrer"
+                                style={{
+                                  color: '#475569',
+                                  textDecoration: 'none',
+                                  fontSize: '0.85rem',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.25rem',
+                                }}
+                              >
+                                {item.top1_blog_id} <ExternalLink size={13} />
+                              </a>
+                            ) : (
+                              <span style={{ color: '#94a3b8' }}>-</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </>
           )}
         </main>
       )}

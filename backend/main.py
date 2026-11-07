@@ -1,0 +1,317 @@
+"""
+Blai Clone - Step 1 Backend API (FastAPI)
+1. 블로그 기본 지표 진단 (/api/blog/diagnose)
+2. 개별 포스팅 URL 정밀 분석 (/api/post/analyze-url)
+3. 발행 전 원고(텍스트) 정밀 분석 및 금칙어 점검 (/api/post/analyze-text)
+4. 포스팅 노출(색인/누락) 여부 점검 (/api/post/check-exposure)
+"""
+from typing import Optional
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from analyzers.naver_blog_scraper import (
+    fetch_blog_overview,
+    fetch_post_content,
+    check_post_exposure,
+    parse_naver_blog_input,
+)
+from analyzers.morpheme_analyzer import analyze_text_morphemes
+from analyzers.forbidden_words import analyze_forbidden_words
+
+app = FastAPI(
+    title="Blai Studio API - Step 1: 블로그 및 포스팅 진단/분석",
+    version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+class BlogDiagnoseRequest(BaseModel):
+    blog_input: str = Field(..., description="네이버 블로그 ID 또는 블로그 URL")
+
+
+class PostUrlAnalyzeRequest(BaseModel):
+    post_url: str = Field(..., description="네이버 블로그 개별 포스팅 URL")
+    target_keyword: Optional[str] = Field(None, description="노출 순위를 함께 점검할 타겟 키워드 (선택)")
+
+
+class PostTextAnalyzeRequest(BaseModel):
+    title: str = Field("", description="포스팅 제목")
+    body: str = Field(..., description="포스팅 본문 원고 텍스트")
+    image_count: int = Field(0, description="예상 첨부 이미지 개수")
+
+
+class ExposureCheckRequest(BaseModel):
+    query: str = Field(..., description="검색할 포스팅 제목 또는 타겟 키워드")
+    blog_input: Optional[str] = Field(None, description="내 블로그 ID 또는 포스팅 URL")
+
+
+def _compute_post_seo_score(
+    morphemes: dict,
+    forbidden: dict,
+    structure: dict,
+    exposure: Optional[dict] = None,
+) -> dict:
+    """
+    포스팅의 글자 수, 이미지 수, 제목-본문 키워드 일치도, 금칙어 유무 등을 종합하여
+    100점 만점의 포스팅 최적화 점수와 체크리스트를 생성합니다.
+    """
+    score = 50
+    checks = []
+
+    char_no_space = morphemes.get("char_without_spaces", 0)
+    if 1200 <= char_no_space <= 2800:
+        score += 18
+        checks.append({
+            "label": "본문 글자 수 (공백 제외)",
+            "status": "pass",
+            "detail": f"{char_no_space:,}자 (권장 1,200~2,800자 구간 충족)",
+        })
+    elif 700 <= char_no_space < 1200 or 2800 < char_no_space <= 3800:
+        score += 10
+        checks.append({
+            "label": "본문 글자 수 (공백 제외)",
+            "status": "warn",
+            "detail": f"{char_no_space:,}자 (권장 1,200~2,800자 대비 다소 짧거나 김)",
+        })
+    else:
+        checks.append({
+            "label": "본문 글자 수 (공백 제외)",
+            "status": "fail",
+            "detail": f"{char_no_space:,}자 (최소 800~1,200자 이상 작성을 권장합니다)",
+        })
+
+    img_count = structure.get("image_count", 0)
+    if img_count >= 6:
+        score += 12
+        checks.append({
+            "label": "본문 이미지 구성",
+            "status": "pass",
+            "detail": f"실제 이미지 {img_count}장 포함 (시각 자료 풍부)",
+        })
+    elif img_count >= 3:
+        score += 7
+        checks.append({
+            "label": "본문 이미지 구성",
+            "status": "warn",
+            "detail": f"이미지 {img_count}장 (상위 노출을 위해 6~15장 내외 첨부 권장)",
+        })
+    else:
+        checks.append({
+            "label": "본문 이미지 구성",
+            "status": "fail",
+            "detail": f"이미지 {img_count}장 (직접 촬영/편집한 사진 추가 필요)",
+        })
+
+    matched_top5 = morphemes.get("title_matched_top5", [])
+    if len(matched_top5) >= 2:
+        score += 10
+        checks.append({
+            "label": "제목-본문 핵심 키워드 일관성",
+            "status": "pass",
+            "detail": f"본문 상위 키워드({', '.join(matched_top5[:3])})가 제목에 정확히 반영됨",
+        })
+    elif len(matched_top5) == 1:
+        score += 5
+        checks.append({
+            "label": "제목-본문 핵심 키워드 일관성",
+            "status": "warn",
+            "detail": f"본문 상위 키워드 중 '{matched_top5[0]}' 1개만 제목에 포함됨",
+        })
+    else:
+        checks.append({
+            "label": "제목-본문 핵심 키워드 일관성",
+            "status": "fail",
+            "detail": "본문 최다 빈도 명사가 제목에 포함되지 않았습니다.",
+        })
+
+    stuffing = morphemes.get("stuffing_warnings", [])
+    if not stuffing:
+        score += 5
+        checks.append({
+            "label": "키워드 과다 반복(어뷰징) 안전성",
+            "status": "pass",
+            "detail": "특정 단어 과다 반복 없이 자연스러운 형태소 분포",
+        })
+    else:
+        score -= 8
+        checks.append({
+            "label": "키워드 과다 반복(어뷰징) 안전성",
+            "status": "fail",
+            "detail": stuffing[0],
+        })
+
+    if forbidden.get("risk_level") == "safe":
+        score += 5
+        checks.append({
+            "label": "금칙어·심의 위험 단어 필터링",
+            "status": "pass",
+            "detail": f"위험 단어 {forbidden.get('total_occurrences', 0)}건 (안전)",
+        })
+    else:
+        score -= min(25, forbidden.get("total_occurrences", 1) * 5)
+        checks.append({
+            "label": "금칙어·심의 위험 단어 필터링",
+            "status": "fail",
+            "detail": f"주의/위험 단어 {forbidden.get('total_flagged_types', 0)}종 ({forbidden.get('total_occurrences', 0)}회) 발견 — 대체어 수정 권장",
+        })
+
+    if exposure and exposure.get("checked"):
+        if exposure.get("is_indexed"):
+            checks.append({
+                "label": "네이버 검색 노출(색인) 상태",
+                "status": "pass",
+                "detail": exposure.get("status_label", "정상 노출"),
+            })
+        else:
+            checks.append({
+                "label": "네이버 검색 노출(색인) 상태",
+                "status": "fail",
+                "detail": exposure.get("status_label", "미노출 의심"),
+            })
+
+    score = max(10, min(100, score))
+    return {"total_score": score, "checklist": checks}
+
+
+@app.get("/api/health")
+async def health():
+    return {"status": "ok", "step": 1, "service": "Blai Clone Backend"}
+
+
+@app.post("/api/blog/diagnose")
+async def api_diagnose_blog(req: BlogDiagnoseRequest):
+    try:
+        data = await fetch_blog_overview(req.blog_input)
+        return data
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"블로그 진단 중 오류가 발생했습니다: {e}")
+
+
+@app.post("/api/post/analyze-url")
+async def api_analyze_post_url(req: PostUrlAnalyzeRequest):
+    try:
+        post_data = await fetch_post_content(req.post_url)
+        morphemes = analyze_text_morphemes(post_data["title"], post_data["body_text"])
+        forbidden = analyze_forbidden_words(post_data["title"] + "\n" + post_data["body_text"])
+
+        # 제목 기준 색인 점검 + 선택적 타겟 키워드 노출 순위 점검
+        title_exposure = await check_post_exposure(
+            title=post_data["title"],
+            blog_id=post_data["blog_id"],
+            log_no=post_data["log_no"],
+        )
+        keyword_exposure = None
+        if req.target_keyword and req.target_keyword.strip():
+            keyword_exposure = await check_post_exposure(
+                title=post_data["title"],
+                blog_id=post_data["blog_id"],
+                log_no=post_data["log_no"],
+                keyword=req.target_keyword.strip(),
+            )
+
+        seo_evaluation = _compute_post_seo_score(
+            morphemes=morphemes,
+            forbidden=forbidden,
+            structure=post_data["structure"],
+            exposure=title_exposure,
+        )
+
+        return {
+            "mode": "url",
+            "post_info": {
+                "blog_id": post_data["blog_id"],
+                "log_no": post_data["log_no"],
+                "post_url": post_data["post_url"],
+                "title": post_data["title"],
+                "category": post_data["category"],
+                "published_at": post_data["published_at"],
+            },
+            "structure": post_data["structure"],
+            "morphemes": morphemes,
+            "forbidden": forbidden,
+            "title_exposure": title_exposure,
+            "keyword_exposure": keyword_exposure,
+            "seo_evaluation": seo_evaluation,
+            "body_preview": post_data["body_text"][:600],
+            "full_body": post_data["body_text"],
+        }
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"포스팅 URL 분석 중 오류가 발생했습니다: {e}")
+
+
+@app.post("/api/post/analyze-text")
+async def api_analyze_post_text(req: PostTextAnalyzeRequest):
+    if not req.body or not req.body.strip():
+        raise HTTPException(status_code=400, detail="분석할 본문 텍스트를 입력해 주세요.")
+
+    morphemes = analyze_text_morphemes(req.title, req.body)
+    forbidden = analyze_forbidden_words(req.title + "\n" + req.body)
+    structure = {
+        "image_count": req.image_count,
+        "sticker_count": 0,
+        "video_count": 0,
+        "map_count": 0,
+        "quote_count": 0,
+        "subheading_count": 0,
+        "link_count": len(
+            [w for w in req.body.split() if w.startswith("http://") or w.startswith("https://")]
+        ),
+        "links": [],
+    }
+    seo_evaluation = _compute_post_seo_score(
+        morphemes=morphemes,
+        forbidden=forbidden,
+        structure=structure,
+        exposure=None,
+    )
+
+    return {
+        "mode": "text",
+        "post_info": {
+            "blog_id": "draft",
+            "log_no": None,
+            "post_url": None,
+            "title": req.title or "(제목 미입력)",
+            "category": "발행 전 초안 점검",
+            "published_at": "작성 중",
+        },
+        "structure": structure,
+        "morphemes": morphemes,
+        "forbidden": forbidden,
+        "title_exposure": None,
+        "keyword_exposure": None,
+        "seo_evaluation": seo_evaluation,
+        "body_preview": req.body[:600],
+        "full_body": req.body,
+    }
+
+
+@app.post("/api/post/check-exposure")
+async def api_check_exposure(req: ExposureCheckRequest):
+    blog_id = None
+    log_no = None
+    if req.blog_input and req.blog_input.strip():
+        try:
+            blog_id, log_no = parse_naver_blog_input(req.blog_input.strip())
+        except ValueError:
+            blog_id = req.blog_input.strip()
+
+    result = await check_post_exposure(
+        title=req.query,
+        blog_id=blog_id,
+        log_no=log_no,
+        keyword=req.query,
+    )
+    return result

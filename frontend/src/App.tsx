@@ -1,3 +1,4 @@
+import { SuitePanels } from './SuitePanels';
 import React, { useState } from 'react';
 import {
   Activity,
@@ -339,10 +340,46 @@ const SAMPLE_BULK_KEYWORDS = [
   '직장인 부업 블로그 루틴',
 ].join('\n');
 
+const API_BASE = 'http://127.0.0.1:8010';
+
+async function apiPost<T = any>(
+  path: string,
+  payload: unknown,
+  fallbackError: string,
+): Promise<T> {
+  let resp: Response;
+  try {
+    resp = await fetch(`${API_BASE}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error(
+      `백엔드 서버(${API_BASE})에 연결할 수 없습니다. 서버가 실행 중인지 확인해 주세요.`,
+    );
+  }
+
+  const rawText = await resp.text();
+  let data: any = null;
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      throw new Error(
+        `서버 응답 파싱에 실패했습니다 (HTTP ${resp.status}). 잠시 후 다시 시도해 주세요.`,
+      );
+    }
+  }
+
+  if (!resp.ok) {
+    throw new Error(data?.detail || fallbackError);
+  }
+  return data as T;
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<
-    'blog' | 'post' | 'exposure' | 'keyword' | 'bulkrank' | 'aiwriter' | 'pumasi'
-  >('pumasi');
+  const [activeTab, setActiveTab] = useState<string>('blog-ranking');
 
   // 1. 블로그 기본 지표 진단 상태
   const [blogInput, setBlogInput] = useState('');
@@ -432,19 +469,15 @@ export default function App() {
     setPumasiError('');
     setPumasiLoading(true);
     try {
-      const resp = await fetch('/api/pumasi/check', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await apiPost<PumasiCheckResponse>(
+        '/api/pumasi/check',
+        {
           post_urls: urlLines,
           participants: memberLines,
           min_char_length: Number(minLen) || 15,
-        }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.detail || '품앗이 댓글 현황 조회에 실패했습니다.');
-      }
+        },
+        '품앗이 댓글 현황 조회에 실패했습니다.',
+      );
       setPumasiResult(data);
     } catch (err: any) {
       setPumasiError(err.message || '품앗이 댓글 점검 중 오류가 발생했습니다.');
@@ -490,15 +523,11 @@ export default function App() {
     setBlogFieldError('');
     setBlogLoading(true);
     try {
-      const resp = await fetch('/api/blog/diagnose', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ blog_input: trimmed }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.detail || '블로그 진단 요청에 실패했습니다.');
-      }
+      const data = await apiPost<BlogDiagnosisResponse>(
+        '/api/blog/diagnose',
+        { blog_input: trimmed },
+        '블로그 진단 요청에 실패했습니다.',
+      );
       setBlogResult(data);
     } catch (err: any) {
       setBlogFieldError(err.message || '오류가 발생했습니다.');
@@ -521,18 +550,14 @@ export default function App() {
     setPostFieldError('');
     setPostLoading(true);
     try {
-      const resp = await fetch('/api/post/analyze-url', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await apiPost<PostAnalysisResponse>(
+        '/api/post/analyze-url',
+        {
           post_url: trimmed,
           target_keyword: keywordOpt?.trim() || null,
-        }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.detail || '포스팅 URL 분석에 실패했습니다.');
-      }
+        },
+        '포스팅 URL 분석에 실패했습니다.',
+      );
       setPostResult(data);
     } catch (err: any) {
       setPostFieldError(err.message || '포스팅 분석 중 오류가 발생했습니다.');
@@ -549,19 +574,15 @@ export default function App() {
     setPostFieldError('');
     setPostLoading(true);
     try {
-      const resp = await fetch('/api/post/analyze-text', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await apiPost<PostAnalysisResponse>(
+        '/api/post/analyze-text',
+        {
           title: draftTitle,
           body: draftBody,
           image_count: Number(draftImageCount) || 0,
-        }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.detail || '원고 분석에 실패했습니다.');
-      }
+        },
+        '원고 분석에 실패했습니다.',
+      );
       setPostResult(data);
     } catch (err: any) {
       setPostFieldError(err.message || '원고 분석 중 오류가 발생했습니다.');
@@ -588,18 +609,14 @@ export default function App() {
     setExpError('');
     setExpLoading(true);
     try {
-      const resp = await fetch('/api/post/check-exposure', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await apiPost<ExposureResult>(
+        '/api/post/check-exposure',
+        {
           query: expQuery.trim(),
           blog_input: expBlogInput.trim() || null,
-        }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.detail || '노출 여부 조회에 실패했습니다.');
-      }
+        },
+        '노출 여부 조회에 실패했습니다.',
+      );
       setExpResult(data);
     } catch (err: any) {
       setExpError(err.message || '노출 여부 조회 중 오류가 발생했습니다.');
@@ -617,22 +634,18 @@ export default function App() {
     setKwError('');
     setKwLoading(true);
     try {
-      const resp = await fetch('/api/keyword/analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await apiPost<KeywordStrategyResponse>(
+        '/api/keyword/analyze',
+        {
           keyword: trimmed,
           ad_api_key: adApiKey.trim() || null,
           ad_secret_key: adSecretKey.trim() || null,
           ad_customer_id: adCustomerId.trim() || null,
           naver_client_id: naverClientId.trim() || null,
           naver_client_secret: naverClientSecret.trim() || null,
-        }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.detail || '키워드 분석에 실패했습니다.');
-      }
+        },
+        '키워드 분석에 실패했습니다.',
+      );
       setKwResult(data);
     } catch (err: any) {
       setKwError(err.message || '키워드 분석 중 오류가 발생했습니다.');
@@ -665,18 +678,14 @@ export default function App() {
     setBulkError('');
     setBulkLoading(true);
     try {
-      const resp = await fetch('/api/keyword/bulk-rank', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await apiPost<BulkRankResponse>(
+        '/api/keyword/bulk-rank',
+        {
           blog_input: trimmedBlog,
           keywords: lines,
-        }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.detail || '순위 대량 조회에 실패했습니다.');
-      }
+        },
+        '순위 대량 조회에 실패했습니다.',
+      );
       setBulkResult(data);
     } catch (err: any) {
       setBulkError(err.message || '순위 대량 조회 중 오류가 발생했습니다.');
@@ -749,18 +758,14 @@ export default function App() {
   const handleExtractStylePreview = async () => {
     setAiError('');
     try {
-      const resp = await fetch('/api/ai/extract-style', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await apiPost<StyleProfile>(
+        '/api/ai/extract-style',
+        {
           style_url_or_id: aiStyleUrl.trim() || null,
           tone_preset: aiTonePreset,
-        }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.detail || '말투 분석에 실패했습니다.');
-      }
+        },
+        '말투 분석에 실패했습니다.',
+      );
       setAiStylePreview(data);
     } catch (err: any) {
       setAiError(err.message || '말투 추출 중 오류가 발생했습니다.');
@@ -780,10 +785,9 @@ export default function App() {
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
-      const resp = await fetch('/api/ai/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await apiPost<AiWriterResponse>(
+        '/api/ai/generate',
+        {
           target_keyword: aiTargetKw.trim(),
           sub_keywords: subList,
           topic_summary: aiTopicSummary.trim(),
@@ -797,12 +801,9 @@ export default function App() {
           })),
           sponsorship_type: aiSponsorship,
           gemini_api_key: aiGeminiKey.trim() || null,
-        }),
-      });
-      const data: AiWriterResponse = await resp.json();
-      if (!resp.ok) {
-        throw new Error((data as any).detail || 'AI 원고 생성에 실패했습니다.');
-      }
+        },
+        'AI 원고 생성에 실패했습니다.',
+      );
       setAiResult(data);
       setEditableAiTitle(data.draft.title);
       setEditableAiBody(data.draft.body);
@@ -862,79 +863,236 @@ export default function App() {
         </nav>
       </header>
 
-      {/* 1~3단계 전체 기능 탭 */}
-      <div className="nav-tabs" role="tablist" aria-label="기능 선택">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'blog'}
-          className={`nav-tab-btn ${activeTab === 'blog' ? 'selected' : ''}`}
-          onClick={() => setActiveTab('blog')}
-        >
-          <BarChart3 size={18} />
-          1-1. 블로그 지수 진단
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'post'}
-          className={`nav-tab-btn ${activeTab === 'post' ? 'selected' : ''}`}
-          onClick={() => setActiveTab('post')}
-        >
-          <FileText size={18} />
-          1-2. 형태소·금칙어 분석
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'exposure'}
-          className={`nav-tab-btn ${activeTab === 'exposure' ? 'selected' : ''}`}
-          onClick={() => setActiveTab('exposure')}
-        >
-          <FileSearch size={18} />
-          1-3. 색인/누락 점검
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'keyword'}
-          className={`nav-tab-btn ${activeTab === 'keyword' ? 'selected' : ''}`}
-          onClick={() => setActiveTab('keyword')}
-        >
-          <Compass size={18} />
-          2-1. 황금키워드 발굴
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'bulkrank'}
-          className={`nav-tab-btn ${activeTab === 'bulkrank' ? 'selected' : ''}`}
-          onClick={() => setActiveTab('bulkrank')}
-        >
-          <ListOrdered size={18} />
-          2-2. 순위 대량 추적
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'aiwriter'}
-          className={`nav-tab-btn ${activeTab === 'aiwriter' ? 'selected' : ''}`}
-          onClick={() => setActiveTab('aiwriter')}
-        >
-          <PenTool size={18} />
-          3. AI 내 말투·사진 글쓰기
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'pumasi'}
-          className={`nav-tab-btn ${activeTab === 'pumasi' ? 'selected' : ''}`}
-          onClick={() => setActiveTab('pumasi')}
-        >
-          <Activity size={18} />
-          5. 품앗이 댓글 현황 점검
-        </button>
-      </div>
+      {/* 6대 대분류 · 24개 전체 메뉴 좌측 사이드바 & 우측 워크스페이스 */}
+      <div className="layout-with-sidebar">
+        <aside className="sidebar-nav" aria-label="BLAI 전체 기능 메뉴">
+          <div className="sidebar-group">
+            <div className="sidebar-cat-title">1. 블로그 분석</div>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'blog-ranking' ? 'active' : ''}`}
+              onClick={() => setActiveTab('blog-ranking')}
+            >
+              <span>블로그 랭킹</span>
+              <span className="sidebar-menu-tag">주간순위</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'blog-exposure' ? 'active' : ''}`}
+              onClick={() => setActiveTab('blog-exposure')}
+            >
+              <span>블로그 노출 성과</span>
+              <span className="sidebar-menu-tag">회차기록</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'blog' ? 'active' : ''}`}
+              onClick={() => setActiveTab('blog')}
+            >
+              <span>블로그 기본 진단</span>
+              <span className="sidebar-menu-tag">방문자</span>
+            </button>
+          </div>
+
+          <div className="sidebar-group">
+            <div className="sidebar-cat-title">2. 키워드 분석</div>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'keyword' ? 'active' : ''}`}
+              onClick={() => setActiveTab('keyword')}
+            >
+              <span>키워드 기본 조회</span>
+              <span className="sidebar-menu-tag">검색량</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'keyword-connection' ? 'active' : ''}`}
+              onClick={() => setActiveTab('keyword-connection')}
+            >
+              <span>키워드 연결 분석</span>
+              <span className="sidebar-menu-tag">연관·추출</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'keyword-insight' ? 'active' : ''}`}
+              onClick={() => setActiveTab('keyword-insight')}
+            >
+              <span>키워드 인사이트</span>
+              <span className="sidebar-menu-tag">마이닝·비교</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'blue-ocean' ? 'active' : ''}`}
+              onClick={() => setActiveTab('blue-ocean')}
+            >
+              <span>블루오션 키워드</span>
+              <span className="sidebar-menu-tag">1P빈자리</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'search-area' ? 'active' : ''}`}
+              onClick={() => setActiveTab('search-area')}
+            >
+              <span>통합검색 영역 분석</span>
+              <span className="sidebar-menu-tag">영역순서띠</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'high-value' ? 'active' : ''}`}
+              onClick={() => setActiveTab('high-value')}
+            >
+              <span>고단가 상업 키워드</span>
+              <span className="sidebar-menu-tag">3순위입찰가</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'keyword-history' ? 'active' : ''}`}
+              onClick={() => setActiveTab('keyword-history')}
+            >
+              <span>키워드 노출 내역</span>
+              <span className="sidebar-menu-tag">12회차</span>
+            </button>
+          </div>
+
+          <div className="sidebar-group">
+            <div className="sidebar-cat-title">3. 포스팅 분석</div>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'post-integrated' ? 'active' : ''}`}
+              onClick={() => setActiveTab('post-integrated')}
+            >
+              <span>포스팅 통합 분석</span>
+              <span className="sidebar-menu-tag">제목·링크</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'competitor-analysis' ? 'active' : ''}`}
+              onClick={() => setActiveTab('competitor-analysis')}
+            >
+              <span>경쟁 포스팅 분석</span>
+              <span className="sidebar-menu-tag">상위글비교</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'autocomplete-index' ? 'active' : ''}`}
+              onClick={() => setActiveTab('autocomplete-index')}
+            >
+              <span>자완 색인 분석</span>
+              <span className="sidebar-menu-tag">자동완성</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'post' ? 'active' : ''}`}
+              onClick={() => setActiveTab('post')}
+            >
+              <span>형태소·금칙어 상세</span>
+              <span className="sidebar-menu-tag">Kiwi</span>
+            </button>
+          </div>
+
+          <div className="sidebar-group">
+            <div className="sidebar-cat-title">4. 순위 분석</div>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'bulkrank' ? 'active' : ''}`}
+              onClick={() => setActiveTab('bulkrank')}
+            >
+              <span>순위 대량 분석</span>
+              <span className="sidebar-menu-tag">30개조회</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'rank-monitoring' ? 'active' : ''}`}
+              onClick={() => setActiveTab('rank-monitoring')}
+            >
+              <span>순위 모니터링</span>
+              <span className="sidebar-menu-tag">핀고정궤적</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'search-exposure' ? 'active' : ''}`}
+              onClick={() => setActiveTab('search-exposure')}
+            >
+              <span>통합검색 노출 분석</span>
+              <span className="sidebar-menu-tag">카페·웹·플</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'exposure' ? 'active' : ''}`}
+              onClick={() => setActiveTab('exposure')}
+            >
+              <span>단일 글 누락 점검</span>
+              <span className="sidebar-menu-tag">색인확인</span>
+            </button>
+          </div>
+
+          <div className="sidebar-group">
+            <div className="sidebar-cat-title">5. 인플루언서 분석</div>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'keyword-challenge' ? 'active' : ''}`}
+              onClick={() => setActiveTab('keyword-challenge')}
+            >
+              <span>키워드 챌린지</span>
+              <span className="sidebar-menu-tag">참여수기회</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'influencer-ranking' ? 'active' : ''}`}
+              onClick={() => setActiveTab('influencer-ranking')}
+            >
+              <span>인플 순위 분석</span>
+              <span className="sidebar-menu-tag">챌린지성과</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'challenge-extract' ? 'active' : ''}`}
+              onClick={() => setActiveTab('challenge-extract')}
+            >
+              <span>키챌 색인 분석</span>
+              <span className="sidebar-menu-tag">챌린지추출</span>
+            </button>
+          </div>
+
+          <div className="sidebar-group">
+            <div className="sidebar-cat-title">6. 메이트 &amp; 확장도구</div>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'mate-ranking' ? 'active' : ''}`}
+              onClick={() => setActiveTab('mate-ranking')}
+            >
+              <span>메이트 랭킹</span>
+              <span className="sidebar-menu-tag">AI브리핑</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'mate-trend' ? 'active' : ''}`}
+              onClick={() => setActiveTab('mate-trend')}
+            >
+              <span>메이트 월간 변동</span>
+              <span className="sidebar-menu-tag">신규·탈락</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'aiwriter' ? 'active' : ''}`}
+              onClick={() => setActiveTab('aiwriter')}
+            >
+              <span>AI 내 말투 글쓰기</span>
+              <span className="sidebar-menu-tag">멀티모달</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'pumasi' ? 'active' : ''}`}
+              onClick={() => setActiveTab('pumasi')}
+            >
+              <span>품앗이 댓글 점검</span>
+              <span className="sidebar-menu-tag">댓글대조</span>
+            </button>
+          </div>
+        </aside>
+
+        <div className="workspace-content">
+          <SuitePanels activeMenu={activeTab} apiPost={apiPost} />
 
       {/* =========================================================
           TAB 1-1: 블로그 기본 지표 및 지수 진단
@@ -3331,6 +3489,8 @@ export default function App() {
           )}
         </main>
       )}
+        </div>
+      </div>
     </div>
   );
 }

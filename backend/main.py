@@ -463,3 +463,358 @@ async def api_pumasi_check(req: PumasiCheckRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"품앗이 댓글 현황 점검 중 오류가 발생했습니다: {e}")
 
+
+# =====================================================================
+# 전체 20종 기능 확장 API 라우트 (카테고리 1 ~ 카테고리 6)
+# =====================================================================
+from database import init_db
+from analyzers.post_suite_analyzer import (
+    analyze_integrated_post,
+    analyze_competitor_posts,
+    analyze_autocomplete_index,
+)
+from analyzers.rank_suite_analyzer import (
+    analyze_bulk_rank_enhanced,
+    get_rank_monitoring_dashboard,
+    add_and_measure_monitor_keyword,
+    remove_monitor_keyword,
+    refresh_all_monitored_keywords,
+    analyze_integrated_search_exposure,
+)
+from analyzers.keyword_suite_analyzer import (
+    analyze_keyword_connection,
+    analyze_keyword_insight,
+    discover_blue_ocean_keywords,
+    analyze_search_area_strips,
+    analyze_high_value_keywords,
+    analyze_keyword_exposure_history,
+)
+from analyzers.blog_suite_analyzer import (
+    analyze_blog_ranking,
+    analyze_blog_exposure_performance,
+    analyze_keyword_challenge,
+    analyze_influencer_ranking,
+    analyze_challenge_keyword_extract,
+    analyze_mate_ranking,
+    analyze_mate_monthly_trend,
+)
+
+init_db()
+
+
+class BlogRankingRequest(BaseModel):
+    category: str = "전체"
+    my_blog_input: Optional[str] = None
+
+
+class BlogExposurePerfRequest(BaseModel):
+    blog_input: str = "demo"
+
+
+class KeywordConnectionRequest(BaseModel):
+    keyword: str
+
+
+class KeywordInsightRequest(BaseModel):
+    seed_keyword: str
+    bulk_keywords: Optional[List[str]] = None
+
+
+class BlueOceanRequest(BaseModel):
+    category: str = "전체"
+    tier_filter: str = "전체"
+    custom_seed: Optional[str] = None
+
+
+class SearchAreaRequest(BaseModel):
+    area_filter: str = "전체"
+    custom_keywords: Optional[List[str]] = None
+
+
+class HighValueKeywordRequest(BaseModel):
+    grade_filter: str = "전체"
+    search_query: Optional[str] = None
+
+
+class KeywordHistoryRequest(BaseModel):
+    keyword: str
+
+
+class IntegratedPostRequest(BaseModel):
+    mode: str = "text"
+    title: str = ""
+    body: str = ""
+    image_count: int = 8
+    post_url: Optional[str] = None
+
+
+class CompetitorPostRequest(BaseModel):
+    keyword: str
+    my_mode: str = "text"
+    my_title: str = ""
+    my_body: str = ""
+    my_image_count: int = 8
+    my_post_url: Optional[str] = None
+
+
+class AutocompleteIndexRequest(BaseModel):
+    seed_keyword: str = ""
+    mode: str = "text"
+    title: str = ""
+    body: str = ""
+    post_url: Optional[str] = None
+
+
+class RankMonitorListRequest(BaseModel):
+    blog_input: str = "demo"
+
+
+class RankMonitorModifyRequest(BaseModel):
+    blog_input: str = "demo"
+    keyword: str
+
+
+class IntegratedSearchExposureRequest(BaseModel):
+    target_type: str = "blog"
+    target_input: str = "demo"
+    keywords: List[str]
+
+
+class KeywordChallengeRequest(BaseModel):
+    category: str = "전체"
+    sort_by: str = "opportunity"
+    search_query: Optional[str] = None
+
+
+class InfluencerRankingRequest(BaseModel):
+    influencer_input: str = "demo_influencer"
+
+
+class ChallengeExtractRequest(BaseModel):
+    mode: str = "text"
+    title: str = ""
+    body: str = ""
+    post_url: Optional[str] = None
+
+
+class MateRankingRequest(BaseModel):
+    category: str = "전체"
+
+
+class MateTrendRequest(BaseModel):
+    blog_search: Optional[str] = None
+
+
+@app.post("/api/blog/ranking")
+async def api_blog_ranking(req: BlogRankingRequest):
+    try:
+        return await analyze_blog_ranking(req.category, req.my_blog_input)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/blog/exposure-performance")
+async def api_blog_exposure_perf(req: BlogExposurePerfRequest):
+    try:
+        return await analyze_blog_exposure_performance(req.blog_input)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/keyword/connection")
+async def api_keyword_connection(req: KeywordConnectionRequest):
+    try:
+        return await analyze_keyword_connection(req.keyword)
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/keyword/insight")
+async def api_keyword_insight(req: KeywordInsightRequest):
+    try:
+        return await analyze_keyword_insight(req.seed_keyword, req.bulk_keywords)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/keyword/blue-ocean")
+async def api_keyword_blue_ocean(req: BlueOceanRequest):
+    try:
+        return await discover_blue_ocean_keywords(req.category, req.tier_filter, req.custom_seed)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/keyword/search-area")
+async def api_keyword_search_area(req: SearchAreaRequest):
+    try:
+        return await analyze_search_area_strips(req.area_filter, req.custom_keywords)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/keyword/high-value")
+async def api_keyword_high_value(req: HighValueKeywordRequest):
+    try:
+        return await analyze_high_value_keywords(req.grade_filter, req.search_query)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/keyword/history")
+async def api_keyword_history(req: KeywordHistoryRequest):
+    try:
+        return await analyze_keyword_exposure_history(req.keyword)
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/post/integrated")
+async def api_post_integrated(req: IntegratedPostRequest):
+    try:
+        return await analyze_integrated_post(
+            mode=req.mode,
+            title=req.title,
+            body=req.body,
+            image_count=req.image_count,
+            post_url=req.post_url,
+        )
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/post/competitor")
+async def api_post_competitor(req: CompetitorPostRequest):
+    try:
+        return await analyze_competitor_posts(
+            keyword=req.keyword,
+            my_mode=req.my_mode,
+            my_title=req.my_title,
+            my_body=req.my_body,
+            my_image_count=req.my_image_count,
+            my_post_url=req.my_post_url,
+        )
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/post/autocomplete-index")
+async def api_post_autocomplete_index(req: AutocompleteIndexRequest):
+    try:
+        return await analyze_autocomplete_index(
+            seed_keyword=req.seed_keyword,
+            mode=req.mode,
+            title=req.title,
+            body=req.body,
+            post_url=req.post_url,
+        )
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/rank/bulk-enhanced")
+async def api_rank_bulk_enhanced(req: BulkRankCheckRequest):
+    try:
+        return await analyze_bulk_rank_enhanced(req.blog_input, req.keywords)
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/rank/monitoring/list")
+async def api_rank_monitoring_list(req: RankMonitorListRequest):
+    try:
+        return get_rank_monitoring_dashboard(req.blog_input)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/rank/monitoring/add")
+async def api_rank_monitoring_add(req: RankMonitorModifyRequest):
+    try:
+        return await add_and_measure_monitor_keyword(req.blog_input, req.keyword)
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/rank/monitoring/remove")
+async def api_rank_monitoring_remove(req: RankMonitorModifyRequest):
+    try:
+        return remove_monitor_keyword(req.blog_input, req.keyword)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/rank/monitoring/refresh")
+async def api_rank_monitoring_refresh(req: RankMonitorListRequest):
+    try:
+        return await refresh_all_monitored_keywords(req.blog_input)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/rank/search-exposure")
+async def api_rank_search_exposure(req: IntegratedSearchExposureRequest):
+    try:
+        return await analyze_integrated_search_exposure(
+            req.target_type, req.target_input, req.keywords
+        )
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/influencer/challenge")
+async def api_influencer_challenge(req: KeywordChallengeRequest):
+    try:
+        return await analyze_keyword_challenge(req.category, req.sort_by, req.search_query)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/influencer/ranking")
+async def api_influencer_ranking(req: InfluencerRankingRequest):
+    try:
+        return await analyze_influencer_ranking(req.influencer_input)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/influencer/extract")
+async def api_influencer_extract(req: ChallengeExtractRequest):
+    try:
+        return await analyze_challenge_keyword_extract(
+            req.mode, req.title, req.body, req.post_url
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/mate/ranking")
+async def api_mate_ranking(req: MateRankingRequest):
+    try:
+        return await analyze_mate_ranking(req.category)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/mate/trend")
+async def api_mate_trend(req: MateTrendRequest):
+    try:
+        return await analyze_mate_monthly_trend(req.blog_search)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

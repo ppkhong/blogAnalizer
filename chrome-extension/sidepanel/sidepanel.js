@@ -1,6 +1,6 @@
 // BLAI Studio Side Panel Controller (Manifest V3 compliant - async/await only)
 
-const DEFAULT_API_BASE = 'http://127.0.0.1:8000';
+const DEFAULT_API_BASE = 'http://127.0.0.1:8010';
 
 const tabInspectBtn = document.getElementById('tab-inspect-btn');
 const tabAiBtn = document.getElementById('tab-ai-btn');

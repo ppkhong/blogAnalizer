@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLAI 에디터 어시스턴트</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="sp-header">
+      <div class="sp-brand">
+        <span class="sp-logo">B</span>
+        <div>
+          <h1 class="sp-title">BLAI 에디터 도우미</h1>
+          <p class="sp-sub">스마트에디터 실시간 형태소·금칙어 점검 &amp; AI 초안</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="sp-tabs" role="tablist">
+      <button type="button" id="tab-inspect-btn" class="sp-tab active" role="tab" aria-selected="true">
+        1. 에디터 실시간 검수
+      </button>
+      <button type="button" id="tab-ai-btn" class="sp-tab" role="tab" aria-selected="false">
+        2. AI 초안 작성·삽입
+      </button>
+    </nav>
+
+    <!-- TAB 1: 에디터 원고 실시간 검수 -->
+    <main id="panel-inspect" class="sp-panel">
+      <section class="sp-card">
+        <div class="sp-actions-row">
+          <button type="button" id="btn-sync-editor" class="btn-green">
+            현재 스마트에디터 본문 불러오기 &amp; 검수
+          </button>
+        </div>
+
+        <form id="form-inspect" noValidate>
+          <div class="form-field">
+            <label for="inp-title">포스팅 제목</label>
+            <input
+              id="inp-title"
+              name="title"
+              type="text"
+              placeholder="에디터에서 불러오거나 직접 입력하세요"
+            />
+          </div>
+          <div class="form-field">
+            <label for="inp-body">포스팅 본문 (공백 제외 글자 수·형태소·금칙어 분석)</label>
+            <textarea
+              id="inp-body"
+              name="body"
+              rows="6"
+              placeholder="스마트에디터 본문을 불러오거나 원고를 붙여넣으세요."
+            ></textarea>
+          </div>
+          <button type="submit" id="btn-run-inspect" class="btn-outline">
+            입력된 원고 다시 정밀 검수하기
+          </button>
+        </form>
+        <p id="inspect-status" class="status-msg" aria-live="polite"></p>
+      </section>
+
+      <section id="inspect-result-box" class="sp-card hidden">
+        <div class="score-header">
+          <span id="res-seo-score" class="badge-pass">SEO 점수: -</span>
+          <span id="res-forbidden-badge" class="badge-pass">금칙어: 0건</span>
+        </div>
+
+        <div class="mini-metrics">
+          <div class="mini-metric">
+            <span class="m-label">공백 제외</span>
+            <strong id="res-char-no-space" class="m-val">0자</strong>
+          </div>
+          <div class="mini-metric">
+            <span class="m-label">공백 포함</span>
+            <strong id="res-char-space" class="m-val">0자</strong>
+          </div>
+          <div class="mini-metric">
+            <span class="m-label">본문 사진</span>
+            <strong id="res-img-count" class="m-val">0장</strong>
+          </div>
+        </div>
+
+        <h2 class="sec-heading">금칙어 · 심의 주의어 검출</h2>
+        <div id="res-forbidden-list" class="finding-list"></div>
+
+        <h2 class="sec-heading">상위 형태소(키워드) 빈도 TOP 12</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="형태소 빈도표">
+          <table>
+            <thead>
+              <tr>
+                <th>키워드</th>
+                <th>빈도</th>
+                <th>제목포함</th>
+                <th>상태</th>
+              </tr>
+            </thead>
+            <tbody id="res-kw-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: AI 초안 작성 및 스마트에디터 삽입 -->
+    <main id="panel-ai" class="sp-panel hidden">
+      <section class="sp-card">
+        <form id="form-ai-writer" noValidate>
+          <div class="form-field">
+            <label for="ai-kw">메인 타겟 키워드 (필수)</label>
+            <input
+              id="ai-kw"
+              name="target_keyword"
+              type="text"
+              required
+              value="성수동 브런치 카페"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="ai-sub-kw">보조 키워드 (쉼표 구분)</label>
+            <input
+              id="ai-sub-kw"
+              name="sub_keywords"
+              type="text"
+              value="성수역 맛집, 주말 웨이팅"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="form-field">
+            <label>말투 스타일</label>
+            <div class="radio-stack">
+              <label class="radio-label">
+                <input type="radio" name="tone_preset" value="friendly_neighbor" checked />
+                친근한 이웃 공감형 (~해요, ~했답니다)
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="tone_preset" value="honest_review" />
+                솔직 담백 내돈내산형 (~더라고요, ~인 듯!)
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="tone_preset" value="professional_info" />
+                깔끔한 정보 전달형 (~습니다, ~합니다)
+              </label>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="ai-points">핵심 반영 메모 (위치, 가격, 특징 등)</label>
+            <textarea
+              id="ai-points"
+              name="key_points"
+              rows="4"
+            >- 위치: 성수역 3번 출구 도보 5분
+- 대표 메뉴: 프렌치토스트, 잠봉뵈르
+- 팁: 주말 오전 10시 반 이전 방문 시 웨이팅 없음</textarea>
+          </div>
+
+          <button type="submit" id="btn-generate-ai" class="btn-green">
+            AI 블로그 원고 초안 생성하기
+          </button>
+        </form>
+        <p id="ai-status" class="status-msg" aria-live="polite"></p>
+      </section>
+
+      <section id="ai-result-box" class="sp-card hidden">
+        <div class="form-field">
+          <label for="ai-out-title">생성된 제목</label>
+          <input id="ai-out-title" type="text" />
+        </div>
+        <div class="form-field">
+          <label for="ai-out-body">생성된 본문 초안</label>
+          <textarea id="ai-out-body" rows="10"></textarea>
+        </div>
+        <button type="button" id="btn-insert-editor" class="btn-green">
+          스마트에디터 탭으로 초안 복사 &amp; 토스트 안내
+        </button>
+      </section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

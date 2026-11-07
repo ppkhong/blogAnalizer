@@ -721,10 +721,12 @@ export default function App() {
           <span className="step-pill active">
             <CheckCircle2 size={15} /> 2단계: 키워드·순위 추적
           </span>
-          <span className="step-pill active" aria-current="step">
+          <span className="step-pill active">
             <CheckCircle2 size={15} /> 3단계: AI 내 말투 글쓰기
           </span>
-          <span className="step-pill">4단계: 크롬 확장 연동</span>
+          <span className="step-pill active" aria-current="step">
+            <CheckCircle2 size={15} /> 4단계: 크롬 확장 연동 완료
+          </span>
         </nav>
       </header>
 

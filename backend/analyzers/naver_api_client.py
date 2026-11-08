@@ -197,15 +197,34 @@ def save_env_config(updates: Dict[str, Optional[str]]) -> Dict[str, Any]:
     return get_api_status()
 
 
-def _mask(val: str) -> str:
-    if not val:
-        return ""
-    if len(val) <= 6:
-        return "*" * len(val)
-    return val[:3] + ("*" * (len(val) - 6)) + val[-3:]
+def clear_env_config(group: str = "all") -> Dict[str, Any]:
+    cfg = load_env_config()
+    target_keys = []
+    if group == "searchad":
+        target_keys = ["NAVER_AD_API_KEY", "NAVER_AD_SECRET_KEY", "NAVER_AD_CUSTOMER_ID"]
+    elif group == "openapi":
+        target_keys = ["NAVER_CLIENT_ID", "NAVER_CLIENT_SECRET"]
+    elif group == "gemini":
+        target_keys = ["GEMINI_API_KEY"]
+    else:
+        target_keys = list(cfg.keys())
+
+    for k in target_keys:
+        cfg[k] = ""
+        os.environ[k] = ""
+
+    lines = [f'{k}="{v}"' for k, v in cfg.items()]
+    with open(ENV_FILE_PATH, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+    return get_api_status()
 
 
 def get_api_status() -> Dict[str, Any]:
+    """
+    보안 정책: 저장된 API 키의 원문이나 마스킹 문자열을 화면/응답에 절대 노출하지 않으며,
+    오직 등록 여부(True/False)만 반환합니다.
+    """
     cfg = load_env_config()
     has_searchad = bool(
         cfg["NAVER_AD_API_KEY"] and cfg["NAVER_AD_SECRET_KEY"] and cfg["NAVER_AD_CUSTOMER_ID"]
@@ -216,8 +235,14 @@ def get_api_status() -> Dict[str, Any]:
         "searchad_configured": has_searchad,
         "openapi_configured": has_openapi,
         "gemini_configured": has_gemini,
-        "masked_keys": {k: _mask(v) for k, v in cfg.items()},
-        "raw_keys": cfg,
+        "registered_fields": {
+            "NAVER_AD_API_KEY": bool(cfg["NAVER_AD_API_KEY"]),
+            "NAVER_AD_SECRET_KEY": bool(cfg["NAVER_AD_SECRET_KEY"]),
+            "NAVER_AD_CUSTOMER_ID": bool(cfg["NAVER_AD_CUSTOMER_ID"]),
+            "NAVER_CLIENT_ID": bool(cfg["NAVER_CLIENT_ID"]),
+            "NAVER_CLIENT_SECRET": bool(cfg["NAVER_CLIENT_SECRET"]),
+            "GEMINI_API_KEY": bool(cfg["GEMINI_API_KEY"]),
+        },
     }
 
 

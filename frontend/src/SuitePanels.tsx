@@ -28,6 +28,7 @@ import {
 export interface SuitePanelProps {
   activeMenu: string;
   apiPost: <T = any>(path: string, payload: unknown, fallbackError: string) => Promise<T>;
+  onNavigate?: (menu: string) => void;
 }
 
 const SAMPLE_TITLE = '성수동 브런치 카페 내돈내산 방문기! 주말 웨이팅 팁과 대표 메뉴 총정리';
@@ -68,13 +69,12 @@ const NAVER_INFLUENCER_CATEGORIES: string[] = [
   '자동차', '프로스포츠', '영화', '방송/연예', '대중음악',
 ];
 
-export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) => {
+export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, onNavigate }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // 공식 API 키 연동 상태 및 설정 모달/패널
+  // 공식 API 키 연동 상태 (저장된 키 값은 절대 포함하지 않고 boolean 등록 여부만 보관)
   const [apiStatus, setApiStatus] = useState<any>(null);
-  const [showApiConfig, setShowApiConfig] = useState(false);
   const [adApiKey, setAdApiKey] = useState('');
   const [adSecretKey, setAdSecretKey] = useState('');
   const [adCustomerId, setAdCustomerId] = useState('');
@@ -236,16 +236,34 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
         },
         'API 키 저장 실패',
       );
-      setApiStatus(res);
-      setApiSaveMsg('공식 API 키가 backend/.env에 안전하게 저장 및 즉시 적용되었습니다!');
+      // 저장 즉시 입력창의 모든 키 값을 메모리와 화면에서 완전히 비움 (재노출 원천 차단)
       setAdApiKey('');
       setAdSecretKey('');
       setAdCustomerId('');
       setOpenClientId('');
       setOpenClientSecret('');
       setGeminiKey('');
+      setApiStatus(res);
+      setApiSaveMsg('API 키가 보안 저장소에 저장되었습니다. 보안을 위해 저장된 키는 화면에 다시 표시되지 않습니다.');
     } catch (e: any) {
       setApiSaveMsg(e.message || 'API 키 저장 중 오류 발생');
+    }
+  };
+
+  const handleClearApiConfig = async (group: string, label: string) => {
+    setApiSaveMsg('');
+    try {
+      const res = await apiPost('/api/config/clear', { group }, 'API 키 삭제 실패');
+      setAdApiKey('');
+      setAdSecretKey('');
+      setAdCustomerId('');
+      setOpenClientId('');
+      setOpenClientSecret('');
+      setGeminiKey('');
+      setApiStatus(res);
+      setApiSaveMsg(`${label} 키가 삭제(초기화)되었습니다.`);
+    } catch (e: any) {
+      setApiSaveMsg(e.message || 'API 키 초기화 중 오류 발생');
     }
   };
 
@@ -320,98 +338,42 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
     );
   };
 
-  // 상단 실시간 크롤링 & 공식 API 키 연동 상태 배너
+  // 상단 실시간 크롤링 & 공식 API 키 연동 상태 배너 (저장된 키 값은 절대 노출하지 않음)
   const renderApiConfigBanner = () => (
     <div
       className="card-box"
       style={{
         marginBottom: '1rem',
-        padding: '0.85rem 1.1rem',
+        padding: '0.75rem 1.1rem',
         background: '#f8fafc',
         border: '1px solid #cbd5e1',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', fontSize: '0.84rem' }}>
-          <strong>실시간 데이터 연동 상태:</strong>
-          <span className="pill-badge pass">네이버 통합검색/자동완성/RSS 실시간 호출: 활성(키 불필요)</span>
-          <span className={`pill-badge ${apiStatus?.naver_searchad?.configured ? 'pass' : 'warn'}`}>
-            검색광고 API (검색량·입찰가): {apiStatus?.naver_searchad?.configured ? '실제 API 연동됨' : '미연동 (추정치 폴백)'}
+          <strong>데이터 연동 상태:</strong>
+          <span className="pill-badge pass">통합검색·자동완성·RSS 실시간 호출: 활성</span>
+          <span className={`pill-badge ${apiStatus?.searchad_configured ? 'pass' : 'warn'}`}>
+            검색광고 API: {apiStatus?.searchad_configured ? '등록 완료 (비공개 잠금)' : '미등록 (추정치 폴백)'}
           </span>
-          <span className={`pill-badge ${apiStatus?.naver_openapi?.configured ? 'pass' : 'warn'}`}>
-            오픈 API (총 문서수): {apiStatus?.naver_openapi?.configured ? '실제 API 연동됨' : '미연동 (추정치 폴백)'}
+          <span className={`pill-badge ${apiStatus?.openapi_configured ? 'pass' : 'warn'}`}>
+            오픈 API: {apiStatus?.openapi_configured ? '등록 완료 (비공개 잠금)' : '미등록 (추정치 폴백)'}
           </span>
-          <span className={`pill-badge ${apiStatus?.gemini_ai?.configured ? 'pass' : 'neutral'}`}>
-            Gemini API: {apiStatus?.gemini_ai?.configured ? '실제 연동됨' : '미연동'}
+          <span className={`pill-badge ${apiStatus?.gemini_configured ? 'pass' : 'neutral'}`}>
+            Gemini API: {apiStatus?.gemini_configured ? '등록 완료 (비공개 잠금)' : '미등록'}
           </span>
         </div>
-        <button
-          type="button"
-          className="btn-secondary"
-          style={{ fontSize: '0.8rem', padding: '0.32rem 0.75rem' }}
-          onClick={() => setShowApiConfig(!showApiConfig)}
-        >
-          {showApiConfig ? 'API 키 설정 닫기 ▲' : '네이버/Gemini 공식 API 키 설정 ⚙️'}
-        </button>
+        {onNavigate && activeMenu !== 'api-settings' && (
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ fontSize: '0.8rem', padding: '0.32rem 0.75rem' }}
+            onClick={() => onNavigate('api-settings')}
+          >
+            API 키 입력 화면 이동 🔒
+          </button>
+        )}
       </div>
-
-      {showApiConfig && (
-        <div style={{ marginTop: '0.9rem', paddingTop: '0.9rem', borderTop: '1px solid #e2e8f0' }}>
-          <p className="text-muted" style={{ fontSize: '0.83rem', marginBottom: '0.75rem' }}>
-            입력하신 API 키는 외부로 전송되지 않고 로컬 <code>backend/.env</code> 파일에 저장되며, 저장 즉시 검색량·경쟁도·파워링크 1~5순위 입찰가·블로그 총 문서수를 실제 네이버 공식 API로 호출합니다.
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.6rem' }}>
-            <input
-              type="text"
-              className="text-input"
-              value={adApiKey}
-              onChange={(e) => setAdApiKey(e.target.value)}
-              placeholder={`NAVER_AD_API_KEY (${apiStatus?.naver_searchad?.api_key_masked || '미설정'})`}
-            />
-            <input
-              type="password"
-              className="text-input"
-              value={adSecretKey}
-              onChange={(e) => setAdSecretKey(e.target.value)}
-              placeholder="NAVER_AD_SECRET_KEY (검색광고 시크릿)"
-            />
-            <input
-              type="text"
-              className="text-input"
-              value={adCustomerId}
-              onChange={(e) => setAdCustomerId(e.target.value)}
-              placeholder={`NAVER_AD_CUSTOMER_ID (${apiStatus?.naver_searchad?.customer_id_masked || '고객 ID'})`}
-            />
-            <input
-              type="text"
-              className="text-input"
-              value={openClientId}
-              onChange={(e) => setOpenClientId(e.target.value)}
-              placeholder={`NAVER_CLIENT_ID (${apiStatus?.naver_openapi?.client_id_masked || '오픈API ID'})`}
-            />
-            <input
-              type="password"
-              className="text-input"
-              value={openClientSecret}
-              onChange={(e) => setOpenClientSecret(e.target.value)}
-              placeholder="NAVER_CLIENT_SECRET (오픈API 시크릿)"
-            />
-            <input
-              type="password"
-              className="text-input"
-              value={geminiKey}
-              onChange={(e) => setGeminiKey(e.target.value)}
-              placeholder={`GEMINI_API_KEY (${apiStatus?.gemini_ai?.api_key_masked || '미설정'})`}
-            />
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.75rem' }}>
-            <button type="button" className="btn-primary" onClick={handleSaveApiConfig}>
-              API 키 저장 및 실시간 연동 적용
-            </button>
-            {apiSaveMsg && <span style={{ color: '#059669', fontWeight: 600, fontSize: '0.85rem' }}>{apiSaveMsg}</span>}
-          </div>
-        </div>
-      )}
     </div>
   );
 
@@ -2857,6 +2819,253 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
             </div>
           </>
         )}
+      </section>
+    );
+  }
+
+  // =====================================================================
+  // 7-1. 공식 API 키 입력 전용 화면 (Write-Only: 저장 후 키 재표시 기능 없음)
+  // =====================================================================
+  if (activeMenu === 'api-settings') {
+    const reg = apiStatus?.registered_fields || {};
+    const badgeFor = (isReg: boolean) => (
+      <span className={`pill-badge ${isReg ? 'pass' : 'warn'}`}>
+        {isReg ? '등록 완료 (키 값 비공개 잠금)' : '미등록'}
+      </span>
+    );
+
+    return (
+      <section className="panel-section">
+        <div className="card-box">
+          <div className="section-header-row">
+            <div>
+              <h2 className="section-title">
+                <CheckCircle2 size={20} /> 공식 API 키 입력 및 보안 관리 (단방향 저장 전용)
+              </h2>
+              <p className="section-desc">
+                네이버 검색광고 API · 네이버 개발자 오픈 API · Google Gemini API 키를 입력하여 로컬 서버(<code>backend/.env</code>)에 저장합니다.
+                <strong> 보안 정책상 한 번 저장된 키는 화면에 다시 표시하거나 조회하는 기능이 일절 제공되지 않으며(마스킹 문자열도 비공개), 오직 등록 여부만 표시됩니다.</strong>
+              </p>
+            </div>
+          </div>
+
+          {apiSaveMsg && (
+            <div className="alert-banner pass" style={{ marginTop: '1rem' }}>
+              <CheckCircle2 size={18} />
+              <span>{apiSaveMsg}</span>
+            </div>
+          )}
+        </div>
+
+        {error && (
+          <div className="alert-banner danger" role="alert" style={{ marginTop: '1rem' }}>
+            <AlertTriangle size={18} />
+            <span>{error}</span>
+          </div>
+        )}
+
+        {/* 1. 네이버 검색광고 API */}
+        <div className="card-box" style={{ marginTop: '1.25rem' }}>
+          <div className="section-header-row" style={{ marginBottom: '0.85rem' }}>
+            <div>
+              <h3 className="subsection-title" style={{ marginBottom: '0.25rem' }}>
+                1. 네이버 검색광고 API (실제 월간 검색량 · 경쟁도 · 파워링크 1~5순위 입찰가)
+              </h3>
+              <p className="text-muted" style={{ fontSize: '0.84rem' }}>
+                발급처: 네이버 검색광고 시스템 (manage.searchad.naver.com) &gt; 도구 &gt; API 사용관리
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <span className={`pill-badge ${apiStatus?.searchad_configured ? 'pass' : 'warn'}`}>
+                {apiStatus?.searchad_configured ? '3종 키 모두 등록됨 (실제 API 활성)' : '미등록 항목 있음'}
+              </span>
+              {apiStatus?.searchad_configured && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ fontSize: '0.78rem', padding: '0.28rem 0.65rem' }}
+                  onClick={() => handleClearApiConfig('searchad', '네이버 검색광고 API')}
+                >
+                  저장된 키 삭제
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.9rem' }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.84rem' }}>
+                <strong>액세스 라이선스 (NAVER_AD_API_KEY)</strong>
+                {badgeFor(!!reg.NAVER_AD_API_KEY)}
+              </div>
+              <input
+                type="password"
+                autoComplete="new-password"
+                className="text-input"
+                value={adApiKey}
+                onChange={(e) => setAdApiKey(e.target.value)}
+                placeholder={reg.NAVER_AD_API_KEY ? '새 키로 변경할 때만 입력 (저장된 키 비공개)' : '액세스 라이선스 키 입력'}
+              />
+            </div>
+
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.84rem' }}>
+                <strong>비밀키 (NAVER_AD_SECRET_KEY)</strong>
+                {badgeFor(!!reg.NAVER_AD_SECRET_KEY)}
+              </div>
+              <input
+                type="password"
+                autoComplete="new-password"
+                className="text-input"
+                value={adSecretKey}
+                onChange={(e) => setAdSecretKey(e.target.value)}
+                placeholder={reg.NAVER_AD_SECRET_KEY ? '새 키로 변경할 때만 입력 (저장된 키 비공개)' : '비밀키(Secret Key) 입력'}
+              />
+            </div>
+
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.84rem' }}>
+                <strong>고객 ID (NAVER_AD_CUSTOMER_ID)</strong>
+                {badgeFor(!!reg.NAVER_AD_CUSTOMER_ID)}
+              </div>
+              <input
+                type="password"
+                autoComplete="new-password"
+                className="text-input"
+                value={adCustomerId}
+                onChange={(e) => setAdCustomerId(e.target.value)}
+                placeholder={reg.NAVER_AD_CUSTOMER_ID ? '새 ID로 변경할 때만 입력 (저장된 값 비공개)' : 'CUSTOMER_ID 숫자 입력'}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 2. 네이버 개발자 오픈 API */}
+        <div className="card-box" style={{ marginTop: '1.25rem' }}>
+          <div className="section-header-row" style={{ marginBottom: '0.85rem' }}>
+            <div>
+              <h3 className="subsection-title" style={{ marginBottom: '0.25rem' }}>
+                2. 네이버 개발자 오픈 API (블로그 누적 총 문서수 · 검색 API 실측)
+              </h3>
+              <p className="text-muted" style={{ fontSize: '0.84rem' }}>
+                발급처: 네이버 개발자 센터 (developers.naver.com) &gt; Application 등록 (검색 API 체크)
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <span className={`pill-badge ${apiStatus?.openapi_configured ? 'pass' : 'warn'}`}>
+                {apiStatus?.openapi_configured ? '2종 키 모두 등록됨 (실제 API 활성)' : '미등록 항목 있음'}
+              </span>
+              {apiStatus?.openapi_configured && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ fontSize: '0.78rem', padding: '0.28rem 0.65rem' }}
+                  onClick={() => handleClearApiConfig('openapi', '네이버 오픈 API')}
+                >
+                  저장된 키 삭제
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.9rem' }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.84rem' }}>
+                <strong>Client ID (NAVER_CLIENT_ID)</strong>
+                {badgeFor(!!reg.NAVER_CLIENT_ID)}
+              </div>
+              <input
+                type="password"
+                autoComplete="new-password"
+                className="text-input"
+                value={openClientId}
+                onChange={(e) => setOpenClientId(e.target.value)}
+                placeholder={reg.NAVER_CLIENT_ID ? '새 키로 변경할 때만 입력 (저장된 키 비공개)' : 'Client ID 입력'}
+              />
+            </div>
+
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.84rem' }}>
+                <strong>Client Secret (NAVER_CLIENT_SECRET)</strong>
+                {badgeFor(!!reg.NAVER_CLIENT_SECRET)}
+              </div>
+              <input
+                type="password"
+                autoComplete="new-password"
+                className="text-input"
+                value={openClientSecret}
+                onChange={(e) => setOpenClientSecret(e.target.value)}
+                placeholder={reg.NAVER_CLIENT_SECRET ? '새 키로 변경할 때만 입력 (저장된 키 비공개)' : 'Client Secret 입력'}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Google Gemini API */}
+        <div className="card-box" style={{ marginTop: '1.25rem' }}>
+          <div className="section-header-row" style={{ marginBottom: '0.85rem' }}>
+            <div>
+              <h3 className="subsection-title" style={{ marginBottom: '0.25rem' }}>
+                3. Google Gemini API (AI 내 말투 블로그 원고 생성)
+              </h3>
+              <p className="text-muted" style={{ fontSize: '0.84rem' }}>
+                발급처: Google AI Studio (aistudio.google.com) &gt; Get API key
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <span className={`pill-badge ${apiStatus?.gemini_configured ? 'pass' : 'neutral'}`}>
+                {apiStatus?.gemini_configured ? '등록 완료 (실제 API 활성)' : '미등록'}
+              </span>
+              {apiStatus?.gemini_configured && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ fontSize: '0.78rem', padding: '0.28rem 0.65rem' }}
+                  onClick={() => handleClearApiConfig('gemini', 'Google Gemini API')}
+                >
+                  저장된 키 삭제
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div style={{ maxWidth: '480px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.84rem' }}>
+              <strong>Gemini API Key (GEMINI_API_KEY)</strong>
+              {badgeFor(!!reg.GEMINI_API_KEY)}
+            </div>
+            <input
+              type="password"
+              autoComplete="new-password"
+              className="text-input"
+              value={geminiKey}
+              onChange={(e) => setGeminiKey(e.target.value)}
+              placeholder={reg.GEMINI_API_KEY ? '새 키로 변경할 때만 입력 (저장된 키 비공개)' : 'AIza... 형식의 Gemini API 키 입력'}
+            />
+          </div>
+        </div>
+
+        {/* 하단 저장 액션 바 */}
+        <div className="card-box" style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <span className="text-muted" style={{ fontSize: '0.84rem' }}>
+            * 입력란에 값을 넣은 항목만 덮어쓰기 저장되며, 저장 즉시 입력란은 초기화되어 화면에서 다시 볼 수 없습니다.
+          </span>
+          <button
+            type="button"
+            className="btn-primary"
+            disabled={
+              !adApiKey.trim() &&
+              !adSecretKey.trim() &&
+              !adCustomerId.trim() &&
+              !openClientId.trim() &&
+              !openClientSecret.trim() &&
+              !geminiKey.trim()
+            }
+            onClick={handleSaveApiConfig}
+          >
+            입력한 API 키 단방향 보안 저장 🔒
+          </button>
+        </div>
       </section>
     );
   }

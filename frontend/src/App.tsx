@@ -867,6 +867,18 @@ export default function App() {
       <div className="layout-with-sidebar">
         <aside className="sidebar-nav" aria-label="BLAI 전체 기능 메뉴">
           <div className="sidebar-group">
+            <div className="sidebar-cat-title">0. API 키 보안 설정</div>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'api-settings' ? 'active' : ''}`}
+              onClick={() => setActiveTab('api-settings')}
+            >
+              <span>공식 API 키 입력</span>
+              <span className="sidebar-menu-tag">단방향잠금</span>
+            </button>
+          </div>
+
+          <div className="sidebar-group">
             <div className="sidebar-cat-title">1. 블로그 분석</div>
             <button
               type="button"
@@ -1092,7 +1104,7 @@ export default function App() {
         </aside>
 
         <div className="workspace-content">
-          <SuitePanels activeMenu={activeTab} apiPost={apiPost} />
+          <SuitePanels activeMenu={activeTab} apiPost={apiPost} onNavigate={setActiveTab} />
 
       {/* =========================================================
           TAB 1-1: 블로그 기본 지표 및 지수 진단

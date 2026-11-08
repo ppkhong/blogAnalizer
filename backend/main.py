@@ -501,6 +501,7 @@ from analyzers.blog_suite_analyzer import (
 from analyzers.naver_api_client import (
     get_api_status,
     save_env_config,
+    clear_env_config,
 )
 
 init_db()
@@ -513,6 +514,10 @@ class ApiConfigSaveRequest(BaseModel):
     naver_client_id: Optional[str] = None
     naver_client_secret: Optional[str] = None
     gemini_api_key: Optional[str] = None
+
+
+class ApiConfigClearRequest(BaseModel):
+    group: str = "all"
 
 
 @app.post("/api/config/status")
@@ -536,6 +541,11 @@ async def api_config_save(req: ApiConfigSaveRequest):
     if req.gemini_api_key is not None and req.gemini_api_key.strip():
         updates["GEMINI_API_KEY"] = req.gemini_api_key.strip()
     return save_env_config(updates)
+
+
+@app.post("/api/config/clear")
+async def api_config_clear(req: ApiConfigClearRequest):
+    return clear_env_config(req.group)
 
 
 class BlogRankingRequest(BaseModel):

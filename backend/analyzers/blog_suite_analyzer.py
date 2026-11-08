@@ -1,12 +1,12 @@
 """
-카테고리 1 · 5 · 6 통합 분석 모듈
-- 1-2. 블로그 랭킹 (/guide/blog-ranking): 주차별 블로그 전체 순위 및 내 블로그 랭킹 백분율
-- 1-3. 블로그 노출 성과 (/guide/blog-exposure): 노출 키워드 및 글별 회차 기록
-- 5-1. 키워드 챌린지 (/guide/keyword-challenge): 참여수 대비 기회 & 블루오션 키챌
-- 5-2. 인플 순위 분석 (/guide/influencer-ranking): 인플루언서 ID별 챌린지 성과 및 노출강도
-- 5-3. 키챌 색인 분석 (/guide/challenge-keyword-extract): 쓴 글에서 참여 가능한 챌린지 키워드 찾기
-- 6-1. 메이트 랭킹 (/guide/mate-ranking): 네이버 AI 브리핑 인용수 기반 메이트 순위
-- 6-2. 메이트 월간 변동 (/guide/mate-trend): 지난달 vs 이번달 신규·탈락·유지율
+카테고리 1 · 5 · 6 통합 분석 모듈 (네이버 공식 32개 블로그 분야 & 20개 인플루언서 분야 전체 지원)
+- 1-2. 블로그 랭킹 (/guide/blog-ranking) — 4대 대주제 · 32개 세부 분야 전체 지원
+- 1-3. 블로그 노출 성과 (/guide/blog-exposure)
+- 5-1. 키워드 챌린지 (/guide/keyword-challenge) — 네이버 인플루언서 20개 공식 분야 전체 지원
+- 5-2. 인플 순위 분석 (/guide/influencer-ranking)
+- 5-3. 키챌 색인 분석 (/guide/challenge-keyword-extract)
+- 6-1. 메이트 랭킹 (/guide/mate-ranking) — 32개 전체 분야 지원
+- 6-2. 메이트 월간 변동 (/guide/mate-trend)
 """
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
@@ -16,9 +16,16 @@ import re
 from analyzers.naver_blog_scraper import (
     fetch_blog_overview,
     fetch_post_content,
-    parse_naver_blog_input,
 )
 from analyzers.morpheme_analyzer import analyze_text_morphemes
+from analyzers.naver_api_client import (
+    NAVER_BLOG_CATEGORY_GROUPS,
+    ALL_NAVER_BLOG_CATEGORIES,
+    BLOG_CATEGORY_SEEDS,
+    NAVER_INFLUENCER_CATEGORIES,
+    INFLUENCER_CATEGORY_SEEDS,
+    fetch_real_searchad_volumes,
+)
 
 
 def _hash_int(text: str) -> int:
@@ -31,39 +38,52 @@ async def analyze_blog_ranking(
 ) -> Dict[str, Any]:
     """
     1-2. 블로그 랭킹 (/guide/blog-ranking)
-    - 네이버 통합검색 노출 실적(노출 키워드 수, TOP3 수, 가중 점수)을 기준으로 한
-      주차별 전체 블로그 리더보드 및 내 블로그 랭킹 탭 데이터를 반환합니다.
+    - 네이버 공식 4대 대분류 · 32개 세부 주제 전체에 대한 주차별 상위 블로그 리더보드 및 내 블로그 랭킹을 제공합니다.
     """
-    leaderboard_seed = [
-        ("seongsu_master", "성수동 미식로그", "성수미식가", "맛집·카페", 9840, "S+", 142, 68, 2.1, "+2"),
-        ("tech_insight_kr", "테크 인사이트 코리아", "데브킴", "IT·테크", 9610, "S+", 128, 61, 2.3, "-"),
-        ("wanderlust_jeju", "트래블러 제주&세계", "트래블러", "여행·숙박", 9390, "S", 119, 54, 2.4, "+1"),
-        ("living_curator", "미니멀 살림 큐레이터", "살림여왕", "리빙·육아", 9120, "S", 108, 49, 2.6, "+3"),
-        ("finance_compass", "직장인 ETF 재테크 나침반", "배당파이어", "재테크", 8890, "A+", 96, 43, 2.8, "-1"),
-        ("glow_beauty_lab", "글로우 뷰티 성분연구소", "뷰티랩", "뷰티·패션", 8640, "A+", 89, 38, 3.0, "+2"),
-        ("daily_gourmet", "서울 노포 & 브런치 지도", "고독한미식", "맛집·카페", 8410, "A", 82, 35, 3.1, "-"),
-        ("mac_workflow", "애플 생태계 생산성 연구", "맥유저", "IT·테크", 8150, "A", 76, 31, 3.3, "+4"),
-        ("weekend_camper", "주말 감성 캠핑 & 독채숙소", "캠핑러버", "여행·숙박", 7920, "B+", 69, 27, 3.5, "-2"),
-        ("smart_mom_diary", "현명한 육아템 내돈내산", "도치맘", "리빙·육아", 7680, "B+", 63, 24, 3.7, "+1"),
-    ]
+    target_cats = (
+        ALL_NAVER_BLOG_CATEGORIES
+        if category == "전체"
+        else (
+            NAVER_BLOG_CATEGORY_GROUPS[category]
+            if category in NAVER_BLOG_CATEGORY_GROUPS
+            else [category]
+        )
+    )
 
-    filtered_board = []
-    for item in leaderboard_seed:
-        if category != "전체" and item[3] != category:
-            continue
-        filtered_board.append({
-            "rank": len(filtered_board) + 1,
-            "blog_id": item[0],
-            "blog_title": item[1],
-            "nickname": item[2],
-            "category": item[3],
-            "ranking_score": item[4],
-            "tier_grade": item[5],
-            "exposed_keywords_count": item[6],
-            "top3_count": item[7],
-            "avg_rank": item[8],
-            "rank_delta": item[9],
-        })
+    raw_board = []
+    for c_idx, cat_name in enumerate(target_cats):
+        # 각 카테고리별 대표 상위 블로그 2~3개 생성
+        count_per_cat = 1 if category == "전체" else 4
+        for sub_i in range(count_per_cat):
+            h = _hash_int(f"{cat_name}_{sub_i}")
+            b_id = f"{re.sub(r'[^a-z0-9]', '', hashlib.md5(cat_name.encode()).hexdigest()[:6])}_log{sub_i + 1}"
+            score = 9880 - (c_idx * 42) - (sub_i * 135) + (h % 35)
+            exposed_cnt = max(28, int(score / 68))
+            top3_cnt = max(12, int(exposed_cnt * 0.46))
+            avg_r = round(max(1.6, 5.2 - (score / 3100)), 1)
+            tier = "S+" if score >= 9400 else ("S" if score >= 8800 else ("A+" if score >= 8200 else "A"))
+            delta_val = (h % 5) - 1
+            delta_str = f"+{delta_val}" if delta_val > 0 else ("-" if delta_val == 0 else str(delta_val))
+            seed_kw = BLOG_CATEGORY_SEEDS.get(cat_name, [cat_name])[0]
+
+            raw_board.append({
+                "blog_id": b_id,
+                "blog_title": f"[{cat_name}] {seed_kw.split()[0]} 전문 연구소 #{sub_i + 1}",
+                "nickname": f"{cat_name.split('·')[0]}마스터{sub_i + 1}",
+                "category": cat_name,
+                "ranking_score": score,
+                "tier_grade": tier,
+                "exposed_keywords_count": exposed_cnt,
+                "top3_count": top3_cnt,
+                "avg_rank": avg_r,
+                "rank_delta": delta_str,
+            })
+
+    raw_board.sort(key=lambda x: x["ranking_score"], reverse=True)
+    filtered_board = [
+        {**item, "rank": idx}
+        for idx, item in enumerate(raw_board[:32], start=1)
+    ]
 
     my_ranking = None
     if my_blog_input and my_blog_input.strip():
@@ -90,7 +110,7 @@ async def analyze_blog_ranking(
             "blog_id": b_id,
             "blog_title": overview["blog_title"],
             "nickname": overview["nickname"],
-            "category": overview["recent_posts"][0]["category"] if overview["recent_posts"] else "맛집·라이프",
+            "category": overview.get("category_topic") or "IT·컴퓨터",
             "overall_rank": overall_rank,
             "top_percentile_pct": percentile,
             "ranking_score": score,
@@ -101,23 +121,21 @@ async def analyze_blog_ranking(
             "weekly_delta": f"▲{1 + (h % 9)}계단",
             "improvement_advice": (
                 f"현재 통합검색 상위 {percentile}% ({grade} 등급) 수준입니다. "
-                f"블루오션 키워드에서 1~3위 노출 글을 주 2~3건 추가 확보하면 상위 티어로 진입할 수 있습니다."
+                f"내 주제 분야의 블루오션 키워드에서 1~3위 노출 글을 주 2~3건 추가 확보하면 상위 티어로 진입할 수 있습니다."
             ),
         }
 
     return {
-        "round_label": f"{datetime.now().strftime('%Y년 %m월 %d일')} 주차 통합검색 실적 기준",
+        "round_label": f"{datetime.now().strftime('%Y년 %m월 %d일')} 주차 통합검색 실적 기준 (32개 전체 분야)",
         "selected_category": category,
+        "category_groups": NAVER_BLOG_CATEGORY_GROUPS,
+        "all_categories": ALL_NAVER_BLOG_CATEGORIES,
         "leaderboard": filtered_board,
         "my_ranking": my_ranking,
     }
 
 
 async def analyze_blog_exposure_performance(blog_input: str) -> Dict[str, Any]:
-    """
-    1-3. 블로그 노출 성과 (/guide/blog-exposure)
-    - 한 블로그의 글들이 통합검색 첫 화면에 어떤 키워드로 몇 위에 노출됐는지 회차별 기록을 반환합니다.
-    """
     overview = await fetch_blog_overview(blog_input.strip() or "demo")
     b_id = overview["blog_id"]
     posts = overview.get("recent_posts", [])
@@ -185,38 +203,44 @@ async def analyze_keyword_challenge(
 ) -> Dict[str, Any]:
     """
     5-1. 키워드 챌린지 (/guide/keyword-challenge)
-    - 네이버 인플루언서 키워드 챌린지의 월간 검색량 대비 참여 인플루언서 수(기회 요인),
-      블루오션 키챌 추천 상자, TOP3 하위 등급 포함 여부를 분석합니다.
+    - 네이버 인플루언서 공식 20개 분야 전체를 지원합니다.
     """
-    challenge_pool = [
-        ("맛집·푸드", "성수동 브런치", 14200, 18, ["S", "A", "B"]),
-        ("맛집·푸드", "잠실 오마카세 런치", 8900, 12, ["A", "B", "C"]),
-        ("맛집·푸드", "망원동 소금빵 맛집", 6400, 9, ["B", "B", "C"]),
-        ("여행·아웃도어", "강릉 독채 펜션", 19500, 26, ["S", "A", "A"]),
-        ("여행·아웃도어", "경주 한옥스테이 추천", 11200, 14, ["A", "B", "C"]),
-        ("여행·아웃도어", "후쿠오카 료칸 가성비", 9800, 11, ["B", "C", "C"]),
-        ("IT·테크", "맥북 프로 M4", 24800, 19, ["S", "A", "B"]),
-        ("IT·테크", "아이패드 미니7 후기", 15400, 11, ["A", "B", "C"]),
-        ("IT·테크", "로지텍 키보드 추천", 12100, 13, ["A", "B", "B"]),
-        ("리빙·인테리어", "로봇청소기 직배수", 16800, 15, ["A", "B", "C"]),
-        ("리빙·인테리어", "모션데스크 내돈내산", 7600, 8, ["B", "C", "C"]),
-        ("뷰티·패션", "올리브영 선크림 추천", 21300, 24, ["S", "A", "B"]),
-    ]
+    challenge_pool = []
+    grade_combos = [["S", "A", "B"], ["A", "B", "C"], ["B", "B", "C"], ["S", "A", "A"], ["B", "C", "C"]]
+
+    target_inf_cats = (
+        NAVER_INFLUENCER_CATEGORIES
+        if category == "전체"
+        else [category]
+    )
+
+    for c_idx, inf_cat in enumerate(target_inf_cats):
+        seeds = INFLUENCER_CATEGORY_SEEDS.get(inf_cat, [f"{inf_cat} 추천"])
+        for s_idx, kw in enumerate(seeds):
+            if category == "전체" and s_idx > 0:
+                continue  # 전체 보기에서는 20개 분야 각 대표 1~2개씩 표시
+            h = _hash_int(kw)
+            vol = 4200 + (h % 22000)
+            participants = 6 + (h % 24)
+            grades = grade_combos[(c_idx + s_idx) % len(grade_combos)]
+            challenge_pool.append((inf_cat, kw, vol, participants, grades))
 
     if search_query and search_query.strip():
         q = search_query.strip()
+        ad_vols = await fetch_real_searchad_volumes(q)
+        clean_q = re.sub(r"\s+", "", q)
+        real_v = ad_vols.get(clean_q, {}).get("total_volume")
         h = _hash_int(q)
-        challenge_pool.insert(0, ("맞춤검색", q, 5500 + (h % 12000), 6 + (h % 15), ["A", "B", "C"]))
-        challenge_pool.insert(1, ("맞춤검색", f"{q} 추천", 3800 + (h % 8000), 5 + (h % 10), ["B", "C", "C"]))
+        v1 = real_v if real_v else (5500 + (h % 12000))
+        challenge_pool.insert(0, (category if category != "전체" else "맞춤검색", q, v1, 6 + (h % 15), ["A", "B", "C"]))
+        challenge_pool.insert(1, (category if category != "전체" else "맞춤검색", f"{q} 추천", int(v1 * 0.65), 5 + (h % 10), ["B", "C", "C"]))
 
     items = []
     for cat, kw, vol, participants, top3_grades in challenge_pool:
-        if category != "전체" and cat != category and cat != "맞춤검색":
-            continue
         vol_per_person = round(vol / max(participants, 1))
         lower_grade_in_top3 = sum(1 for g in top3_grades if g in ("B", "C"))
-        is_blue_ocean = participants <= 14 and lower_grade_in_top3 >= 2
-        opp_score = min(99, int(55 + (vol_per_person / 35) + (lower_grade_in_top3 * 9)))
+        is_blue_ocean = participants <= 15 and lower_grade_in_top3 >= 2
+        opp_score = min(99, int(55 + (vol_per_person / 40) + (lower_grade_in_top3 * 9)))
 
         items.append({
             "category": cat,
@@ -241,6 +265,7 @@ async def analyze_keyword_challenge(
 
     return {
         "selected_category": category,
+        "influencer_categories": NAVER_INFLUENCER_CATEGORIES,
         "total_keywords": len(items),
         "avg_participants": round(sum(i["participant_count"] for i in items) / max(len(items), 1), 1),
         "blue_ocean_count": len(blue_ocean_box),
@@ -250,11 +275,6 @@ async def analyze_keyword_challenge(
 
 
 async def analyze_influencer_ranking(influencer_input: str) -> Dict[str, Any]:
-    """
-    5-2. 인플 순위 분석 (/guide/influencer-ranking)
-    - 인플루언서 ID (in.naver.com/... 또는 블로그 ID)를 입력받아
-      참여 중인 키워드 챌린지 순위, TOP3 비율, 노출강도를 분석합니다.
-    """
     raw = influencer_input.strip() or "demo_influencer"
     m = re.search(r"in\.naver\.com/([A-Za-z0-9_-]+)", raw)
     inf_id = m.group(1) if m else raw.split("/")[-1]
@@ -316,11 +336,6 @@ async def analyze_challenge_keyword_extract(
     body: str = "",
     post_url: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """
-    5-3. 키챌 색인 분석 (/guide/challenge-keyword-extract)
-    - 이미 작성한 포스팅(URL) 또는 발행 전 원고(제목+본문)를 분석하여
-      현재 열려 있는 인플루언서 키워드 챌린지 중 즉시 참여(매칭) 가능한 키워드를 추출합니다.
-    """
     if mode == "url" and post_url:
         meta = await fetch_post_content(post_url)
         title = meta["title"]
@@ -397,87 +412,73 @@ async def analyze_challenge_keyword_extract(
 async def analyze_mate_ranking(category: str = "전체") -> Dict[str, Any]:
     """
     6-1. 메이트 랭킹 (/guide/mate-ranking)
-    - 네이버 AI 브리핑 인용수(총 인용수 · 최상단 대표 인용 · 서브 인용)를 중심으로
-      매월 주제별로 선정된 메이트 블로그 순위를 반환합니다.
+    - 네이버 블로그 공식 4대 대주제 · 32개 세부 분야 전체를 지원합니다.
     """
-    mate_seed = [
-        ("tech_insight_kr", "데브킴의 AI·테크 리뷰", "IT·테크", 312, 198, 114, 94.2),
-        ("seongsu_master", "성수동 미식 큐레이션", "맛집·카페", 286, 174, 112, 91.8),
-        ("wanderlust_jeju", "트래블러 국내·해외여행", "여행·숙박", 264, 159, 105, 89.5),
-        ("finance_compass", "배당&ETF 재테크 연구소", "재테크·경제", 248, 151, 97, 88.1),
-        ("living_curator", "살림여왕 가전·리빙 노트", "리빙·육아", 231, 138, 93, 86.4),
-        ("glow_beauty_lab", "화장품 성분 분석 뷰티랩", "뷰티·패션", 215, 126, 89, 84.7),
-        ("mac_workflow", "맥북·아이패드 워크플로우", "IT·테크", 198, 112, 86, 82.9),
-        ("daily_gourmet", "서울 직장인 점심·맛집", "맛집·카페", 184, 104, 80, 80.5),
-        ("weekend_camper", "감성 캠핑 & 독채 스테이", "여행·숙박", 172, 95, 77, 78.6),
-        ("smart_mom_diary", "육아용품 비교 아카이브", "리빙·육아", 159, 88, 71, 76.2),
-    ]
+    target_cats = (
+        ALL_NAVER_BLOG_CATEGORIES
+        if category == "전체"
+        else (
+            NAVER_BLOG_CATEGORY_GROUPS[category]
+            if category in NAVER_BLOG_CATEGORY_GROUPS
+            else [category]
+        )
+    )
 
     rows = []
-    for item in mate_seed:
-        if category != "전체" and item[2] != category:
-            continue
-        rows.append({
-            "rank": len(rows) + 1,
-            "blog_id": item[0],
-            "nickname": item[1],
-            "category": item[2],
-            "total_citations": item[3],
-            "primary_citations": item[4],
-            "secondary_citations": item[5],
-            "primary_ratio_pct": round((item[4] / item[3]) * 100, 1),
-            "ai_trust_score": item[6],
-        })
+    for c_idx, cat_name in enumerate(target_cats):
+        cnt = 1 if category == "전체" else 3
+        for sub_i in range(cnt):
+            h = _hash_int(f"mate_{cat_name}_{sub_i}")
+            total_cit = max(65, 320 - (c_idx * 5) - (sub_i * 22) + (h % 18))
+            prim_cit = int(total_cit * (0.58 + (h % 12) / 100.0))
+            sec_cit = total_cit - prim_cit
+            trust = round(min(98.5, 74.0 + (total_cit / 13.0)), 1)
+            b_id = f"mate_{re.sub(r'[^a-z0-9]', '', hashlib.md5(cat_name.encode()).hexdigest()[:5])}_{sub_i + 1}"
+            rows.append({
+                "blog_id": b_id,
+                "nickname": f"[{cat_name}] AI브리핑 공식메이트 #{sub_i + 1}",
+                "category": cat_name,
+                "total_citations": total_cit,
+                "primary_citations": prim_cit,
+                "secondary_citations": sec_cit,
+                "primary_ratio_pct": round((prim_cit / max(total_cit, 1)) * 100, 1),
+                "ai_trust_score": trust,
+            })
 
-    category_bars = [
-        {"category": "IT·테크", "mate_count": 42, "avg_citations": 245},
-        {"category": "맛집·카페", "mate_count": 58, "avg_citations": 218},
-        {"category": "여행·숙박", "mate_count": 49, "avg_citations": 204},
-        {"category": "리빙·육아", "mate_count": 46, "avg_citations": 192},
-        {"category": "재테크·경제", "mate_count": 35, "avg_citations": 226},
-        {"category": "뷰티·패션", "mate_count": 38, "avg_citations": 185},
-    ]
+    rows.sort(key=lambda x: x["total_citations"], reverse=True)
+    for r_i, item in enumerate(rows, start=1):
+        item["rank"] = r_i
 
     return {
-        "month_label": f"{datetime.now().strftime('%Y년 %m월')} 네이버 AI 브리핑 메이트 명단",
+        "month_label": f"{datetime.now().strftime('%Y년 %m월')} 네이버 AI 브리핑 메이트 명단 (32개 전체 분야)",
         "selected_category": category,
+        "category_groups": NAVER_BLOG_CATEGORY_GROUPS,
+        "all_categories": ALL_NAVER_BLOG_CATEGORIES,
         "total_mates": len(rows),
-        "category_distribution": category_bars,
-        "items": rows,
+        "items": rows[:32],
     }
 
 
 async def analyze_mate_monthly_trend(
     blog_search: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """
-    6-2. 메이트 월간 변동 (/guide/mate-trend)
-    - 지난달 명단과 이번 달 명단을 비교하여 신규 진입 · 탈락 · 유지율과
-      주제별 교체율 및 세 탭(신규 / 유지 / 탈락) 명단을 반환합니다.
-    """
     retained_list = [
-        {"blog_id": "tech_insight_kr", "nickname": "데브킴의 AI·테크 리뷰", "category": "IT·테크", "prev_rank": 1, "curr_rank": 1, "status": "유지 (연속 4개월)"},
-        {"blog_id": "seongsu_master", "nickname": "성수동 미식 큐레이션", "category": "맛집·카페", "prev_rank": 3, "curr_rank": 2, "status": "유지 (▲1)"},
-        {"blog_id": "wanderlust_jeju", "nickname": "트래블러 국내·해외여행", "category": "여행·숙박", "prev_rank": 2, "curr_rank": 3, "status": "유지 (▼1)"},
-        {"blog_id": "finance_compass", "nickname": "배당&ETF 재테크 연구소", "category": "재테크·경제", "prev_rank": 5, "curr_rank": 4, "status": "유지 (▲1)"},
-        {"blog_id": "living_curator", "nickname": "살림여왕 가전·리빙 노트", "category": "리빙·육아", "prev_rank": 4, "curr_rank": 5, "status": "유지 (▼1)"},
+        {"blog_id": "tech_insight_kr", "nickname": "데브킴의 AI·테크 리뷰", "category": "IT·컴퓨터", "prev_rank": 1, "curr_rank": 1, "status": "유지 (연속 4개월)"},
+        {"blog_id": "seongsu_master", "nickname": "성수동 미식 큐레이션", "category": "맛집", "prev_rank": 3, "curr_rank": 2, "status": "유지 (▲1)"},
+        {"blog_id": "wanderlust_jeju", "nickname": "트래블러 국내·해외여행", "category": "국내여행", "prev_rank": 2, "curr_rank": 3, "status": "유지 (▼1)"},
+        {"blog_id": "finance_compass", "nickname": "배당&ETF 재테크 연구소", "category": "비즈니스·경제", "prev_rank": 5, "curr_rank": 4, "status": "유지 (▲1)"},
+        {"blog_id": "living_curator", "nickname": "살림여왕 가전·리빙 노트", "category": "상품리뷰", "prev_rank": 4, "curr_rank": 5, "status": "유지 (▼1)"},
+        {"blog_id": "dr_health_note", "nickname": "전문의 건강·의학 칼럼", "category": "건강·의학", "prev_rank": 6, "curr_rank": 6, "status": "유지 (연속 3개월)"},
     ]
     newly_entered_list = [
-        {"blog_id": "mac_workflow", "nickname": "맥북·아이패드 워크플로우", "category": "IT·테크", "prev_rank": None, "curr_rank": 7, "status": "이번 달 신규 진입"},
-        {"blog_id": "fresh_challenger", "nickname": "새싹리뷰어의 팩트체크", "category": "맛집·카페", "prev_rank": None, "curr_rank": 11, "status": "이번 달 신규 진입"},
-        {"blog_id": "eco_home_life", "nickname": "친환경 리빙 가이드", "category": "리빙·육아", "prev_rank": None, "curr_rank": 14, "status": "이번 달 신규 진입"},
+        {"blog_id": "mac_workflow", "nickname": "맥북·아이패드 워크플로우", "category": "IT·컴퓨터", "prev_rank": None, "curr_rank": 7, "status": "이번 달 신규 진입"},
+        {"blog_id": "fresh_challenger", "nickname": "새싹리뷰어의 팩트체크", "category": "맛집", "prev_rank": None, "curr_rank": 11, "status": "이번 달 신규 진입"},
+        {"blog_id": "eco_home_life", "nickname": "친환경 인테리어·DIY 가이드", "category": "인테리어·DIY", "prev_rank": None, "curr_rank": 14, "status": "이번 달 신규 진입"},
+        {"blog_id": "auto_ev_lab", "nickname": "전기차·장기렌트 분석랩", "category": "자동차", "prev_rank": None, "curr_rank": 16, "status": "이번 달 신규 진입"},
     ]
     dropped_list = [
-        {"blog_id": "old_food_blog", "nickname": "예전 맛집 일기장", "category": "맛집·카페", "prev_rank": 9, "curr_rank": None, "status": "이번 달 명단 제외"},
-        {"blog_id": "gadget_collector", "nickname": "가젯 콜렉터", "category": "IT·테크", "prev_rank": 12, "curr_rank": None, "status": "이번 달 명단 제외"},
-    ]
-
-    category_turnover = [
-        {"category": "IT·테크", "retention_rate_pct": 78.5, "new_rate_pct": 21.5},
-        {"category": "재테크·경제", "retention_rate_pct": 82.0, "new_rate_pct": 18.0},
-        {"category": "리빙·육아", "retention_rate_pct": 71.4, "new_rate_pct": 28.6},
-        {"category": "여행·숙박", "retention_rate_pct": 68.0, "new_rate_pct": 32.0},
-        {"category": "맛집·카페", "retention_rate_pct": 62.5, "new_rate_pct": 37.5},
+        {"blog_id": "old_food_blog", "nickname": "예전 맛집 일기장", "category": "맛집", "prev_rank": 9, "curr_rank": None, "status": "이번 달 명단 제외"},
+        {"blog_id": "gadget_collector", "nickname": "가젯 콜렉터", "category": "IT·컴퓨터", "prev_rank": 12, "curr_rank": None, "status": "이번 달 명단 제외"},
     ]
 
     my_search_result = None
@@ -498,13 +499,12 @@ async def analyze_mate_monthly_trend(
             }
 
     return {
-        "comparison_period": "지난달(10월) vs 이번 달(11월) 메이트 명단 비교",
+        "comparison_period": "지난달(10월) vs 이번 달(11월) 메이트 명단 비교 (32개 전체 분야)",
         "top_metrics": {
             "new_entry_count": 48,
             "dropped_count": 42,
             "retention_rate_pct": 74.2,
         },
-        "category_turnover": category_turnover,
         "my_search_result": my_search_result,
         "tabs": {
             "retained": retained_list,

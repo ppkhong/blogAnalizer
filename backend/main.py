@@ -498,8 +498,44 @@ from analyzers.blog_suite_analyzer import (
     analyze_mate_ranking,
     analyze_mate_monthly_trend,
 )
+from analyzers.naver_api_client import (
+    get_api_status,
+    save_env_config,
+)
 
 init_db()
+
+
+class ApiConfigSaveRequest(BaseModel):
+    naver_ad_api_key: Optional[str] = None
+    naver_ad_secret_key: Optional[str] = None
+    naver_ad_customer_id: Optional[str] = None
+    naver_client_id: Optional[str] = None
+    naver_client_secret: Optional[str] = None
+    gemini_api_key: Optional[str] = None
+
+
+@app.post("/api/config/status")
+async def api_config_status():
+    return get_api_status()
+
+
+@app.post("/api/config/save")
+async def api_config_save(req: ApiConfigSaveRequest):
+    updates = {}
+    if req.naver_ad_api_key is not None and req.naver_ad_api_key.strip():
+        updates["NAVER_AD_API_KEY"] = req.naver_ad_api_key.strip()
+    if req.naver_ad_secret_key is not None and req.naver_ad_secret_key.strip():
+        updates["NAVER_AD_SECRET_KEY"] = req.naver_ad_secret_key.strip()
+    if req.naver_ad_customer_id is not None and req.naver_ad_customer_id.strip():
+        updates["NAVER_AD_CUSTOMER_ID"] = req.naver_ad_customer_id.strip()
+    if req.naver_client_id is not None and req.naver_client_id.strip():
+        updates["NAVER_CLIENT_ID"] = req.naver_client_id.strip()
+    if req.naver_client_secret is not None and req.naver_client_secret.strip():
+        updates["NAVER_CLIENT_SECRET"] = req.naver_client_secret.strip()
+    if req.gemini_api_key is not None and req.gemini_api_key.strip():
+        updates["GEMINI_API_KEY"] = req.gemini_api_key.strip()
+    return save_env_config(updates)
 
 
 class BlogRankingRequest(BaseModel):

@@ -39,9 +39,50 @@ const SAMPLE_BODY = `이번 주말에는 성수동 브런치 카페로 유명한
 
 성수동 브런치 약속이나 주말 데이트 코스를 고민 중이시라면 한 번쯤 방문해 보시길 바랍니다. 이상 직접 결제하고 다녀온 내돈내산 솔직 후기였습니다!`;
 
+// 네이버 블로그 공식 4대 대분류 · 32개 상세 분야 전체
+const NAVER_BLOG_CATEGORY_GROUPS: Record<string, string[]> = {
+  '엔터테인먼트·예술': [
+    '문학·책', '영화', '미술·디자인', '공연·전시', '음악',
+    '드라마', '스타·연예인', '만화·애니', '방송',
+  ],
+  '생활·노하우·쇼핑': [
+    '일상·생각', '육아·결혼', '반려동물', '좋은글·이미지',
+    '패션·미용', '인테리어·DIY', '요리·레시피', '상품리뷰', '원예·재배',
+  ],
+  '취미·여가·여행': [
+    '게임', '스포츠', '사진', '자동차', '취미',
+    '국내여행', '세계여행', '맛집',
+  ],
+  '지식·동향': [
+    'IT·컴퓨터', '사회·정치', '건강·의학', '비즈니스·경제',
+    '어학·외국어', '교육·학문',
+  ],
+};
+
+// 네이버 인플루언서 공식 20개 분야 전체
+const NAVER_INFLUENCER_CATEGORIES: string[] = [
+  '전체',
+  '여행', '푸드', '뷰티', '리빙', '육아',
+  '패션', '경제/비즈니스', '운동/레저', '동물/펫', 'IT테크',
+  '공연/전시/예술', '어학/교육', '도서', '게임', '생활건강',
+  '자동차', '프로스포츠', '영화', '방송/연예', '대중음악',
+];
+
 export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // 공식 API 키 연동 상태 및 설정 모달/패널
+  const [apiStatus, setApiStatus] = useState<any>(null);
+  const [showApiConfig, setShowApiConfig] = useState(false);
+  const [adApiKey, setAdApiKey] = useState('');
+  const [adSecretKey, setAdSecretKey] = useState('');
+  const [adCustomerId, setAdCustomerId] = useState('');
+  const [openClientId, setOpenClientId] = useState('');
+  const [openClientSecret, setOpenClientSecret] = useState('');
+  const [geminiKey, setGeminiKey] = useState('');
+  const [apiSaveMsg, setApiSaveMsg] = useState('');
+  const [blogGroupFilter, setBlogGroupFilter] = useState<string>('전체');
 
   // 1-2. 블로그 랭킹 상태
   const [brCategory, setBrCategory] = useState('전체');
@@ -154,6 +195,11 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
   // 메뉴 진입 시 기본 데이터 자동 로드 (사전 수집형 화면들)
   useEffect(() => {
     setError('');
+    if (!apiStatus) {
+      apiPost('/api/config/status', {}, 'API 상태 조회 실패')
+        .then((res) => setApiStatus(res))
+        .catch(() => {});
+    }
     if (activeMenu === 'blog-ranking' && !brData) {
       loadBlogRanking('전체', 'demo');
     } else if (activeMenu === 'blog-exposure' && !beData) {
@@ -174,6 +220,200 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
       loadMateTrend('');
     }
   }, [activeMenu]);
+
+  const handleSaveApiConfig = async () => {
+    setApiSaveMsg('');
+    try {
+      const res = await apiPost(
+        '/api/config/save',
+        {
+          naver_ad_api_key: adApiKey || undefined,
+          naver_ad_secret_key: adSecretKey || undefined,
+          naver_ad_customer_id: adCustomerId || undefined,
+          naver_client_id: openClientId || undefined,
+          naver_client_secret: openClientSecret || undefined,
+          gemini_api_key: geminiKey || undefined,
+        },
+        'API 키 저장 실패',
+      );
+      setApiStatus(res);
+      setApiSaveMsg('공식 API 키가 backend/.env에 안전하게 저장 및 즉시 적용되었습니다!');
+      setAdApiKey('');
+      setAdSecretKey('');
+      setAdCustomerId('');
+      setOpenClientId('');
+      setOpenClientSecret('');
+      setGeminiKey('');
+    } catch (e: any) {
+      setApiSaveMsg(e.message || 'API 키 저장 중 오류 발생');
+    }
+  };
+
+  // 네이버 블로그 4대 대분류 · 32개 공식 상세 카테고리 선택기
+  const renderNaverBlogCategories = (
+    selectedCat: string,
+    onSelect: (cat: string) => void,
+  ) => {
+    const groupNames = ['전체', ...Object.keys(NAVER_BLOG_CATEGORY_GROUPS)];
+    const subCategories =
+      blogGroupFilter === '전체'
+        ? Object.values(NAVER_BLOG_CATEGORY_GROUPS).flat()
+        : NAVER_BLOG_CATEGORY_GROUPS[blogGroupFilter] || [];
+
+    return (
+      <div style={{ marginTop: '0.85rem', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.6rem' }}>
+          <span className="text-muted" style={{ fontSize: '0.82rem', fontWeight: 600 }}>
+            네이버 공식 4대 대분류:
+          </span>
+          {groupNames.map((grp) => (
+            <button
+              key={grp}
+              type="button"
+              className={`btn-secondary ${blogGroupFilter === grp && (grp !== '전체' || selectedCat === '전체') ? 'active-chip' : ''}`}
+              onClick={() => {
+                setBlogGroupFilter(grp);
+                if (grp === '전체') {
+                  onSelect('전체');
+                } else {
+                  onSelect(grp);
+                }
+              }}
+            >
+              {grp}
+            </button>
+          ))}
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            gap: '0.4rem',
+            flexWrap: 'wrap',
+            padding: '0.75rem',
+            background: '#f8fafc',
+            borderRadius: '10px',
+            border: '1px solid #e2e8f0',
+          }}
+        >
+          <button
+            type="button"
+            className={`btn-secondary ${selectedCat === '전체' ? 'active-chip' : ''}`}
+            style={{ fontSize: '0.8rem', padding: '0.3rem 0.65rem' }}
+            onClick={() => onSelect('전체')}
+          >
+            전체 (32개 분야 통합)
+          </button>
+          {subCategories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`btn-secondary ${selectedCat === cat ? 'active-chip' : ''}`}
+              style={{ fontSize: '0.8rem', padding: '0.3rem 0.65rem' }}
+              onClick={() => onSelect(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  // 상단 실시간 크롤링 & 공식 API 키 연동 상태 배너
+  const renderApiConfigBanner = () => (
+    <div
+      className="card-box"
+      style={{
+        marginBottom: '1rem',
+        padding: '0.85rem 1.1rem',
+        background: '#f8fafc',
+        border: '1px solid #cbd5e1',
+      }}
+    >
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', fontSize: '0.84rem' }}>
+          <strong>실시간 데이터 연동 상태:</strong>
+          <span className="pill-badge pass">네이버 통합검색/자동완성/RSS 실시간 호출: 활성(키 불필요)</span>
+          <span className={`pill-badge ${apiStatus?.naver_searchad?.configured ? 'pass' : 'warn'}`}>
+            검색광고 API (검색량·입찰가): {apiStatus?.naver_searchad?.configured ? '실제 API 연동됨' : '미연동 (추정치 폴백)'}
+          </span>
+          <span className={`pill-badge ${apiStatus?.naver_openapi?.configured ? 'pass' : 'warn'}`}>
+            오픈 API (총 문서수): {apiStatus?.naver_openapi?.configured ? '실제 API 연동됨' : '미연동 (추정치 폴백)'}
+          </span>
+          <span className={`pill-badge ${apiStatus?.gemini_ai?.configured ? 'pass' : 'neutral'}`}>
+            Gemini API: {apiStatus?.gemini_ai?.configured ? '실제 연동됨' : '미연동'}
+          </span>
+        </div>
+        <button
+          type="button"
+          className="btn-secondary"
+          style={{ fontSize: '0.8rem', padding: '0.32rem 0.75rem' }}
+          onClick={() => setShowApiConfig(!showApiConfig)}
+        >
+          {showApiConfig ? 'API 키 설정 닫기 ▲' : '네이버/Gemini 공식 API 키 설정 ⚙️'}
+        </button>
+      </div>
+
+      {showApiConfig && (
+        <div style={{ marginTop: '0.9rem', paddingTop: '0.9rem', borderTop: '1px solid #e2e8f0' }}>
+          <p className="text-muted" style={{ fontSize: '0.83rem', marginBottom: '0.75rem' }}>
+            입력하신 API 키는 외부로 전송되지 않고 로컬 <code>backend/.env</code> 파일에 저장되며, 저장 즉시 검색량·경쟁도·파워링크 1~5순위 입찰가·블로그 총 문서수를 실제 네이버 공식 API로 호출합니다.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.6rem' }}>
+            <input
+              type="text"
+              className="text-input"
+              value={adApiKey}
+              onChange={(e) => setAdApiKey(e.target.value)}
+              placeholder={`NAVER_AD_API_KEY (${apiStatus?.naver_searchad?.api_key_masked || '미설정'})`}
+            />
+            <input
+              type="password"
+              className="text-input"
+              value={adSecretKey}
+              onChange={(e) => setAdSecretKey(e.target.value)}
+              placeholder="NAVER_AD_SECRET_KEY (검색광고 시크릿)"
+            />
+            <input
+              type="text"
+              className="text-input"
+              value={adCustomerId}
+              onChange={(e) => setAdCustomerId(e.target.value)}
+              placeholder={`NAVER_AD_CUSTOMER_ID (${apiStatus?.naver_searchad?.customer_id_masked || '고객 ID'})`}
+            />
+            <input
+              type="text"
+              className="text-input"
+              value={openClientId}
+              onChange={(e) => setOpenClientId(e.target.value)}
+              placeholder={`NAVER_CLIENT_ID (${apiStatus?.naver_openapi?.client_id_masked || '오픈API ID'})`}
+            />
+            <input
+              type="password"
+              className="text-input"
+              value={openClientSecret}
+              onChange={(e) => setOpenClientSecret(e.target.value)}
+              placeholder="NAVER_CLIENT_SECRET (오픈API 시크릿)"
+            />
+            <input
+              type="password"
+              className="text-input"
+              value={geminiKey}
+              onChange={(e) => setGeminiKey(e.target.value)}
+              placeholder={`GEMINI_API_KEY (${apiStatus?.gemini_ai?.api_key_masked || '미설정'})`}
+            />
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.75rem' }}>
+            <button type="button" className="btn-primary" onClick={handleSaveApiConfig}>
+              API 키 저장 및 실시간 연동 적용
+            </button>
+            {apiSaveMsg && <span style={{ color: '#059669', fontWeight: 600, fontSize: '0.85rem' }}>{apiSaveMsg}</span>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 
   const wrapCall = async (fn: () => Promise<void>) => {
     setError('');
@@ -350,29 +590,32 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
       setMtData(res);
     });
 
-  const renderError = () =>
-    error ? (
-      <div className="alert-banner danger" role="alert" style={{ marginBottom: '1rem' }}>
-        <AlertTriangle size={18} />
-        <span>{error}</span>
-      </div>
-    ) : null;
+  const renderError = () => (
+    <>
+      {renderApiConfigBanner()}
+      {error ? (
+        <div className="alert-banner danger" role="alert" style={{ marginBottom: '1rem' }}>
+          <AlertTriangle size={18} />
+          <span>{error}</span>
+        </div>
+      ) : null}
+    </>
+  );
 
   // =====================================================================
   // 1-2. 블로그 랭킹 (/guide/blog-ranking)
   // =====================================================================
   if (activeMenu === 'blog-ranking') {
-    const categories = ['전체', '맛집·카페', 'IT·테크', '여행·숙박', '리빙·육아', '뷰티·패션', '재테크'];
     return (
       <section className="panel-section">
         <div className="card-box">
           <div className="section-header-row">
             <div>
               <h2 className="section-title">
-                <Award size={20} /> 블로그 랭킹 — 주차별 네이버 통합검색 상위 노출 순위
+                <Award size={20} /> 블로그 랭킹 — 주차별 네이버 통합검색 상위 노출 순위 (4대 대분류 · 32개 공식 주제)
               </h2>
               <p className="section-desc">
-                일일 방문자 수가 아닌, 실제 네이버 통합검색 첫 화면에 상위 노출된 키워드 실적을 기준으로 매긴 전체 블로그 순위와 내 랭킹 백분율을 확인합니다.
+                일일 방문자 수가 아닌, 실제 네이버 통합검색 첫 화면에 상위 노출된 키워드 실적을 기준으로 매긴 전체 블로그 순위와 내 랭킹 백분율을 32개 네이버 블로그 공식 분야별로 확인합니다.
               </p>
             </div>
             {brData && <span className="pill-badge pass">{brData.round_label}</span>}
@@ -395,21 +638,10 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
             </button>
           </div>
 
-          <div className="form-row-inline" style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`btn-secondary ${brCategory === cat ? 'active-chip' : ''}`}
-                onClick={() => {
-                  setBrCategory(cat);
-                  loadBlogRanking(cat, brMyBlog);
-                }}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          {renderNaverBlogCategories(brCategory, (cat) => {
+            setBrCategory(cat);
+            loadBlogRanking(cat, brMyBlog);
+          })}
 
           <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
             <input
@@ -958,7 +1190,6 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
   // 2-4. 블루오션 키워드 (/guide/blue-ocean-keyword)
   // =====================================================================
   if (activeMenu === 'blue-ocean') {
-    const categories = ['전체', '맛집·카페', '여행·숙박', 'IT·테크', '리빙·육아', '뷰티·패션', '재테크·비즈니스'];
     const tiers = ['전체', '입문', '초급', '중급'];
     return (
       <section className="panel-section">
@@ -966,30 +1197,19 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
           <div className="section-header-row">
             <div>
               <h2 className="section-title">
-                <Sparkles size={20} /> 블루오션 키워드 — 통합검색 1페이지 빈자리 찾기
+                <Sparkles size={20} /> 블루오션 키워드 — 통합검색 1페이지 빈자리 찾기 (32개 공식 주제 전체)
               </h2>
               <p className="section-desc">
-                통합검색 1페이지 상위 10칸 가운데 블로그 칸이 열려 있거나 카페·지식iN·하위 지수 블로그가 섞여 있어 신규 진입이 수월한 알짜 키워드를 주제별·체급별로 모았습니다.
+                통합검색 1페이지 상위 10칸 가운데 블로그 칸이 열려 있거나 카페·지식iN·하위 지수 블로그가 섞여 있어 신규 진입이 수월한 알짜 키워드를 네이버 32개 공식 주제별·체급별로 모았습니다.
               </p>
             </div>
             {boData && <span className="pill-badge pass">{boData.round_label}</span>}
           </div>
 
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.85rem' }}>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`btn-secondary ${boCategory === cat ? 'active-chip' : ''}`}
-                onClick={() => {
-                  setBoCategory(cat);
-                  loadBlueOcean(cat, boTier, boSeed);
-                }}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          {renderNaverBlogCategories(boCategory, (cat) => {
+            setBoCategory(cat);
+            loadBlueOcean(cat, boTier, boSeed);
+          })}
 
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.6rem', alignItems: 'center' }}>
             <span className="text-muted">권장 블로그 체급:</span>
@@ -2141,15 +2361,15 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
   // 5-1. 키워드 챌린지 (/guide/keyword-challenge)
   // =====================================================================
   if (activeMenu === 'keyword-challenge') {
-    const categories = ['전체', '맛집·푸드', '여행·아웃도어', 'IT·테크', '리빙·인테리어', '뷰티·패션'];
+    const categories = NAVER_INFLUENCER_CATEGORIES;
     return (
       <section className="panel-section">
         <div className="card-box">
           <h2 className="section-title">
-            <Award size={20} /> 키워드 챌린지 — 참여 인플루언서 수 대비 검색량 기회 분석
+            <Award size={20} /> 키워드 챌린지 — 네이버 인플루언서 20개 공식 분야 전체 기회 분석
           </h2>
           <p className="section-desc">
-            검색량은 충분하지만 참여 인플루언서 수가 적고 TOP 3에 B·C 하위 등급이 포함되어 있어 순위권 진입이 수월한 <strong>블루오션 키챌</strong>을 발굴합니다.
+            검색량은 충분하지만 참여 인플루언서 수가 적고 TOP 3에 B·C 하위 등급이 포함되어 있어 순위권 진입이 수월한 <strong>블루오션 키챌</strong>을 네이버 인플루언서 20개 공식 분야 전체에서 발굴합니다.
           </p>
 
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.85rem' }}>
@@ -2452,37 +2672,25 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost }) 
   // 6-1. 메이트 랭킹 (/guide/mate-ranking)
   // =====================================================================
   if (activeMenu === 'mate-ranking') {
-    const categories = ['전체', 'IT·테크', '맛집·카페', '여행·숙박', '리빙·육아', '재테크·경제', '뷰티·패션'];
     return (
       <section className="panel-section">
         <div className="card-box">
           <div className="section-header-row">
             <div>
               <h2 className="section-title">
-                <BarChart3 size={20} /> 메이트 랭킹 — 네이버 AI 브리핑 인용수 기반 월간 메이트 순위
+                <BarChart3 size={20} /> 메이트 랭킹 — 네이버 AI 브리핑 인용수 기반 월간 메이트 순위 (32개 공식 주제)
               </h2>
               <p className="section-desc">
-                네이버 검색 결과 최상단 AI 브리핑에 글이 인용된 횟수(총 인용수 · 대표 상단 인용 · 서브 인용)를 바탕으로 선정된 월간 메이트 블로그 순위를 확인합니다.
+                네이버 검색 결과 최상단 AI 브리핑에 글이 인용된 횟수(총 인용수 · 대표 상단 인용 · 서브 인용)를 바탕으로 선정된 월간 메이트 블로그 순위를 32개 네이버 블로그 공식 분야별로 확인합니다.
               </p>
             </div>
             {mrData && <span className="pill-badge pass">{mrData.month_label}</span>}
           </div>
 
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.85rem' }}>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`btn-secondary ${mrCategory === cat ? 'active-chip' : ''}`}
-                onClick={() => {
-                  setMrCategory(cat);
-                  loadMateRanking(cat);
-                }}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          {renderNaverBlogCategories(mrCategory, (cat) => {
+            setMrCategory(cat);
+            loadMateRanking(cat);
+          })}
         </div>
 
         {renderError()}

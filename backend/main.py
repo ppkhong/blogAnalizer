@@ -467,7 +467,13 @@ async def api_pumasi_check(req: PumasiCheckRequest):
 # =====================================================================
 # 전체 20종 기능 확장 API 라우트 (카테고리 1 ~ 카테고리 6)
 # =====================================================================
-from database import init_db
+from database import (
+    init_db,
+    list_saved_blogs,
+    upsert_saved_blog,
+    delete_saved_blog,
+    set_primary_saved_blog,
+)
 from analyzers.post_suite_analyzer import (
     analyze_integrated_post,
     analyze_competitor_posts,
@@ -502,9 +508,53 @@ from analyzers.naver_api_client import (
     get_api_status,
     save_env_config,
     clear_env_config,
+    extract_clean_blog_id,
+    fetch_live_blog_rss_info,
 )
 
 init_db()
+
+
+class SavedBlogAddRequest(BaseModel):
+    blog_input: str
+    memo: Optional[str] = ""
+    is_primary: bool = True
+
+
+class SavedBlogIdRequest(BaseModel):
+    blog_id: str
+
+
+@app.post("/api/blogs/list")
+async def api_blogs_list():
+    return {"blogs": list_saved_blogs()}
+
+
+@app.post("/api/blogs/save")
+async def api_blogs_save(req: SavedBlogAddRequest):
+    bid = extract_clean_blog_id(req.blog_input)
+    if not bid:
+        raise HTTPException(status_code=400, detail="유효한 네이버 블로그 ID 또는 주소를 입력해 주세요.")
+    rss_info = await fetch_live_blog_rss_info(bid)
+    blogs = upsert_saved_blog(
+        blog_id=rss_info["blog_id"] or bid,
+        blog_title=rss_info["blog_title"],
+        nickname=rss_info["nickname"],
+        category=rss_info["category"],
+        is_primary=req.is_primary,
+        memo=req.memo or "",
+    )
+    return {"blogs": blogs, "saved_blog_id": rss_info["blog_id"] or bid}
+
+
+@app.post("/api/blogs/delete")
+async def api_blogs_delete(req: SavedBlogIdRequest):
+    return {"blogs": delete_saved_blog(req.blog_id)}
+
+
+@app.post("/api/blogs/primary")
+async def api_blogs_primary(req: SavedBlogIdRequest):
+    return {"blogs": set_primary_saved_blog(req.blog_id)}
 
 
 class ApiConfigSaveRequest(BaseModel):

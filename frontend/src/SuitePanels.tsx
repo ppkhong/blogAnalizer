@@ -84,14 +84,19 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
   const [apiSaveMsg, setApiSaveMsg] = useState('');
   const [blogGroupFilter, setBlogGroupFilter] = useState<string>('전체');
 
+  // 등록한 블로그 영구 저장 목록 상태
+  const [savedBlogs, setSavedBlogs] = useState<any[]>([]);
+  const [newBlogToSave, setNewBlogToSave] = useState('');
+  const [blogSaveMsg, setBlogSaveMsg] = useState('');
+
   // 1-2. 블로그 랭킹 상태
   const [brCategory, setBrCategory] = useState('전체');
-  const [brMyBlog, setBrMyBlog] = useState('demo');
+  const [brMyBlog, setBrMyBlog] = useState('');
   const [brTab, setBrTab] = useState<'all' | 'my'>('all');
   const [brData, setBrData] = useState<any>(null);
 
   // 1-3. 블로그 노출 성과 상태
-  const [beBlogInput, setBeBlogInput] = useState('demo');
+  const [beBlogInput, setBeBlogInput] = useState('');
   const [beData, setBeData] = useState<any>(null);
 
   // 2-2. 키워드 연결 분석 상태
@@ -200,10 +205,25 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
         .then((res) => setApiStatus(res))
         .catch(() => {});
     }
+    apiPost('/api/blogs/list', {}, '저장된 블로그 목록 조회 실패')
+      .then((res) => {
+        const list = res.blogs || [];
+        setSavedBlogs(list);
+        if (list.length > 0) {
+          const primaryId = list[0].blog_id;
+          setBrMyBlog((prev) => prev || primaryId);
+          setBeBlogInput((prev) => prev || primaryId);
+          setRmBlogId((prev) => (prev === 'demo' || !prev ? primaryId : prev));
+          setSeTarget((prev) => (prev === 'demo' || !prev ? primaryId : prev));
+          setIrInput((prev) => (prev === 'in.naver.com/seongsu_master' || !prev ? primaryId : prev));
+        }
+      })
+      .catch(() => {});
+
     if (activeMenu === 'blog-ranking' && !brData) {
-      loadBlogRanking('전체', 'demo');
+      loadBlogRanking('전체', brMyBlog);
     } else if (activeMenu === 'blog-exposure' && !beData) {
-      loadBlogExposure('demo');
+      loadBlogExposure(beBlogInput);
     } else if (activeMenu === 'blue-ocean' && !boData) {
       loadBlueOcean('전체', '전체', '');
     } else if (activeMenu === 'search-area' && !saData) {
@@ -211,7 +231,7 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
     } else if (activeMenu === 'high-value' && !hvData) {
       loadHighValue('전체', '');
     } else if (activeMenu === 'rank-monitoring' && !rmData) {
-      loadRankMonitoring('demo');
+      loadRankMonitoring(rmBlogId);
     } else if (activeMenu === 'keyword-challenge' && !chData) {
       loadKeywordChallenge('전체', 'opportunity', '');
     } else if (activeMenu === 'mate-ranking' && !mrData) {
@@ -220,6 +240,55 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
       loadMateTrend('');
     }
   }, [activeMenu]);
+
+  const applySelectedBlogEverywhere = (blogId: string) => {
+    setBrMyBlog(blogId);
+    setBeBlogInput(blogId);
+    setRmBlogId(blogId);
+    setSeTarget(blogId);
+    setIrInput(blogId);
+    setMtSearch(blogId);
+    if (activeMenu === 'blog-ranking') {
+      setBrTab('my');
+      loadBlogRanking(brCategory, blogId);
+    } else if (activeMenu === 'blog-exposure') {
+      loadBlogExposure(blogId);
+    } else if (activeMenu === 'rank-monitoring') {
+      loadRankMonitoring(blogId);
+    } else if (activeMenu === 'influencer-ranking') {
+      loadInfluencerRanking(blogId);
+    } else if (activeMenu === 'mate-trend') {
+      loadMateTrend(blogId);
+    }
+  };
+
+  const handleSaveBlog = async () => {
+    if (!newBlogToSave.trim()) return;
+    setBlogSaveMsg('');
+    try {
+      const res = await apiPost(
+        '/api/blogs/save',
+        { blog_input: newBlogToSave.trim(), is_primary: true },
+        '블로그 저장 실패',
+      );
+      setSavedBlogs(res.blogs || []);
+      setNewBlogToSave('');
+      if (res.saved_blog_id) {
+        setBlogSaveMsg(`@${res.saved_blog_id} 블로그가 영구 등록되었습니다!`);
+        applySelectedBlogEverywhere(res.saved_blog_id);
+      }
+    } catch (e: any) {
+      setBlogSaveMsg(e.message || '블로그 저장 중 오류 발생');
+    }
+  };
+
+  const handleDeleteSavedBlog = async (blogId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      const res = await apiPost('/api/blogs/delete', { blog_id: blogId }, '블로그 삭제 실패');
+      setSavedBlogs(res.blogs || []);
+    } catch {}
+  };
 
   const handleSaveApiConfig = async () => {
     setApiSaveMsg('');
@@ -338,26 +407,26 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
     );
   };
 
-  // 상단 실시간 크롤링 & 공식 API 키 연동 상태 배너 (저장된 키 값은 절대 노출하지 않음)
+  // 상단 실시간 크롤링 & 공식 API 키 연동 상태 배너 + 등록된 내 블로그 영구 보관 바
   const renderApiConfigBanner = () => (
     <div
       className="card-box"
       style={{
         marginBottom: '1rem',
-        padding: '0.75rem 1.1rem',
+        padding: '0.8rem 1.1rem',
         background: '#f8fafc',
         border: '1px solid #cbd5e1',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', fontSize: '0.84rem' }}>
-          <strong>데이터 연동 상태:</strong>
-          <span className="pill-badge pass">통합검색·자동완성·RSS 실시간 호출: 활성</span>
+          <strong>실시간 데이터 연동:</strong>
+          <span className="pill-badge pass">네이버 통합검색·자동완성·RSS 라이브 크롤러: 활성</span>
           <span className={`pill-badge ${apiStatus?.searchad_configured ? 'pass' : 'warn'}`}>
-            검색광고 API: {apiStatus?.searchad_configured ? '등록 완료 (비공개 잠금)' : '미등록 (추정치 폴백)'}
+            검색광고 API: {apiStatus?.searchad_configured ? '등록 완료 (비공개 잠금)' : '미등록'}
           </span>
           <span className={`pill-badge ${apiStatus?.openapi_configured ? 'pass' : 'warn'}`}>
-            오픈 API: {apiStatus?.openapi_configured ? '등록 완료 (비공개 잠금)' : '미등록 (추정치 폴백)'}
+            오픈 API: {apiStatus?.openapi_configured ? '등록 완료 (비공개 잠금)' : '미등록'}
           </span>
           <span className={`pill-badge ${apiStatus?.gemini_configured ? 'pass' : 'neutral'}`}>
             Gemini API: {apiStatus?.gemini_configured ? '등록 완료 (비공개 잠금)' : '미등록'}
@@ -373,6 +442,68 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
             API 키 입력 화면 이동 🔒
           </button>
         )}
+      </div>
+
+      {/* 등록한 블로그 영구 저장 및 원클릭 선택 바 */}
+      <div
+        style={{
+          marginTop: '0.7rem',
+          paddingTop: '0.7rem',
+          borderTop: '1px dashed #cbd5e1',
+          display: 'flex',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '0.5rem',
+        }}
+      >
+        <strong style={{ fontSize: '0.84rem' }}>등록된 블로그 ({savedBlogs.length}):</strong>
+        {savedBlogs.length === 0 ? (
+          <span className="text-muted" style={{ fontSize: '0.82rem' }}>
+            아직 저장된 블로그가 없습니다. 우측에서 내 블로그 ID를 등록하면 계속 유지됩니다.
+          </span>
+        ) : (
+          savedBlogs.map((b: any) => (
+            <button
+              key={b.blog_id}
+              type="button"
+              className={`btn-secondary ${brMyBlog === b.blog_id ? 'active-chip' : ''}`}
+              style={{ fontSize: '0.8rem', padding: '0.26rem 0.65rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+              onClick={() => applySelectedBlogEverywhere(b.blog_id)}
+              title={`${b.blog_title} (${b.category}) — 클릭하면 현재 메뉴에 즉시 적용됩니다`}
+            >
+              <span>{b.is_primary ? '★' : '•'} @{b.blog_id} ({b.blog_title.slice(0, 12)})</span>
+              <span
+                style={{ marginLeft: '0.2rem', color: '#dc2626', fontWeight: 700 }}
+                onClick={(e) => handleDeleteSavedBlog(b.blog_id, e)}
+                title="저장 목록에서 삭제"
+              >
+                ×
+              </span>
+            </button>
+          ))
+        )}
+
+        <div style={{ display: 'flex', gap: '0.4rem', marginLeft: 'auto', alignItems: 'center' }}>
+          <input
+            type="text"
+            className="text-input"
+            style={{ width: '210px', padding: '0.3rem 0.6rem', fontSize: '0.82rem' }}
+            value={newBlogToSave}
+            onChange={(e) => setNewBlogToSave(e.target.value)}
+            placeholder="블로그 ID 또는 URL 영구 등록"
+          />
+          <button
+            type="button"
+            className="btn-primary"
+            style={{ fontSize: '0.8rem', padding: '0.32rem 0.75rem' }}
+            onClick={handleSaveBlog}
+          >
+            + 블로그 저장
+          </button>
+          {blogSaveMsg && (
+            <span style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 600 }}>{blogSaveMsg}</span>
+          )}
+        </div>
       </div>
     </div>
   );

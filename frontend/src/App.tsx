@@ -840,7 +840,7 @@ export default function App() {
             B
           </span>
           <div>
-            <h1 className="brand-title">BLAI Studio</h1>
+            <h1 className="brand-title">blogAnalysis</h1>
             <p className="brand-subtitle">
               블로그 지수 진단 · 형태소/금칙어 분석 · 황금키워드/순위 추적 · AI 내 말투 글쓰기
             </p>
@@ -865,7 +865,7 @@ export default function App() {
 
       {/* 6대 대분류 · 24개 전체 메뉴 좌측 사이드바 & 우측 워크스페이스 */}
       <div className="layout-with-sidebar">
-        <aside className="sidebar-nav" aria-label="BLAI 전체 기능 메뉴">
+        <aside className="sidebar-nav" aria-label="blogAnalysis 전체 기능 메뉴">
           <div className="sidebar-group">
             <div className="sidebar-cat-title">0. API 키 보안 설정</div>
             <button

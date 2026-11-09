@@ -381,3 +381,264 @@ async def fetch_real_blog_doc_count(keyword: str) -> Optional[int]:
     except Exception:
         pass
     return None
+
+
+# =====================================================================
+# 5. 실시간 네이버 통합검색 · 블로그탭 · 자동완성 · RSS 라이브 크롤러
+# =====================================================================
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8",
+}
+
+
+def extract_clean_blog_id(blog_input: str) -> str:
+    raw = (blog_input or "").strip()
+    if not raw:
+        return ""
+    m = re.search(r"blog\.naver\.com/([A-Za-z0-9_-]+)", raw)
+    if m:
+        return m.group(1)
+    m2 = re.search(r"in\.naver\.com/([A-Za-z0-9_-]+)", raw)
+    if m2:
+        return m2.group(1)
+    return re.sub(r"[^A-Za-z0-9_-]", "", raw)
+
+
+async def fetch_live_blog_rss_info(blog_input: str) -> Dict[str, Any]:
+    """
+    실제 네이버 블로그 RSS (https://rss.blog.naver.com/{blog_id}.xml)를 호출하여
+    실제 블로그명, 닉네임, 주력 카테고리, 최신 발행 글 목록(제목, 링크, 카테고리, 발행일)을 가져옵니다.
+    """
+    from bs4 import BeautifulSoup
+
+    bid = extract_clean_blog_id(blog_input)
+    if not bid:
+        return {"blog_id": "", "blog_title": "", "nickname": "", "category": "미분류", "posts": []}
+
+    rss_url = f"https://rss.blog.naver.com/{bid}.xml"
+    try:
+        async with httpx.AsyncClient(timeout=7.0, headers=BROWSER_HEADERS, follow_redirects=True) as client:
+            resp = await client.get(rss_url)
+            if resp.status_code == 200 and "<rss" in resp.text:
+                soup = BeautifulSoup(resp.text, "xml")
+                channel = soup.find("channel")
+                blog_title = (
+                    channel.find("title").get_text(strip=True)
+                    if channel and channel.find("title")
+                    else f"{bid}님의 블로그"
+                )
+                managing = (
+                    channel.find("managingEditor").get_text(strip=True)
+                    if channel and channel.find("managingEditor")
+                    else bid
+                )
+                items = soup.find_all("item")
+                posts = []
+                cat_counts: Dict[str, int] = {}
+                for it in items[:25]:
+                    title_el = it.find("title")
+                    link_el = it.find("link")
+                    cat_el = it.find("category")
+                    pub_el = it.find("pubDate")
+                    desc_el = it.find("description")
+                    pt = title_el.get_text(strip=True) if title_el else ""
+                    pl = link_el.get_text(strip=True) if link_el else ""
+                    pc = cat_el.get_text(strip=True) if cat_el else "일상·생각"
+                    pp = pub_el.get_text(strip=True)[:16] if pub_el else ""
+                    pd = desc_el.get_text(" ", strip=True) if desc_el else ""
+                    if pc:
+                        cat_counts[pc] = cat_counts.get(pc, 0) + 1
+                    if pt:
+                        posts.append(
+                            {
+                                "title": pt,
+                                "link": pl or f"https://blog.naver.com/{bid}",
+                                "category": pc,
+                                "pub_date": pp,
+                                "description": pd[:250],
+                            }
+                        )
+                top_cat = max(cat_counts.items(), key=lambda x: x[1])[0] if cat_counts else "일상·생각"
+                return {
+                    "blog_id": bid,
+                    "blog_title": blog_title,
+                    "nickname": managing or bid,
+                    "category": top_cat,
+                    "posts": posts,
+                }
+    except Exception:
+        pass
+    return {
+        "blog_id": bid,
+        "blog_title": f"{bid}님의 블로그",
+        "nickname": bid,
+        "category": "미분류",
+        "posts": [],
+    }
+
+
+async def fetch_live_naver_serp(keyword: str) -> Dict[str, Any]:
+    """
+    실제 네이버 통합검색(where=nexearch) 및 블로그탭(ssc=tab.blog.all)을 실시간 호출하여:
+    1) 실제 노출 중인 상위 문서 목록 (blog_id, author_name, post_title, post_url, source_type, rank_pos)
+    2) 실제 통합검색 상단->하단 영역 배치 순서 띠 (section_strip)
+    를 파싱해 반환합니다.
+    """
+    from bs4 import BeautifulSoup
+
+    q = quote(keyword.strip())
+    nexearch_url = f"https://search.naver.com/search.naver?where=nexearch&sm=top_hty&fbm=0&ie=utf8&query={q}"
+    blog_tab_url = f"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_jum&query={q}"
+
+    items: List[Dict[str, Any]] = []
+    section_strip: List[str] = []
+
+    try:
+        async with httpx.AsyncClient(timeout=8.0, headers=BROWSER_HEADERS, follow_redirects=True) as client:
+            resp_main, resp_blog = await client.get(nexearch_url), await client.get(blog_tab_url)
+
+            # 1) 통합검색 HTML에서 실제 영역 배치 순서(section_strip)와 노출 문서 파싱
+            if resp_main.status_code == 200:
+                html_main = resp_main.text
+                soup_main = BeautifulSoup(html_main, "lxml")
+
+                # 영역 배치 순서 탐지 (HTML 내 등장 오프셋 순서 기준)
+                section_markers = [
+                    ("AI 브리핑", ["ai_briefing", "생성형 AI", "AI 브리핑"]),
+                    ("인플루언서", ["in.naver.com", "인플루언서 콘텐츠", "influencer"]),
+                    ("스마트플레이스", ["place.naver.com", "플레이스", "loc_main"]),
+                    ("인기글·블로그", ["blog.naver.com", "인기글", "스마트블록"]),
+                    ("클립(숏폼)", ["m.naver.com/shorts", "naver.me/clip", "클립"]),
+                    ("카페·커뮤니티", ["cafe.naver.com"]),
+                    ("지식iN", ["kin.naver.com"]),
+                ]
+                pos_list = []
+                for sec_label, markers in section_markers:
+                    first_idx = -1
+                    for mk in markers:
+                        idx = html_main.find(mk)
+                        if idx != -1 and (first_idx == -1 or idx < first_idx):
+                            first_idx = idx
+                    if first_idx != -1:
+                        pos_list.append((first_idx, sec_label))
+                pos_list.sort(key=lambda x: x[0])
+                section_strip = [label for _, label in pos_list]
+
+                # 통합검색 내 실제 노출 링크(블로그/인플루언서/카페) 추출
+                seen_urls = set()
+                for a_tag in soup_main.find_all("a", href=True):
+                    href = a_tag["href"]
+                    txt = a_tag.get_text(" ", strip=True)
+                    if len(txt) < 8:
+                        continue
+                    m_blog = re.search(r"blog\.naver\.com/([A-Za-z0-9_-]+)/(\d+)", href)
+                    m_inf = re.search(r"in\.naver\.com/([A-Za-z0-9_-]+)/contents/internal/(\d+)", href)
+                    m_cafe = re.search(r"cafe\.naver\.com/([A-Za-z0-9_-]+)/(\d+)", href)
+                    if m_blog and href not in seen_urls:
+                        seen_urls.add(href)
+                        bid = m_blog.group(1)
+                        items.append(
+                            {
+                                "rank_pos": len(items) + 1,
+                                "source_type": "블로그",
+                                "blog_id": bid,
+                                "author_name": bid,
+                                "post_title": txt[:90],
+                                "post_url": href,
+                            }
+                        )
+                    elif m_inf and href not in seen_urls:
+                        seen_urls.add(href)
+                        inf_id = m_inf.group(1)
+                        items.append(
+                            {
+                                "rank_pos": len(items) + 1,
+                                "source_type": "인플루언서",
+                                "blog_id": inf_id,
+                                "author_name": f"{inf_id} (인플)",
+                                "post_title": txt[:90],
+                                "post_url": href,
+                            }
+                        )
+                    elif m_cafe and href not in seen_urls:
+                        seen_urls.add(href)
+                        cafe_id = m_cafe.group(1)
+                        items.append(
+                            {
+                                "rank_pos": len(items) + 1,
+                                "source_type": "카페",
+                                "blog_id": cafe_id,
+                                "author_name": f"카페({cafe_id})",
+                                "post_title": txt[:90],
+                                "post_url": href,
+                            }
+                        )
+                    if len(items) >= 12:
+                        break
+
+            # 2) 블로그탭 결과로 부족한 문서 및 작성자명 보강
+            if resp_blog.status_code == 200 and len(items) < 10:
+                soup_blog = BeautifulSoup(resp_blog.text, "lxml")
+                seen_urls = {it["post_url"] for it in items}
+                for a_tag in soup_blog.find_all("a", href=True):
+                    href = a_tag["href"]
+                    txt = a_tag.get_text(" ", strip=True)
+                    if len(txt) < 8:
+                        continue
+                    m_blog = re.search(r"blog\.naver\.com/([A-Za-z0-9_-]+)/(\d+)", href)
+                    if m_blog and href not in seen_urls:
+                        seen_urls.add(href)
+                        bid = m_blog.group(1)
+                        items.append(
+                            {
+                                "rank_pos": len(items) + 1,
+                                "source_type": "블로그",
+                                "blog_id": bid,
+                                "author_name": bid,
+                                "post_title": txt[:90],
+                                "post_url": href,
+                            }
+                        )
+                    if len(items) >= 12:
+                        break
+    except Exception:
+        pass
+
+    if not section_strip:
+        section_strip = ["인기글·블로그", "카페·커뮤니티"]
+
+    return {
+        "keyword": keyword,
+        "section_strip": section_strip,
+        "items": items,
+        "is_live": len(items) > 0,
+    }
+
+
+async def fetch_live_autocomplete(seed_keyword: str) -> List[str]:
+    """
+    실제 네이버 자동완성 API (ac.search.naver.com)를 실시간 호출하여 자동완성 검색어 목록을 반환합니다.
+    """
+    ac_url = (
+        f"https://ac.search.naver.com/nx/ac?q={quote(seed_keyword.strip())}"
+        "&con=1&frm=nv&ans=2&r_format=json&r_enc=UTF-8&r_unicode=0&t_koreng=1&run=2&rev=4&q_enc=UTF-8&st=100"
+    )
+    results: List[str] = []
+    try:
+        async with httpx.AsyncClient(timeout=5.0, headers=BROWSER_HEADERS) as client:
+            resp = await client.get(ac_url)
+            if resp.status_code == 200:
+                data = resp.json()
+                for group in data.get("items", []):
+                    for row in group:
+                        if row and isinstance(row[0], str):
+                            kw = row[0].strip()
+                            if kw and kw not in results:
+                                results.append(kw)
+    except Exception:
+        pass
+    return results

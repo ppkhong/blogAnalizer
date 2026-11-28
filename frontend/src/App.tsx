@@ -304,8 +304,8 @@ interface PumasiCheckResponse {
 }
 
 const SAMPLE_PUMASI_URLS = [
-  'https://blog.naver.com/demo/223990011220',
-  'https://blog.naver.com/demo/223990011221',
+  'https://blog.naver.com/lifenknow/224469649938',
+  'https://blog.naver.com/lifenknow/224464057776',
 ].join('\n');
 
 const SAMPLE_PUMASI_MEMBERS = [
@@ -382,14 +382,14 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<string>('blog-ranking');
 
   // 1. 블로그 기본 지표 진단 상태
-  const [blogInput, setBlogInput] = useState('');
+  const [blogInput, setBlogInput] = useState('lifenknow');
   const [blogFieldError, setBlogFieldError] = useState('');
   const [blogLoading, setBlogLoading] = useState(false);
   const [blogResult, setBlogResult] = useState<BlogDiagnosisResponse | null>(null);
 
   // 2. 개별 포스팅 정밀 분석 상태
   const [postMode, setPostMode] = useState<'url' | 'text'>('text');
-  const [postUrl, setPostUrl] = useState('');
+  const [postUrl, setPostUrl] = useState('https://blog.naver.com/lifenknow/224469649938');
   const [postTargetKw, setPostTargetKw] = useState('');
   const [draftTitle, setDraftTitle] = useState(SAMPLE_DRAFT_TITLE);
   const [draftBody, setDraftBody] = useState(SAMPLE_DRAFT_BODY);
@@ -418,7 +418,7 @@ export default function App() {
   const [kwResult, setKwResult] = useState<KeywordStrategyResponse | null>(null);
 
   // 5. [Step 2] 노출 순위 대량 추적 상태
-  const [bulkBlogId, setBulkBlogId] = useState('demo');
+  const [bulkBlogId, setBulkBlogId] = useState('lifenknow');
   const [bulkKeywordsText, setBulkKeywordsText] = useState(SAMPLE_BULK_KEYWORDS);
   const [bulkError, setBulkError] = useState('');
   const [bulkLoading, setBulkLoading] = useState(false);

@@ -91,12 +91,12 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
 
   // 1-2. 블로그 랭킹 상태
   const [brCategory, setBrCategory] = useState('전체');
-  const [brMyBlog, setBrMyBlog] = useState('');
+  const [brMyBlog, setBrMyBlog] = useState('lifenknow');
   const [brTab, setBrTab] = useState<'all' | 'my'>('all');
   const [brData, setBrData] = useState<any>(null);
 
   // 1-3. 블로그 노출 성과 상태
-  const [beBlogInput, setBeBlogInput] = useState('');
+  const [beBlogInput, setBeBlogInput] = useState('lifenknow');
   const [beData, setBeData] = useState<any>(null);
 
   // 2-2. 키워드 연결 분석 상태
@@ -138,7 +138,7 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
   const [piTitle, setPiTitle] = useState(SAMPLE_TITLE);
   const [piBody, setPiBody] = useState(SAMPLE_BODY);
   const [piImgCount, setPiImgCount] = useState(9);
-  const [piUrl, setPiUrl] = useState('https://blog.naver.com/demo/223990011220');
+  const [piUrl, setPiUrl] = useState('https://blog.naver.com/lifenknow/224469649938');
   const [piData, setPiData] = useState<any>(null);
 
   // 3-2. 경쟁 포스팅 분석 상태
@@ -147,7 +147,7 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
   const [cpTitle, setCpTitle] = useState(SAMPLE_TITLE);
   const [cpBody, setCpBody] = useState(SAMPLE_BODY);
   const [cpImgCount, setCpImgCount] = useState(8);
-  const [cpUrl, setCpUrl] = useState('https://blog.naver.com/demo/223990011220');
+  const [cpUrl, setCpUrl] = useState('https://blog.naver.com/lifenknow/224469649938');
   const [cpData, setCpData] = useState<any>(null);
 
   // 3-3. 자완 색인 분석 상태
@@ -155,17 +155,17 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
   const [acMode, setAcMode] = useState<'text' | 'url'>('text');
   const [acTitle, setAcTitle] = useState(SAMPLE_TITLE);
   const [acBody, setAcBody] = useState(SAMPLE_BODY);
-  const [acUrl, setAcUrl] = useState('https://blog.naver.com/demo/223990011220');
+  const [acUrl, setAcUrl] = useState('https://blog.naver.com/lifenknow/224469649938');
   const [acData, setAcData] = useState<any>(null);
 
   // 4-2. 순위 모니터링 상태
-  const [rmBlogId, setRmBlogId] = useState('demo');
+  const [rmBlogId, setRmBlogId] = useState('lifenknow');
   const [rmNewKw, setRmNewKw] = useState('');
   const [rmData, setRmData] = useState<any>(null);
 
   // 4-3. 통합검색 노출 분석 상태
   const [seType, setSeType] = useState<'blog' | 'cafe' | 'website' | 'place'>('blog');
-  const [seTarget, setSeTarget] = useState('demo');
+  const [seTarget, setSeTarget] = useState('lifenknow');
   const [seKeywords, setSeKeywords] = useState(
     '성수동 브런치 카페\n성수역 데이트 코스\n맥북 프로 M4 후기\n네이버 블로그 형태소 분석',
   );
@@ -185,7 +185,7 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
   const [ceMode, setCeMode] = useState<'text' | 'url'>('text');
   const [ceTitle, setCeTitle] = useState(SAMPLE_TITLE);
   const [ceBody, setCeBody] = useState(SAMPLE_BODY);
-  const [ceUrl, setCeUrl] = useState('https://blog.naver.com/demo/223990011220');
+  const [ceUrl, setCeUrl] = useState('https://blog.naver.com/lifenknow/224469649938');
   const [ceData, setCeData] = useState<any>(null);
 
   // 6-1. 메이트 랭킹 상태

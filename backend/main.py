@@ -604,7 +604,7 @@ class BlogRankingRequest(BaseModel):
 
 
 class BlogExposurePerfRequest(BaseModel):
-    blog_input: str = "demo"
+    blog_input: str = "lifenknow"
 
 
 class KeywordConnectionRequest(BaseModel):
@@ -662,17 +662,17 @@ class AutocompleteIndexRequest(BaseModel):
 
 
 class RankMonitorListRequest(BaseModel):
-    blog_input: str = "demo"
+    blog_input: str = "lifenknow"
 
 
 class RankMonitorModifyRequest(BaseModel):
-    blog_input: str = "demo"
+    blog_input: str = "lifenknow"
     keyword: str
 
 
 class IntegratedSearchExposureRequest(BaseModel):
     target_type: str = "blog"
-    target_input: str = "demo"
+    target_input: str = "lifenknow"
     keywords: List[str]
 
 

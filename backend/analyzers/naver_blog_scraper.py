@@ -78,9 +78,25 @@ async def _fetch_visitors_xml(client: httpx.AsyncClient, blog_id: str) -> List[D
                 "date": formatted_date,
                 "count": int(cnt_str) if cnt_str.isdigit() else 0,
             })
-        return visitors
+        if visitors and any(v.get("count", 0) > 0 for v in visitors):
+            return visitors
     except Exception:
-        return []
+        pass
+    # 크리에이터 어드바이저 수집 데이터(data/creator_advisor_channel_stats_<blog_id>_*.json) 폴백 연동
+    try:
+        data_dir = Path(__file__).resolve().parent.parent.parent / "data"
+        stat_files = sorted(data_dir.glob(f"creator_advisor_channel_stats_{blog_id}_*.json"))
+        if stat_files:
+            latest_data = json.loads(stat_files[-1].read_text(encoding="utf-8"))
+            vc_series = latest_data.get("view_count_series") or []
+            if vc_series:
+                return [
+                    {"date": item.get("date", ""), "count": int(item.get("metricValue", 0) or 0)}
+                    for item in vc_series[-7:]
+                ]
+    except Exception:
+        pass
+    return []
 
 
 async def _fetch_blog_rss(client: httpx.AsyncClient, blog_id: str) -> Dict[str, Any]:

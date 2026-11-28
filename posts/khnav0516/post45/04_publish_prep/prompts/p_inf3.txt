@@ -1,0 +1,2 @@
+Title: "검사가 알려주지 않는 것". Checklist: "루틴 검사로 권하기엔 근거 부족 2025 국제 합의문", "업체에 따라 결과가 다를 수 있다", "내게 맞는 유산균을 정해주지 않는다", "유럽 임상 승인 검사는 단 하나", Bottom banner in Korean only: "검사는 선택지 중 하나예요".
+Flat vector infographic, ivory #F7F4EE background, deep teal #12545A and coral #E4816B accents, rounded 24px cards, clean Noto Sans KR style, dense grid layout, thin table borders, consistent 8px spacing. Render ONLY the Korean strings listed below, spelled exactly as given. No English words, no Chinese characters, no extra text, no watermark, no logo, no URL.

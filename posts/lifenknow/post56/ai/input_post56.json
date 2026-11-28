@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post56",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 20,
+  "history_sheet_no": 104,
+  "keyword": "최초의 이모티콘 탄생 카네기멜런대",
+  "title": "대학 게시판의 '엘리베이터 수은 농담' 대소동이 탄생시킨 인류 최초의 이모티콘 :-)",
+  "main_title": "대학 게시판의 '엘리베이터 수은 농담' 대소동이 탄생시킨 인류 최초의 이모티콘 :-)",
+  "sub_title": "\"글자만 보면 농담인지 진담인지 모른다?\" — 1982년 스콧 팔먼 교수가 제안한 세 글자 기호의 역사",
+  "hero_headline": "\"수은 유출 농담 때문에 탄생했다?\"",
+  "hero_sub": "1982년 대학 게시판을 구한 인류 최초의 이모티콘 :-) 비화",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-16",
+  "chars_no_space": 1447,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_최초이모티콘탄생과정3단계.png",
+      "subhead": "대학 연구소를 발칵 뒤집어 놓은 '엘리베이터 수은 유출' 농담"
+    },
+    {
+      "file": "02_인포_소제목2_웃는이모티콘vs찡그린이모티콘비교.png",
+      "subhead": "농담과 진담을 구분하기 위해 탄생한 세 글자 :-)와 :-("
+    },
+    {
+      "file": "03_인포_소제목3_최초이모티콘역사핵심수치.png",
+      "subhead": "20년 뒤 옛 백업 자기테이프에서 발굴된 디지털 고고학의 보물"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post14",
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "url": "https://blog.naver.com/lifenknow/224460001188"
+    },
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    },
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    }
+  ],
+  "tags": [
+    "#최초의이모티콘",
+    "#스콧팔먼",
+    "#카네기멜런대",
+    "#스마일리유래",
+    "#이모티콘역사",
+    "#디지털고고학",
+    "#컴퓨터역사",
+    "#인터넷문화",
+    "#역사어원상식",
+    "#지식교양"
+  ],
+  "refs": "Carnegie Mellon University (CMU) 'Smiley Lore :-)' by Scott E. Fahlman / The New York Times / Smithsonian Magazine"
+}

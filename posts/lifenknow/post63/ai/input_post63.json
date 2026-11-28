@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post63",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 23,
+  "history_sheet_no": 111,
+  "keyword": "Turn over a new leaf 어원 책 페이지",
+  "title": "새 출발을 뜻하는 'Turn over a new leaf'에서 Leaf는 나뭇잎이 아니라 책장이었다",
+  "main_title": "새 출발을 뜻하는 'Turn over a new leaf'에서 Leaf는 나뭇잎이 아니라 책장이었다",
+  "sub_title": "\"가을 낙엽을 뒤집는다는 뜻이 아니었다?\" — 16세기 유럽 인쇄술과 제본 공학이 남긴 영어 어원의 비밀",
+  "hero_headline": "\"나뭇잎이 아니라 책장이었다?\"",
+  "hero_sub": "16세기 인쇄술과 제본 공학이 탄생시킨 영어 관용구의 비밀",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-17",
+  "chars_no_space": 1449,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_나뭇잎오해vs책장어원비교.png",
+      "subhead": "숲속의 나뭇잎이 아니라 공책의 '새 페이지'를 넘긴다는 뜻"
+    },
+    {
+      "file": "02_인포_소제목2_식물에서유래한책단어3가지.png",
+      "subhead": "왜 인류는 책의 종이와 페이지를 식물(나뭇잎·나무껍질)로 불렀을까?"
+    },
+    {
+      "file": "03_인포_소제목3_인쇄제본용어리프역사수치.png",
+      "subhead": "낱장(Leaf) 하나에 두 개의 페이지(Page)가 담기는 인쇄 공학"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    },
+    {
+      "post_no": "post25",
+      "title": "나무는 혼자 살지 않는다: 땅속 곰팡이 통신망 '우드 와이드 웹'의 과학",
+      "url": "https://blog.naver.com/lifenknow/224460098987"
+    }
+  ],
+  "tags": [
+    "#영어어원",
+    "#영어관용구",
+    "#TurnOverANewLeaf",
+    "#인쇄술역사",
+    "#제본용어",
+    "#루즈리프",
+    "#책의역사",
+    "#언어학상식",
+    "#역사어원상식",
+    "#지식교양"
+  ],
+  "refs": "Oxford English Dictionary (OED) 'leaf, n.1' / John Heywood (1546) 'A Dialogue Conteynyng the Nomber in Effect of All the Prouerbes in the Englishe Tongue' / Mental Floss"
+}

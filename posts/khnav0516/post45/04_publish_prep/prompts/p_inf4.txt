@@ -1,0 +1,2 @@
+Title: "검사 비용은 얼마나". Checklist: "비급여라 건강보험 적용 안 됨", "과거 보도 기준 대략 20만원대", "가정용 키트는 별도 가격", "결과 해석은 의료진 상담이 우선", Bottom banner in Korean only: "금액은 기관마다 다르니 확인하세요".
+Flat vector infographic, ivory #F7F4EE background, deep teal #12545A and coral #E4816B accents, rounded 24px cards, clean Noto Sans KR style, dense grid layout, thin table borders, consistent 8px spacing. Render ONLY the Korean strings listed below, spelled exactly as given. No English words, no Chinese characters, no extra text, no watermark, no logo, no URL.

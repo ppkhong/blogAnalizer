@@ -1,0 +1,2 @@
+Title: "하루 8잔은 어디서 왔을까". Timeline: "1945년 미국 권고 1kcal당 1mL", "뒷문장 누락 대부분은 음식에 있다", "8잔 규칙으로 퍼짐", "2002년 리뷰 8잔 근거 없음 판정", Bottom banner in Korean only: "근거를 알면 마시는 양이 달라져요".
+Flat vector infographic, ivory #F7F4EE background, deep teal #12545A and coral #E4816B accents, rounded 24px cards, clean Noto Sans KR style, dense grid layout, thin table borders, consistent 8px spacing. Render ONLY the Korean strings listed below, spelled exactly as given. No English words, no Chinese characters, no extra text, no watermark, no logo, no URL.

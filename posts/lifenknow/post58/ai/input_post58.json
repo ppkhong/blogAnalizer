@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post58",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 22,
+  "history_sheet_no": 106,
+  "keyword": "타지마할 건설 코끼리 1000마리 건축공학",
+  "title": "320km 밖 대리석을 옮기려 코끼리 1,000마리와 15km 언덕을 동원한 '타지마할'의 건축공학",
+  "main_title": "320km 밖 대리석을 옮기려 코끼리 1,000마리와 15km 언덕을 동원한 '타지마할'의 건축공학",
+  "sub_title": "\"크레인도 없이 1만 2천 톤 지붕을 어떻게 올렸을까?\" — 17세기 무굴 제국이 강물 위에 세운 토목 기술의 비밀",
+  "hero_headline": "\"코끼리 1,000마리가 지었다?\"",
+  "hero_sub": "15km 흙 경사로와 우물 기초로 완성한 타지마할의 건축공학",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-16",
+  "chars_no_space": 1468,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_타지마할건축공학핵심수치.png",
+      "subhead": "320km 떨어진 채석장에서 코끼리 1,000마리가 끌어온 순백의 대리석"
+    },
+    {
+      "file": "02_인포_소제목2_대리석돔상승토목공법3단계.png",
+      "subhead": "73m 상공에 1만 2,000톤 돔을 올린 15km 길이의 나선형 흙 경사로"
+    },
+    {
+      "file": "03_인포_소제목3_타지마할지반내진설계비밀3가지.png",
+      "subhead": "강변의 무른 땅이 무너지지 않게 버텨주는 50개의 우물 기초와 기운 첨탑"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    },
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    }
+  ],
+  "tags": [
+    "#타지마할",
+    "#타지마할건축",
+    "#고대건축공학",
+    "#코끼리1000마리",
+    "#우물기초공법",
+    "#내진설계",
+    "#마크라나대리석",
+    "#세계유산과학",
+    "#역사어원상식",
+    "#지식교양"
+  ],
+  "refs": "UNESCO World Heritage Centre 'Taj Mahal' / Ebba Koch 'The Complete Taj Mahal' / Smithsonian Magazine"
+}

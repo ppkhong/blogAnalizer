@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post26",
+  "topic": "지식교양",
+  "category": "일상 속 과학",
+  "topic_sheet_id": 6,
+  "history_sheet_no": 74,
+  "keyword": "테니스공 노란색 이유",
+  "title": "테니스공이 원래 흰색이었다가 '형광 노란색'으로 바뀐 과학적 이유",
+  "main_title": "테니스공이 원래 흰색이었다가 '형광 노란색'으로 바뀐 과학적 이유",
+  "sub_title": "\"원래는 하얀 공이었다?\" — 컬러 TV 중계와 다큐 거장이 바꾼 테니스공 색깔의 비밀",
+  "hero_headline": "\"원래는 하얀 공이었다?\"",
+  "hero_sub": "컬러 TV 중계와 다큐 거장이 바꾼 테니스공 색깔의 비밀",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-01",
+  "chars_no_space": 1374,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_테니스공옵틱옐로.png",
+      "subhead": "원래 테니스공은 100년 넘게 하얀색이었다"
+    },
+    {
+      "file": "02_인포_소제목2_흰색공vs옵틱옐로비교.png",
+      "subhead": "BBC 국장이던 데이비드 애튼버러가 찾아낸 컬러 TV의 맹점"
+    },
+    {
+      "file": "03_인포_소제목3_일상속형광황록색활용.png",
+      "subhead": "구급차와 안전조끼까지 점령한 555나노미터 파장의 비밀"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post15",
+      "title": "피가 물처럼 투명한 유일한 척추동물, 남극빙어는 어떻게 숨 쉴까?",
+      "url": "https://blog.naver.com/lifenknow/224460007055"
+    },
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    },
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    }
+  ],
+  "tags": [
+    "#테니스공색깔",
+    "#테니스공노란색이유",
+    "#옵틱옐로",
+    "#데이비드애튼버러",
+    "#일상속과학",
+    "#시각과학",
+    "#윔블던역사",
+    "#555나노미터",
+    "#지식교양",
+    "#생활상식"
+  ],
+  "refs": "International Tennis Federation (ITF) 'History of the Tennis Ball' / Mental Floss / CIE Photopic Luminosity Function (555nm)"
+}

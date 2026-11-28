@@ -1,0 +1,2 @@
+Title: "갈증이 늦게 오는 나이". Step guide: "1 나이 들면 갈증이 늦고 약해요", "2 밤 화장실 걱정에 줄이지 마세요", "3 낮에 틈틈이 나눠 마시기", "4 복약 중이면 의사 확인 먼저", Bottom banner in Korean only: "물은 한 번에 많이보다 틈틈이".
+Flat vector infographic, ivory #F7F4EE background, deep teal #12545A and coral #E4816B accents, rounded 24px cards, clean Noto Sans KR style, dense grid layout, thin table borders, consistent 8px spacing. Render ONLY the Korean strings listed below, spelled exactly as given. No English words, no Chinese characters, no extra text, no watermark, no logo, no URL.

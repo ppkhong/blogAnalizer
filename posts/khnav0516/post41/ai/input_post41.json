@@ -1,0 +1,59 @@
+{
+  "blog_id": "khnav0516",
+  "post": "post41",
+  "topic": "건강",
+  "age_axis": "40·60대",
+  "keyword": "마그네슘 복용 시간",
+  "title": "마그네슘 열심히 먹는데 자다 깨는 이유.. 시간이 문제였다는데",
+  "title_note": "41번 유지 + 리서치 수정안 A(도입 반전: 시간보다 제형·용량)",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-27",
+  "chars_no_space": 1335,
+  "subheads": 5,
+  "main_image": "main_A.png",
+  "main_image_url": "https://www.genspark.ai/api/files/s/KFhgn8Tq",
+  "info_images": [
+    {
+      "file": "info_1.png",
+      "url": "https://www.genspark.ai/api/files/s/6xNmJWmO",
+      "subhead": "자다 깨는 밤, 시간보다 먼저 볼 것"
+    },
+    {
+      "file": "info_2.png",
+      "url": "https://www.genspark.ai/api/files/s/LAHFFnFO",
+      "subhead": "야간 다리 경련, 결핍과 보충은 달라요"
+    },
+    {
+      "file": "info_3.png",
+      "url": "https://www.genspark.ai/api/files/s/jZ9qxH3y",
+      "subhead": "시간보다 제형과 용량"
+    },
+    {
+      "file": "info_4.png",
+      "url": "https://www.genspark.ai/api/files/s/aWwIDUN0",
+      "subhead": "40·60대 내 몸에 맞는 양"
+    },
+    {
+      "file": "info_5.png",
+      "url": "https://www.genspark.ai/api/files/s/UXUoFkKO",
+      "subhead": "이럴 땐 병원 상담을"
+    }
+  ],
+  "tags": [
+    "#마그네슘복용시간",
+    "#마그네슘먹는시간",
+    "#마그네슘제형",
+    "#야간다리경련",
+    "#수면의질",
+    "#40대건강",
+    "#50대영양제",
+    "#60대건강",
+    "#마그네슘권장량",
+    "#구연산마그네슘"
+  ],
+  "sources_count": 17,
+  "facts_count": 28,
+  "factcheck": "A PASS / B FAIL(미확인 1건 — 미선택안)",
+  "series": "영양제 복용시간 3편 완결 (post39→40→41)"
+}

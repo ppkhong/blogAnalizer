@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post49",
+  "topic": "지식교양",
+  "category": "우주/지구/자연",
+  "topic_sheet_id": 46,
+  "history_sheet_no": 97,
+  "keyword": "유럽 가뭄 기근석 경고 문구",
+  "title": "\"내가 보이면 울어라\" 유럽의 강바닥이 바짝 말라야만 모습을 드러내는 '기근석'의 경고",
+  "main_title": "\"내가 보이면 울어라\" 유럽의 강바닥이 바짝 말라야만 모습을 드러내는 '기근석'의 경고",
+  "sub_title": "\"400년 전 조상들이 남긴 기후 재난 알람?\" — 극한 가뭄 때만 수면 위로 떠오르는 돌의 과학",
+  "hero_headline": "\"내가 보이면 울어라\"",
+  "hero_sub": "강바닥이 바짝 말라야 모습을 드러내는 400년 전 기근석의 경고",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-15",
+  "chars_no_space": 1442,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_유럽엘베강기근석역사수치.png",
+      "subhead": "강물이 바닥나야 드러나는 1616년의 경고 \"내가 보이면 울어라\""
+    },
+    {
+      "file": "02_인포_소제목2_과거기근석경고vs현대기후위기비교.png",
+      "subhead": "400년 치 가뭄 주기를 증명한 역사 수문학의 타임캡슐"
+    },
+    {
+      "file": "03_인포_소제목3_기근석노출기후메커니즘3단계.png",
+      "subhead": "드물던 기근석이 최근 몇 년 사이 단골손님처럼 나타나는 이유"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post25",
+      "title": "나무는 혼자 살지 않는다: 땅속 곰팡이 통신망 '우드 와이드 웹'의 과학",
+      "url": "https://blog.naver.com/lifenknow/224460098987"
+    },
+    {
+      "post_no": "post20",
+      "title": "바다코끼리가 84시간 동안 잠을 안 자고 버틴 뒤 벌어지는 놀라운 생체 회복",
+      "url": "https://blog.naver.com/lifenknow/224460079803"
+    },
+    {
+      "post_no": "post18",
+      "title": "오리너구리가 처음 학계에 보고됐을 때 과학자들이 '가짜 박제'라고 비웃은 사연",
+      "url": "https://blog.naver.com/lifenknow/224460072909"
+    }
+  ],
+  "tags": [
+    "#기근석",
+    "#훙거슈타인",
+    "#내가보이면울어라",
+    "#엘베강가뭄",
+    "#역사수문학",
+    "#유럽대가뭄",
+    "#기후변화",
+    "#자연관측소",
+    "#우주지구자연",
+    "#지식교양"
+  ],
+  "refs": "Climate of the Past (2013) 'Droughts in the Czech Lands, 1090-2012 AD' by R. Brázdil et al. (Masaryk University) / NPR / Smithsonian Magazine"
+}

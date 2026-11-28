@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post17",
+  "topic": "지식교양",
+  "category": "인체/뇌과학/심리",
+  "topic_sheet_id": 10,
+  "history_sheet_no": 65,
+  "keyword": "고수 비누 맛 유전자 OR6A2",
+  "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+  "main_title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+  "sub_title": "\"편식이 아니라 유전자 탓?\" — 고수에서 화장실 비누 맛이 나는 사람들의 비밀",
+  "hero_headline": "\"편식이 아니라 유전자 탓?\"",
+  "hero_sub": "고수에서 화장실 비누 맛이 나는 사람들의 비밀",
+  "url": "https://blog.naver.com/lifenknow/224460067916",
+  "status": "발행완료",
+  "date": "2026-10-30",
+  "chars_no_space": 1402,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_고수비누맛유전자.png",
+      "subhead": "까다로운 입맛이 아니라 11번 염색체의 후각 유전자 때문이었다"
+    },
+    {
+      "file": "02_인포_소제목2_고수호불호뇌반응비교.png",
+      "subhead": "고수와 비누, 심지어 빈대 냄새까지 공유하는 '알데하이드' 분자"
+    },
+    {
+      "file": "03_인포_소제목3_고수비누맛줄이는법.png",
+      "subhead": "고수를 잘게 다지면 비누 맛이 사라지는 식품화학적 비결"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    },
+    {
+      "post_no": "post24",
+      "title": "강아지를 쓰다듬는 것만으로 다가올 스트레스까지 예방된다는 뇌과학 연구",
+      "url": "https://blog.naver.com/lifenknow/224460095106"
+    },
+    {
+      "post_no": "post25",
+      "title": "5천만 개가 팔릴 때까지 아무도 몰랐던 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "url": "https://blog.naver.com/lifenknow/224460097354"
+    }
+  ],
+  "tags": [
+    "#고수비누맛",
+    "#고수유전자",
+    "#OR6A2",
+    "#인체과학",
+    "#유전학",
+    "#알데하이드",
+    "#쌀국수고수",
+    "#미각과학",
+    "#과학상식",
+    "#오늘의지식"
+  ],
+  "refs": "Eriksson et al., Flavour (2012, A genetic variant near olfactory receptor genes influences cilantro preference) / Nature News / 동아사이언스"
+}

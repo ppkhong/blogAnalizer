@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post16",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 1,
+  "history_sheet_no": 64,
+  "keyword": "아디다스 3줄 로고 유래",
+  "title": "아디다스 3줄 로고는 원래 위스키 2병 주고 산 남의 상표였다",
+  "main_title": "아디다스 3줄 로고는 원래 위스키 2병 주고 산 남의 상표였다",
+  "sub_title": "\"위스키 2병 주고 샀다고?\" — 아디다스 3줄 로고가 원래 핀란드 신발 상표였던 사연",
+  "hero_headline": "\"위스키 2병 주고 샀다고?\"",
+  "hero_sub": "아디다스 3줄 로고가 원래 핀란드 신발 상표였던 사연",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-30",
+  "chars_no_space": 1367,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_아디다스3줄유래.png",
+      "subhead": "신발이 늘어나는 걸 막던 가죽 덧댐 줄에서 시작된 디자인"
+    },
+    {
+      "file": "02_인포_소제목2_카루vs아디다스거래.png",
+      "subhead": "1952년 헬싱키 올림픽에서 성사된 '위스키 2병'의 거래"
+    },
+    {
+      "file": "03_인포_소제목3_아디다스3줄진화.png",
+      "subhead": "위스키 2병에 상표를 판 카루의 현재와 3줄의 진화"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    },
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    }
+  ],
+  "tags": [
+    "#아디다스3줄",
+    "#아디다스로고",
+    "#브랜드역사",
+    "#카루",
+    "#상표권비화",
+    "#역사상식",
+    "#스포츠상식",
+    "#푸마아디다스",
+    "#상식퀴즈",
+    "#오늘의지식"
+  ],
+  "refs": "Karhu Official Brand History (1952 Three Stripes Trademark Sale to Adidas) / Mental Floss / The Fact Site"
+}

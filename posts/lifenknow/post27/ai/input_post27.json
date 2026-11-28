@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post27",
+  "topic": "지식교양",
+  "category": "인체/뇌과학/심리",
+  "topic_sheet_id": 17,
+  "history_sheet_no": 75,
+  "keyword": "우사인 볼트 척추측만증 달리기",
+  "title": "오른쪽 다리가 1.2cm 짧은 우사인 볼트가 세계 신기록을 세운 비밀",
+  "main_title": "오른쪽 다리가 1.2cm 짧은 우사인 볼트가 세계 신기록을 세운 비밀",
+  "sub_title": "\"짝짝이 다리로 세계 1위?\" — 척추측만증 핸디캡을 폭발적 추진력으로 바꾼 생체역학",
+  "hero_headline": "\"짝짝이 다리로 세계 1위?\"",
+  "hero_sub": "척추측만증 핸디캡을 폭발적 추진력으로 바꾼 생체역학",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-01",
+  "chars_no_space": 1306,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_우사인볼트비대칭주법.png",
+      "subhead": "스프린터에게 치명적이라던 195cm 장신과 척추측만증"
+    },
+    {
+      "file": "02_인포_소제목2_오른발vs왼발역할비교.png",
+      "subhead": "SMU 연구진이 밝혀낸 오른발의 강타와 왼발의 버티기"
+    },
+    {
+      "file": "03_인포_소제목3_약점을강점으로바꾼전략.png",
+      "subhead": "약점을 교정하는 대신 최적화를 선택한 코치진의 결단"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    },
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    }
+  ],
+  "tags": [
+    "#우사인볼트",
+    "#척추측만증",
+    "#우사인볼트달리기",
+    "#생체역학",
+    "#100m세계신기록",
+    "#인체과학",
+    "#스포츠과학",
+    "#비대칭주법",
+    "#지식교양",
+    "#동아사이언스"
+  ],
+  "refs": "Southern Methodist University (SMU) Locomotor Performance Lab (2017) / International Society of Biomechanics in Sports / DongA Science"
+}

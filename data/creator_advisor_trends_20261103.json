@@ -1,0 +1,491 @@
+{
+  "channel_id": "lifenknow",
+  "channel_name": "궁금증 해결소",
+  "target_date": "2026. 11. 03.",
+  "collected_at": "2026-11-04 12:06 KST",
+  "categories": {
+    "요리·레시피": {
+      "inflow_rank": 10,
+      "queries": []
+    },
+    "IT·컴퓨터": {
+      "inflow_rank": 14,
+      "queries": []
+    },
+    "패션·미용": {
+      "inflow_rank": 2,
+      "queries": []
+    },
+    "비즈니스·경제": {
+      "inflow_rank": 7,
+      "queries": []
+    },
+    "영화": {
+      "inflow_rank": 25,
+      "queries": []
+    },
+    "게임": {
+      "inflow_rank": 20,
+      "queries": []
+    },
+    "국내여행": {
+      "inflow_rank": 5,
+      "queries": []
+    },
+    "세계여행": {
+      "inflow_rank": 4,
+      "queries": []
+    },
+    "맛집": {
+      "inflow_rank": 1,
+      "queries": []
+    },
+    "상품리뷰": {
+      "inflow_rank": 3,
+      "queries": []
+    },
+    "육아·결혼": {
+      "inflow_rank": 6,
+      "queries": []
+    },
+    "일상·생각": {
+      "inflow_rank": 8,
+      "queries": []
+    },
+    "건강·의학": {
+      "inflow_rank": 9,
+      "queries": []
+    },
+    "스타·연예인": {
+      "inflow_rank": 11,
+      "queries": []
+    },
+    "교육·학문": {
+      "inflow_rank": 12,
+      "queries": []
+    },
+    "인테리어·DIY": {
+      "inflow_rank": 13,
+      "queries": []
+    },
+    "자동차": {
+      "inflow_rank": 15,
+      "queries": []
+    },
+    "스포츠": {
+      "inflow_rank": 16,
+      "queries": []
+    },
+    "취미": {
+      "inflow_rank": 17,
+      "queries": []
+    },
+    "방송": {
+      "inflow_rank": 18,
+      "queries": []
+    },
+    "드라마": {
+      "inflow_rank": 19,
+      "queries": []
+    },
+    "사회·정치": {
+      "inflow_rank": 21,
+      "queries": []
+    },
+    "문학·책": {
+      "inflow_rank": 22,
+      "queries": []
+    },
+    "공연·전시": {
+      "inflow_rank": 23,
+      "queries": []
+    },
+    "반려동물": {
+      "inflow_rank": 24,
+      "queries": []
+    },
+    "음악": {
+      "inflow_rank": 26,
+      "queries": []
+    },
+    "어학·외국어": {
+      "inflow_rank": 27,
+      "queries": []
+    },
+    "만화·애니": {
+      "inflow_rank": 28,
+      "queries": []
+    },
+    "원예·재배": {
+      "inflow_rank": 29,
+      "queries": []
+    },
+    "좋은글·이미지": {
+      "inflow_rank": 30,
+      "queries": []
+    },
+    "사진": {
+      "inflow_rank": 31,
+      "queries": []
+    },
+    "미술·디자인": {
+      "inflow_rank": 32,
+      "queries": []
+    },
+    "30-34세 여자": {
+      "inflow_rank": 1,
+      "queries": []
+    },
+    "35-39세 여자": {
+      "inflow_rank": 2,
+      "queries": []
+    },
+    "25-29세 여자": {
+      "inflow_rank": 3,
+      "queries": []
+    },
+    "40-44세 여자": {
+      "inflow_rank": 4,
+      "queries": []
+    },
+    "45-49세 여자": {
+      "inflow_rank": 5,
+      "queries": []
+    },
+    "40-44세 남자": {
+      "inflow_rank": 6,
+      "queries": []
+    },
+    "35-39세 남자": {
+      "inflow_rank": 7,
+      "queries": []
+    },
+    "19-24세 여자": {
+      "inflow_rank": 8,
+      "queries": []
+    },
+    "30-34세 남자": {
+      "inflow_rank": 9,
+      "queries": []
+    }
+  },
+  "demographics": {},
+  "main_inflow_domains": [
+    {
+      "referrerDomain": "네이버 메인_모바일_홈판",
+      "ratio_pct": 78.1
+    },
+    {
+      "referrerDomain": "네이버 메인_PC",
+      "ratio_pct": 8.2
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일",
+      "ratio_pct": 3.38
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일_스포츠판",
+      "ratio_pct": 2.22
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일_엔터판",
+      "ratio_pct": 1.91
+    }
+  ],
+  "main_inflow_top_posts": [
+    {
+      "rank": 1,
+      "title": "\"이영애와 이민정도 밀렸다...\" 드레스 한 벌로 존재감 폭발한 여배우",
+      "url": "https://blog.naver.com/stylepick_365/224434256144"
+    },
+    {
+      "rank": 2,
+      "title": "“상금 5000만원이 부른 황당한 실격”…골프 여왕 최예지에게 무슨 일이 있었나",
+      "url": "https://blog.naver.com/candycane67/224459003696"
+    },
+    {
+      "rank": 3,
+      "title": "'첫방부터 터졌다..' 케이블 최초 시청률 20% 돌파한 레전드 드라마",
+      "url": "https://blog.naver.com/chabon_89/224459570730"
+    },
+    {
+      "rank": 4,
+      "title": "송혜교 쪽은 절대안보는 이병헌,결별 22년만에 한 무대",
+      "url": "https://blog.naver.com/highway5023/224456530702"
+    },
+    {
+      "rank": 5,
+      "title": "‘제발 얼굴만큼만 해줘’ LG의 트릭에 넘어간 것 같은 KIA 보상 선수",
+      "url": "https://blog.naver.com/joylife770605/224462864608"
+    },
+    {
+      "rank": 6,
+      "title": "아파트 B타입은 왜 인기가 없을까? 타워형에 4년째 살아보니",
+      "url": "https://blog.naver.com/hyean__home/224460199857"
+    },
+    {
+      "rank": 7,
+      "title": "진짜 예쁘게 늙어간다... \"50대 맞나싶은 여배우\" 근데 이 옷은 최선이였나요?",
+      "url": "https://blog.naver.com/audtlfdlek2/224444129018"
+    },
+    {
+      "rank": 8,
+      "title": "\"85세 배우 '국민엄마' \"김혜자건강이상설,무대인사 취소·감기 해명 총정리",
+      "url": "https://blog.naver.com/stocknews40/224442829157"
+    },
+    {
+      "rank": 9,
+      "title": "진심 노는 물이 다르다는..🎃 켄달 제너 할로윈 파티에서 데본 아오키 코스튬 입고, 슈퍼스타 등극한 제니 근황⭐",
+      "url": "https://blog.naver.com/nick_snow/224460902016"
+    },
+    {
+      "rank": 10,
+      "title": "사회성 떨어지는 사람들이 쓴다는 ‘최악의 말투’ TOP 5",
+      "url": "https://blog.naver.com/smallbigmedia/224457853036"
+    },
+    {
+      "rank": 11,
+      "title": "100일의 거짓말 금석중 유언 카스테라, 스즈키가 신태진? 가경의 아버지일까?",
+      "url": "https://blog.naver.com/beico_/224461382698"
+    },
+    {
+      "rank": 12,
+      "title": "13살 어린 혜리보다 키 6cm 작은데 똑같은 옷 입고 안 밀린 여배우",
+      "url": "https://blog.naver.com/somethingthatilove/224461479655"
+    },
+    {
+      "rank": 13,
+      "title": "\"이건 좀 의외였다, 잘 살아야지\" 최태원 김희영 공식석상 동행 총정리, 첫 동행부터 뉴욕까지",
+      "url": "https://blog.naver.com/allnews3/224432056836"
+    },
+    {
+      "rank": 14,
+      "title": "11억 신혼집 너무 초라해서 실패한 인생같아요",
+      "url": "https://blog.naver.com/enjoy1677/224460720366"
+    },
+    {
+      "rank": 15,
+      "title": "127억에서 0원.. 서은혜 작가 눈물 쏟았다, 경기도 예산 삭감 이유",
+      "url": "https://blog.naver.com/chhyks1/224452338131"
+    },
+    {
+      "rank": 16,
+      "title": "\"최악의 싸패 남주, 최악의 결말\" 시청자에게 빅엿 날린 드라마",
+      "url": "https://blog.naver.com/hongjolifelog/224462701727"
+    },
+    {
+      "rank": 17,
+      "title": "로또 1등 43억 당첨돼 은행 갔더니... 대놓고 비번부터 묻더라",
+      "url": "https://blog.naver.com/sdedy/224460048884"
+    },
+    {
+      "rank": 18,
+      "title": "수지보다 예쁜 일반인이라고? ㅎㄷㄷ (ft.셀린느)",
+      "url": "https://blog.naver.com/qkrdmsdhr95/224461249104"
+    },
+    {
+      "rank": 19,
+      "title": "“결혼한 지 1년도 안 됐는데 극중 이혼 통보?”…신민아·김우빈 이렇게 달라졌다, 황후·야구감독으로",
+      "url": "https://blog.naver.com/happymindd/224460448675"
+    },
+    {
+      "rank": 20,
+      "title": "‘참 어지간하다’ NC로 복귀한 손아섭, 제2의 최원준이 되려는 건가?",
+      "url": "https://blog.naver.com/joylife770605/224462280353"
+    }
+  ],
+  "category_comparison": [
+    {
+      "group": "취미·여가·여행",
+      "category": "맛집",
+      "cv_index": 100,
+      "average_duration": "128.2초 (2분 8초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "패션·미용",
+      "cv_index": 85,
+      "average_duration": "108.4초 (1분 48초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "비즈니스·경제",
+      "cv_index": 73,
+      "average_duration": "197.3초 (3분 17초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "상품리뷰",
+      "cv_index": 56,
+      "average_duration": "130.9초 (2분 11초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "일상·생각",
+      "cv_index": 53,
+      "average_duration": "157.2초 (2분 37초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "국내여행",
+      "cv_index": 50,
+      "average_duration": "158.8초 (2분 39초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "세계여행",
+      "cv_index": 44,
+      "average_duration": "199.5초 (3분 20초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "육아·결혼",
+      "cv_index": 43,
+      "average_duration": "157.7초 (2분 38초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "스포츠",
+      "cv_index": 37,
+      "average_duration": "143.6초 (2분 24초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "건강·의학",
+      "cv_index": 34,
+      "average_duration": "169.6초 (2분 50초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "인테리어·DIY",
+      "cv_index": 30,
+      "average_duration": "148.4초 (2분 28초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "스타·연예인",
+      "cv_index": 27,
+      "average_duration": "135.9초 (2분 16초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "교육·학문",
+      "cv_index": 27,
+      "average_duration": "208.0초 (3분 28초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "요리·레시피",
+      "cv_index": 24,
+      "average_duration": "212.8초 (3분 33초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "자동차",
+      "cv_index": 24,
+      "average_duration": "147.8초 (2분 28초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "IT·컴퓨터",
+      "cv_index": 23,
+      "average_duration": "235.0초 (3분 55초 - 체류 2위)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "드라마",
+      "cv_index": 15,
+      "average_duration": "167.0초 (2분 47초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "방송",
+      "cv_index": 15,
+      "average_duration": "154.1초 (2분 34초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "취미",
+      "cv_index": 14,
+      "average_duration": "155.9초 (2분 36초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "게임",
+      "cv_index": 10,
+      "average_duration": "327.0초 (5분 27초 - 체류 1위)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "문학·책",
+      "cv_index": 9,
+      "average_duration": "175.1초 (2분 55초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "사회·정치",
+      "cv_index": 8,
+      "average_duration": "187.9초 (3분 8초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "반려동물",
+      "cv_index": 6,
+      "average_duration": "141.2초 (2분 21초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "공연·전시",
+      "cv_index": 5,
+      "average_duration": "163.8초 (2분 44초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "음악",
+      "cv_index": 5,
+      "average_duration": "204.6초 (3분 25초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "만화·애니",
+      "cv_index": 5,
+      "average_duration": "161.0초 (2분 41초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "영화",
+      "cv_index": 4,
+      "average_duration": "169.2초 (2분 49초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "좋은글·이미지",
+      "cv_index": 4,
+      "average_duration": "157.1초 (2분 37초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "어학·외국어",
+      "cv_index": 4,
+      "average_duration": "222.3초 (3분 42초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "미술·디자인",
+      "cv_index": 3,
+      "average_duration": "203.4초 (3분 23초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "원예·재배",
+      "cv_index": 3,
+      "average_duration": "167.0초 (2분 47초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "사진",
+      "cv_index": 2,
+      "average_duration": "135.1초 (2분 15초)"
+    }
+  ]
+}

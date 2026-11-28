@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post62",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 4,
+  "history_sheet_no": 110,
+  "keyword": "크록스 지비츠 탄생 1000만 달러 인수",
+  "title": "신발 물 빠짐 구멍에 주부가 단추를 꽂아 만든 '지비츠', 1년 만에 130억 원에 팔린 비화",
+  "main_title": "신발 물 빠짐 구멍에 주부가 단추를 꽂아 만든 '지비츠', 1년 만에 130억 원에 팔린 비화",
+  "sub_title": "\"원래는 보트 위에서 물을 빼는 구멍이었다?\" — 못생긴 크록스를 세계 최고의 꾸미기 신발로 바꾼 발명",
+  "hero_headline": "\"신발 구멍에 단추를 꽂았다가?\"",
+  "hero_sub": "비 오는 날 주부의 장난이 1년 만에 130억 원대 발명이 된 비화",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-17",
+  "chars_no_space": 1441,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_크록스구멍원래용도vs지비츠변신비교.png",
+      "subhead": "보트 선원들의 미끄럼 방지와 배수를 위해 뚫어놓은 13개의 구멍"
+    },
+    {
+      "file": "02_인포_소제목2_지비츠탄생과인수성공3단계.png",
+      "subhead": "비 오는 날 지하실 재봉틀 함에서 탄생한 엄마의 아이디어"
+    },
+    {
+      "file": "03_인포_소제목3_크록스지비츠신화핵심수치.png",
+      "subhead": "가내수공업 1년 만에 크록스 본사가 1,000만 달러에 전격 인수"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post25",
+      "title": "5천만 개가 팔릴 때까지 아무도 몰랐던 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "url": "https://blog.naver.com/lifenknow/224460097354"
+    },
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    },
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    }
+  ],
+  "tags": [
+    "#크록스",
+    "#지비츠",
+    "#지비츠유래",
+    "#셰리슈멜처",
+    "#발명비화",
+    "#크록스구멍이유",
+    "#아이디어상품",
+    "#창업스토리",
+    "#역사어원상식",
+    "#지식교양"
+  ],
+  "refs": "The Washington Post 'Wait, How Much Did Crocs Pay for Jibbitz?' / NPR 'How I Built This: Jibbitz' / SEC Filing (Crocs Inc. 2006)"
+}

@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "band": "상 ≥5000 / 중 500~5000 / 하 <500 (모바일 1위 입찰가 기준, 70원=최저입찰 하한)",
+ "source": "searchad estimate/average-position-bid/keyword",
+ "measured": "2026-10-31",
+ "rows": [
+  {
+   "kw": "아연 복용 시간",
+   "pc1": 70,
+   "mo1": 70,
+   "mo_avg": 70.0,
+   "pc_avg": 70.0,
+   "grade": "하",
+   "note": "최저 입찰가 하한(70원) — 광고 수요 미미"
+  }
+ ]
+}

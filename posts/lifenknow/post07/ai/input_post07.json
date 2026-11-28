@@ -1,0 +1,70 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post07",
+  "topic": "지식교양",
+  "category": "오해와 진실 (팩트체크)",
+  "topic_sheet_id": 62,
+  "history_sheet_no": 51,
+  "keyword": "마라톤 42.195km 유래",
+  "title": "마라톤 풀코스가 하필 '42.195km'가 된 진짜 이유 (1908 런던 올림픽 비화)",
+  "main_title": "마라톤 풀코스가 하필 '42.195km'가 된 진짜 이유 (1908 런던 올림픽 비화)",
+  "sub_title": "\"마지막 195m에 숨겨진 반전 비화\" — 왕비 관람석 눈앞까지 트랙을 늘려 탄생한 42.195km",
+  "hero_headline": "\"마지막 195m에 숨겨진 반전 비화\"",
+  "hero_sub": "왕비 관람석 눈앞까지 트랙을 늘려 탄생한 42.195km",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-29",
+  "chars_no_space": 1545,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "B안 (00_메인_실사_B_결승선러닝화클로즈업.png)",
+  "main_image_candidates": {
+    "A": "00_메인_실사_A_인물가을러너신발끈.png",
+    "B": "00_메인_실사_B_결승선러닝화클로즈업.png",
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_마라톤42195유래.png",
+      "subhead": "고대 그리스 전령이 달린 거리는 42.195km가 아니었다"
+    },
+    {
+      "file": "02_인포_소제목2_윈저성과385야드비밀.png",
+      "subhead": "윈저성 어린이방 창문에서 왕비 관람석까지, 26마일 385야드의 비밀"
+    },
+    {
+      "file": "03_인포_소제목3_도란도피에트리사건.png",
+      "subhead": "마지막 385야드의 비극이 이 어중간한 숫자를 세계 표준으로 만들었다"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    },
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    },
+    {
+      "post_no": "post24",
+      "title": "강아지를 쓰다듬는 것만으로 다가올 스트레스까지 예방된다는 뇌과학 연구",
+      "url": "https://blog.naver.com/lifenknow/224460095106"
+    }
+  ],
+  "tags": [
+    "#마라톤42195",
+    "#마라톤유래",
+    "#오해와진실",
+    "#스포츠상식",
+    "#역사상식",
+    "#런던올림픽",
+    "#도란도피에트리",
+    "#가을마라톤",
+    "#상식퀴즈",
+    "#오늘의지식"
+  ],
+  "refs": "International Olympic Committee (1908 London Olympic Marathon Official Report) / World Athletics (IAAF 1921 Marathon Distance Standardization)"
+}

@@ -1,0 +1,5909 @@
+{
+  "channel_id": "lifenknow",
+  "channel_name": "궁금증 해결소",
+  "service": "naver_blog",
+  "target_date": "2026-11-19",
+  "collected_at": "2026-11-20 08:18 KST",
+  "interest_categories": [
+    "요리·레시피",
+    "IT·컴퓨터",
+    "패션·미용",
+    "비즈니스·경제",
+    "영화",
+    "게임",
+    "국내여행",
+    "세계여행"
+  ],
+  "category_inflow_ranks": [
+    "맛집",
+    "패션·미용",
+    "상품리뷰",
+    "세계여행",
+    "일상·생각",
+    "국내여행",
+    "비즈니스·경제",
+    "육아·결혼",
+    "교육·학문",
+    "스타·연예인",
+    "건강·의학",
+    "요리·레시피",
+    "IT·컴퓨터",
+    "인테리어·DIY",
+    "사회·정치",
+    "자동차",
+    "취미",
+    "방송",
+    "게임",
+    "스포츠",
+    "드라마",
+    "문학·책",
+    "영화",
+    "공연·전시",
+    "반려동물",
+    "어학·외국어",
+    "음악",
+    "만화·애니",
+    "좋은글·이미지",
+    "원예·재배",
+    "미술·디자인",
+    "사진"
+  ],
+  "category_queries": {
+    "요리·레시피": [
+      {
+        "query": "동치미담그는법",
+        "ratio": 0.0044532795510065296,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "김장 레시피",
+        "ratio": 0.0035304699978376676,
+        "rank": 2,
+        "rankChange": 1
+      },
+      {
+        "query": "수육 삶는법",
+        "ratio": 0.0032459102575747955,
+        "rank": 3,
+        "rankChange": 2
+      },
+      {
+        "query": "무생채 레시피",
+        "ratio": 0.002488691965688848,
+        "rank": 4,
+        "rankChange": 2
+      },
+      {
+        "query": "제육볶음 레시피",
+        "ratio": 0.0021695670592358526,
+        "rank": 5,
+        "rankChange": 2
+      },
+      {
+        "query": "소고기 무국",
+        "ratio": 0.001838384536670024,
+        "rank": 6,
+        "rankChange": -4
+      },
+      {
+        "query": "깍두기 레시피",
+        "ratio": 0.001789350231144501,
+        "rank": 7,
+        "rankChange": 2
+      },
+      {
+        "query": "파김치 담그는법",
+        "ratio": 0.00168726241472251,
+        "rank": 8,
+        "rankChange": 6
+      },
+      {
+        "query": "생강청 만들기",
+        "ratio": 0.0015337287695524294,
+        "rank": 9,
+        "rankChange": 13
+      },
+      {
+        "query": "콩나물무침",
+        "ratio": 0.00145254082105935,
+        "rank": 10,
+        "rankChange": 6
+      },
+      {
+        "query": "동태탕 끓이는법",
+        "ratio": 0.0014171718137950381,
+        "rank": 11,
+        "rankChange": 19
+      },
+      {
+        "query": "미역국 끓이는법",
+        "ratio": 0.0014010949923112602,
+        "rank": 12,
+        "rankChange": 9
+      },
+      {
+        "query": "닭볶음탕 레시피",
+        "ratio": 0.0013986834690886934,
+        "rank": 13,
+        "rankChange": 11
+      },
+      {
+        "query": "백김치 레시피",
+        "ratio": 0.0013584914153792482,
+        "rank": 14,
+        "rankChange": 12
+      },
+      {
+        "query": "콩나물국",
+        "ratio": 0.0013287492956342588,
+        "rank": 15,
+        "rankChange": 8
+      },
+      {
+        "query": "순두부찌개 레시피",
+        "ratio": 0.0012724804204410354,
+        "rank": 16,
+        "rankChange": 12
+      },
+      {
+        "query": "시금치무침",
+        "ratio": 0.0012692650561442799,
+        "rank": 17,
+        "rankChange": 1
+      },
+      {
+        "query": "알타리 담그는법",
+        "ratio": 0.0012475613471411794,
+        "rank": 18,
+        "rankChange": 2
+      },
+      {
+        "query": "백김치 담그는 방법",
+        "ratio": 0.0012282691613606457,
+        "rank": 19,
+        "rankChange": 12
+      },
+      {
+        "query": "메추리알장조림",
+        "ratio": 0.001225857638138079,
+        "rank": 20,
+        "rankChange": -3
+      }
+    ],
+    "IT·컴퓨터": [
+      {
+        "query": "아이폰 재난문자 차단",
+        "ratio": 0.0076342909523092715,
+        "rank": 1,
+        "rankChange": 13
+      },
+      {
+        "query": "위급재난문자 차단",
+        "ratio": 0.0022085073590700456,
+        "rank": 2,
+        "rankChange": 23
+      },
+      {
+        "query": "위급재난문자 끄는법",
+        "ratio": 0.0021703134372956906,
+        "rank": 3,
+        "rankChange": 67
+      },
+      {
+        "query": "초소형 카메라",
+        "ratio": 0.0020804453860619144,
+        "rank": 4,
+        "rankChange": -2
+      },
+      {
+        "query": "유튜브 프리미엄",
+        "ratio": 0.0016423386362972566,
+        "rank": 5,
+        "rankChange": -4
+      },
+      {
+        "query": "케이뱅크 돈나무",
+        "ratio": 0.001565950792748547,
+        "rank": 6,
+        "rankChange": 0
+      },
+      {
+        "query": "겜스고",
+        "ratio": 0.001353637521708751,
+        "rank": 7,
+        "rankChange": -2
+      },
+      {
+        "query": "AI 안경",
+        "ratio": 0.001352514171068329,
+        "rank": 8,
+        "rankChange": 1
+      },
+      {
+        "query": "피클 ai",
+        "ratio": 0.001313196898653552,
+        "rank": 9,
+        "rankChange": -6
+      },
+      {
+        "query": "갤럭시 재난문자 끄기",
+        "ratio": 0.0011716547179603546,
+        "rank": 10,
+        "rankChange": 49
+      },
+      {
+        "query": "세무냥이",
+        "ratio": 0.0010683064590415123,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "수능 재난문자 끄기",
+        "ratio": 0.0009301343302695816,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "gta6 권장사양",
+        "ratio": 0.0009031739148994489,
+        "rank": 13,
+        "rankChange": 26
+      },
+      {
+        "query": "아이폰 위급재난문자",
+        "ratio": 0.0008953104604164935,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "운전면허증 갱신",
+        "ratio": 0.0008470063828783389,
+        "rank": 15,
+        "rankChange": -5
+      },
+      {
+        "query": "알리페이 카드등록",
+        "ratio": 0.0007526449290828741,
+        "rank": 16,
+        "rankChange": -1
+      },
+      {
+        "query": "아이폰 재난문자 끄기",
+        "ratio": 0.0007380413707573854,
+        "rank": 17,
+        "rankChange": 72
+      },
+      {
+        "query": "쿠팡이츠 고객센터",
+        "ratio": 0.0007211911111510525,
+        "rank": 18,
+        "rankChange": -1
+      },
+      {
+        "query": "갤럭시 s27",
+        "ratio": 0.0006919839945000752,
+        "rank": 19,
+        "rankChange": -8
+      },
+      {
+        "query": "클로드 요금제",
+        "ratio": 0.0006672702804107869,
+        "rank": 20,
+        "rankChange": 14
+      }
+    ],
+    "패션·미용": [
+      {
+        "query": "리트 만점자",
+        "ratio": 0.0024451741885413076,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "리트 만점자 이진우",
+        "ratio": 0.0014313565627878222,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 키티",
+        "ratio": 0.001040790425303507,
+        "rank": 3,
+        "rankChange": -2
+      },
+      {
+        "query": "자라 세일",
+        "ratio": 0.0009271450298660818,
+        "rank": 4,
+        "rankChange": -1
+      },
+      {
+        "query": "리트 이진우",
+        "ratio": 0.0008357971487233415,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "올리브영 세일",
+        "ratio": 0.0007707027924759556,
+        "rank": 6,
+        "rankChange": -4
+      },
+      {
+        "query": "만점자 신변우려 신고",
+        "ratio": 0.0007365372463792613,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "유니클로 세일",
+        "ratio": 0.0006361984320531803,
+        "rank": 8,
+        "rankChange": 4
+      },
+      {
+        "query": "이진우 나무위키",
+        "ratio": 0.0006218129389598354,
+        "rank": 9,
+        "rankChange": 50
+      },
+      {
+        "query": "리트 만점자 이진우 나무위키",
+        "ratio": 0.0005750600864064643,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "유니클로 세실리아반센",
+        "ratio": 0.0005696655264964599,
+        "rank": 11,
+        "rankChange": -4
+      },
+      {
+        "query": "스타벅스 헬로키티",
+        "ratio": 0.000549525836165777,
+        "rank": 12,
+        "rankChange": 21
+      },
+      {
+        "query": "무신사 블프 2026",
+        "ratio": 0.0005358596177270993,
+        "rank": 13,
+        "rankChange": -9
+      },
+      {
+        "query": "노스페이스 패딩",
+        "ratio": 0.0004383979020196873,
+        "rank": 14,
+        "rankChange": 7
+      },
+      {
+        "query": "유니클로 감사제",
+        "ratio": 0.0003675493485349634,
+        "rank": 15,
+        "rankChange": 5
+      },
+      {
+        "query": "유니클로 블프",
+        "ratio": 0.00036359333793429356,
+        "rank": 16,
+        "rankChange": 2
+      },
+      {
+        "query": "스타벅스 북커버",
+        "ratio": 0.0003506463941502831,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "유니클로 웜이지팬츠",
+        "ratio": 0.00034992711949561586,
+        "rank": 18,
+        "rankChange": -1
+      },
+      {
+        "query": "오렌즈 누디링",
+        "ratio": 0.0003351819890749373,
+        "rank": 19,
+        "rankChange": 3
+      },
+      {
+        "query": "마시모두띠 패딩",
+        "ratio": 0.0003294277918375993,
+        "rank": 20,
+        "rankChange": -10
+      }
+    ],
+    "비즈니스·경제": [
+      {
+        "query": "리트 만점자",
+        "ratio": 0.008179157775043225,
+        "rank": 1,
+        "rankChange": 9
+      },
+      {
+        "query": "이진우",
+        "ratio": 0.007571671677128927,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이",
+        "ratio": 0.007280097820838331,
+        "rank": 3,
+        "rankChange": 19
+      },
+      {
+        "query": "수능 주식",
+        "ratio": 0.0033460412155952583,
+        "rank": 4,
+        "rankChange": 41
+      },
+      {
+        "query": "리트냥이 자살",
+        "ratio": 0.0031362443340238943,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "세무냥이",
+        "ratio": 0.0025092875278431128,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 부모",
+        "ratio": 0.0022410785214722973,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "케이뱅크 돈나무",
+        "ratio": 0.002211385691365909,
+        "rank": 8,
+        "rankChange": -7
+      },
+      {
+        "query": "엔트로픽 상장일",
+        "ratio": 0.0017421416221436471,
+        "rank": 9,
+        "rankChange": 24
+      },
+      {
+        "query": "엔트로픽",
+        "ratio": 0.0016793485879842366,
+        "rank": 10,
+        "rankChange": 4
+      },
+      {
+        "query": "엔트로픽 상장",
+        "ratio": 0.0015912436330783968,
+        "rank": 11,
+        "rankChange": 4
+      },
+      {
+        "query": "토스 벼수확",
+        "ratio": 0.0014885356469726942,
+        "rank": 12,
+        "rankChange": -10
+      },
+      {
+        "query": "리트만점자",
+        "ratio": 0.0014301235221732425,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "금시세",
+        "ratio": 0.001093280269163071,
+        "rank": 14,
+        "rankChange": -7
+      },
+      {
+        "query": "엔화 환율",
+        "ratio": 0.0010777037025498839,
+        "rank": 15,
+        "rankChange": -3
+      },
+      {
+        "query": "주식시장",
+        "ratio": 0.0010460638016168476,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 심정지",
+        "ratio": 0.0010373019828969299,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "청년미래적금",
+        "ratio": 0.0010368152151902677,
+        "rank": 18,
+        "rankChange": -13
+      },
+      {
+        "query": "카카오페이 퀴즈",
+        "ratio": 0.0010046885465505692,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "강동한강디에트르",
+        "ratio": 0.0009939796570040032,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "영화": [
+      {
+        "query": "영화 폭설 개봉 첫날 1위",
+        "ratio": 0.012344930085838212,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "폭설 정보",
+        "ratio": 0.011846626484619751,
+        "rank": 2,
+        "rankChange": 0
+      },
+      {
+        "query": "영화 폭설 결말",
+        "ratio": 0.010035401221060477,
+        "rank": 3,
+        "rankChange": 2
+      },
+      {
+        "query": "영화 365일",
+        "ratio": 0.007959858395115758,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "재혼황후",
+        "ratio": 0.006291624599732216,
+        "rank": 5,
+        "rankChange": -4
+      },
+      {
+        "query": "가능한 사랑 해석",
+        "ratio": 0.006161632355936096,
+        "rank": 6,
+        "rankChange": -3
+      },
+      {
+        "query": "또 다른 365일 정보",
+        "ratio": 0.005602665707612779,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "폭설 영화",
+        "ratio": 0.005316682771261315,
+        "rank": 8,
+        "rankChange": 1
+      },
+      {
+        "query": "영화 폭설",
+        "ratio": 0.00490070759111373,
+        "rank": 9,
+        "rankChange": 2
+      },
+      {
+        "query": "가능한 사랑 정보",
+        "ratio": 0.0047707153473176105,
+        "rank": 10,
+        "rankChange": -3
+      },
+      {
+        "query": "가능한 사랑",
+        "ratio": 0.003899767313883605,
+        "rank": 11,
+        "rankChange": -3
+      },
+      {
+        "query": "영화 폭설 쿠키",
+        "ratio": 0.0034794590589428166,
+        "rank": 12,
+        "rankChange": 19
+      },
+      {
+        "query": "폭설",
+        "ratio": 0.0032758045436622283,
+        "rank": 13,
+        "rankChange": 0
+      },
+      {
+        "query": "폭설 평점",
+        "ratio": 0.003249806094903004,
+        "rank": 14,
+        "rankChange": -2
+      },
+      {
+        "query": "백룸 해석",
+        "ratio": 0.00311548077631368,
+        "rank": 15,
+        "rankChange": -5
+      },
+      {
+        "query": "재혼황후 결말",
+        "ratio": 0.0030201531308631916,
+        "rank": 16,
+        "rankChange": 70
+      },
+      {
+        "query": "365일 영화",
+        "ratio": 0.0029334916349991118,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "넷플릭스 추천",
+        "ratio": 0.0024958510808855074,
+        "rank": 18,
+        "rankChange": 1
+      },
+      {
+        "query": "넷플릭스 영화 추천",
+        "ratio": 0.002283530416018511,
+        "rank": 19,
+        "rankChange": 1
+      },
+      {
+        "query": "넷플릭스 365일",
+        "ratio": 0.0021102074242903505,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "게임": [
+      {
+        "query": "gta6",
+        "ratio": 0.007525939082924953,
+        "rank": 1,
+        "rankChange": 1
+      },
+      {
+        "query": "gta6 pc",
+        "ratio": 0.004973803414597301,
+        "rank": 2,
+        "rankChange": 12
+      },
+      {
+        "query": "롤 스토브리그",
+        "ratio": 0.0035272117173927474,
+        "rank": 3,
+        "rankChange": -2
+      },
+      {
+        "query": "플스5 프로",
+        "ratio": 0.0021973544767664097,
+        "rank": 4,
+        "rankChange": 51
+      },
+      {
+        "query": "올팜 맞팜",
+        "ratio": 0.0021607319021536365,
+        "rank": 5,
+        "rankChange": -1
+      },
+      {
+        "query": "gta6 권장사양",
+        "ratio": 0.0020623087328818074,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "lck 스토브리그",
+        "ratio": 0.0019135295235174152,
+        "rank": 7,
+        "rankChange": 0
+      },
+      {
+        "query": "포켓몬 레조넌스",
+        "ratio": 0.0017281277395402494,
+        "rank": 8,
+        "rankChange": -5
+      },
+      {
+        "query": "GTA 6 기본정보",
+        "ratio": 0.001712105363147161,
+        "rank": 9,
+        "rankChange": 27
+      },
+      {
+        "query": "메이플키우기 쿠폰",
+        "ratio": 0.0016686160557944924,
+        "rank": 10,
+        "rankChange": -5
+      },
+      {
+        "query": "gta6 플스5",
+        "ratio": 0.0016113932829620338,
+        "rank": 11,
+        "rankChange": 42
+      },
+      {
+        "query": "도란",
+        "ratio": 0.0015518815992162768,
+        "rank": 12,
+        "rankChange": -1
+      },
+      {
+        "query": "지스타",
+        "ratio": 0.0015518815992162768,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "gta6 치트키",
+        "ratio": 0.0015335703119098902,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "메이플 블루아카이브",
+        "ratio": 0.0014969477372971166,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "gta6 얼티밋 에디션",
+        "ratio": 0.0014946588263838184,
+        "rank": 16,
+        "rankChange": 18
+      },
+      {
+        "query": "gta6 가격",
+        "ratio": 0.001398524568025288,
+        "rank": 17,
+        "rankChange": 47
+      },
+      {
+        "query": "카뱅 ai 퀴즈 정답 11월19일",
+        "ratio": 0.0012405897150077022,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "플스5",
+        "ratio": 0.0012291451604412105,
+        "rank": 19,
+        "rankChange": 68
+      },
+      {
+        "query": "gta6 출시일",
+        "ratio": 0.0011971004076550336,
+        "rank": 20,
+        "rankChange": -12
+      }
+    ],
+    "국내여행": [
+      {
+        "query": "광화문 빵축제",
+        "ratio": 0.001347906702334944,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "국내 온천 여행",
+        "ratio": 0.000908549751520305,
+        "rank": 2,
+        "rankChange": 0
+      },
+      {
+        "query": "잠실 크리스마스 마켓",
+        "ratio": 0.0008758265613172431,
+        "rank": 3,
+        "rankChange": 3
+      },
+      {
+        "query": "이진우 심정지 발견",
+        "ratio": 0.0007040298127511686,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "용산 아이파크몰",
+        "ratio": 0.0005153902456982238,
+        "rank": 5,
+        "rankChange": -1
+      },
+      {
+        "query": "더현대 크리스마스",
+        "ratio": 0.0004942164167433014,
+        "rank": 6,
+        "rankChange": 10
+      },
+      {
+        "query": "여주 루덴시아",
+        "ratio": 0.0004836295022658403,
+        "rank": 7,
+        "rankChange": -2
+      },
+      {
+        "query": "더현대서울 크리스마스",
+        "ratio": 0.00047641115148575313,
+        "rank": 8,
+        "rankChange": 16
+      },
+      {
+        "query": "2026 포항 불꽃축제",
+        "ratio": 0.0004489814185214219,
+        "rank": 9,
+        "rankChange": 17
+      },
+      {
+        "query": "동부산온천호텔",
+        "ratio": 0.000435988387117265,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "강릉 가볼만한곳",
+        "ratio": 0.00041529578154768176,
+        "rank": 11,
+        "rankChange": 1
+      },
+      {
+        "query": "남대문시장",
+        "ratio": 0.0004104835476942903,
+        "rank": 12,
+        "rankChange": 2
+      },
+      {
+        "query": "부산 가볼만한곳",
+        "ratio": 0.0004104835476942903,
+        "rank": 13,
+        "rankChange": 5
+      },
+      {
+        "query": "속초 가볼만한곳",
+        "ratio": 0.0004071149839969163,
+        "rank": 14,
+        "rankChange": -1
+      },
+      {
+        "query": "더현대서울",
+        "ratio": 0.00039941540983149,
+        "rank": 15,
+        "rankChange": -7
+      },
+      {
+        "query": "더현대 크리스마스 예약",
+        "ratio": 0.0003883472719686897,
+        "rank": 16,
+        "rankChange": 26
+      },
+      {
+        "query": "성심당",
+        "ratio": 0.0003734293470231762,
+        "rank": 17,
+        "rankChange": 5
+      },
+      {
+        "query": "부산 크리스마스 빌리지",
+        "ratio": 0.0003551428583802887,
+        "rank": 18,
+        "rankChange": -1
+      },
+      {
+        "query": "이천 테르메덴",
+        "ratio": 0.00035129307129757556,
+        "rank": 19,
+        "rankChange": 18
+      },
+      {
+        "query": "경주 가볼만한곳",
+        "ratio": 0.000322900891562566,
+        "rank": 20,
+        "rankChange": -5
+      }
+    ],
+    "세계여행": [
+      {
+        "query": "천호동 이너스모텔",
+        "ratio": 0.0016406467700189563,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "비짓재팬",
+        "ratio": 0.0015831395636471577,
+        "rank": 2,
+        "rankChange": -1
+      },
+      {
+        "query": "돈키호테 추천템",
+        "ratio": 0.0010194843717823978,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "대마도 마운자로",
+        "ratio": 0.0006562587080075825,
+        "rank": 4,
+        "rankChange": 17
+      },
+      {
+        "query": "후쿠오카 여행",
+        "ratio": 0.0003970534322288144,
+        "rank": 5,
+        "rankChange": -2
+      },
+      {
+        "query": "2027 수능 부정행위 적발",
+        "ratio": 0.00039240211406638955,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "대마도 여행",
+        "ratio": 0.0003716826058883151,
+        "rank": 7,
+        "rankChange": -2
+      },
+      {
+        "query": "중국 입국신고서",
+        "ratio": 0.00036872267614859017,
+        "rank": 8,
+        "rankChange": 18
+      },
+      {
+        "query": "비짓재팬웹",
+        "ratio": 0.00036322566377481534,
+        "rank": 9,
+        "rankChange": -2
+      },
+      {
+        "query": "비짓재팬 등록방법",
+        "ratio": 0.00032432373005271636,
+        "rank": 10,
+        "rankChange": 42
+      },
+      {
+        "query": "대만 입국신고서",
+        "ratio": 0.00032347803584136637,
+        "rank": 11,
+        "rankChange": -2
+      },
+      {
+        "query": "대마도 쇼핑",
+        "ratio": 0.0003031813747689669,
+        "rank": 12,
+        "rankChange": 1
+      },
+      {
+        "query": "후쿠오카 쇼핑",
+        "ratio": 0.00027950193685116753,
+        "rank": 13,
+        "rankChange": -9
+      },
+      {
+        "query": "베트남 입국신고서",
+        "ratio": 0.00027611916000576766,
+        "rank": 14,
+        "rankChange": 76
+      },
+      {
+        "query": "여권 재발급",
+        "ratio": 0.00026681652368091787,
+        "rank": 15,
+        "rankChange": -3
+      },
+      {
+        "query": "대마도 당일치기",
+        "ratio": 0.0002553996518276932,
+        "rank": 16,
+        "rankChange": -1
+      },
+      {
+        "query": "돈키호테 할인쿠폰",
+        "ratio": 0.0002545539576163432,
+        "rank": 17,
+        "rankChange": -6
+      },
+      {
+        "query": "일본 면세 방법",
+        "ratio": 0.00024229139155176855,
+        "rank": 18,
+        "rankChange": 5
+      },
+      {
+        "query": "후쿠오카 쇼핑리스트",
+        "ratio": 0.00023468014364961875,
+        "rank": 19,
+        "rankChange": 13
+      },
+      {
+        "query": "중국 무비자 2027",
+        "ratio": 0.0002283374370644939,
+        "rank": 20,
+        "rankChange": -10
+      }
+    ],
+    "맛집": [
+      {
+        "query": "수능 부정행위",
+        "ratio": 0.0005467113211298191,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 키티",
+        "ratio": 0.0005076605124776891,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 헬로키티",
+        "ratio": 0.00046997511671549385,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "버거킹 초콜릿와퍼",
+        "ratio": 0.00039433124261311627,
+        "rank": 4,
+        "rankChange": 40
+      },
+      {
+        "query": "빕스 할인",
+        "ratio": 0.00038859650847539087,
+        "rank": 5,
+        "rankChange": 1
+      },
+      {
+        "query": "성심당 빵 추천",
+        "ratio": 0.0003746692969980578,
+        "rank": 6,
+        "rankChange": -1
+      },
+      {
+        "query": "빕스",
+        "ratio": 0.000370573058328254,
+        "rank": 7,
+        "rankChange": -4
+      },
+      {
+        "query": "한정선",
+        "ratio": 0.00036374599387858095,
+        "rank": 8,
+        "rankChange": -7
+      },
+      {
+        "query": "스타벅스 프리퀀시",
+        "ratio": 0.0003020293312535364,
+        "rank": 9,
+        "rankChange": 13
+      },
+      {
+        "query": "빕스 네이버페이",
+        "ratio": 0.00026489010064731497,
+        "rank": 10,
+        "rankChange": -1
+      },
+      {
+        "query": "베스킨라빈스 호빵맨",
+        "ratio": 0.0002643439354913411,
+        "rank": 11,
+        "rankChange": 73
+      },
+      {
+        "query": "빕스 네이버페이 50%",
+        "ratio": 0.000261066944555498,
+        "rank": 12,
+        "rankChange": 0
+      },
+      {
+        "query": "스타벅스 키티 텀블러",
+        "ratio": 0.0002446819898762827,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "베라 호빵맨",
+        "ratio": 0.0002247469616832373,
+        "rank": 14,
+        "rankChange": 24
+      },
+      {
+        "query": "고디바 모찌",
+        "ratio": 0.00022201613590336808,
+        "rank": 15,
+        "rankChange": -7
+      },
+      {
+        "query": "한정선 찹쌀떡",
+        "ratio": 0.00021628140176564273,
+        "rank": 16,
+        "rankChange": -3
+      },
+      {
+        "query": "광화문 빵축제",
+        "ratio": 0.0002135505759857735,
+        "rank": 17,
+        "rankChange": -15
+      },
+      {
+        "query": "맥도날드 메뉴",
+        "ratio": 0.00021054666762791735,
+        "rank": 18,
+        "rankChange": -8
+      },
+      {
+        "query": "베스킨 호빵맨",
+        "ratio": 0.00020672351153610042,
+        "rank": 19,
+        "rankChange": 78
+      },
+      {
+        "query": "베라 호빵맨 컵",
+        "ratio": 0.00019061163943487198,
+        "rank": 20,
+        "rankChange": 65
+      }
+    ],
+    "상품리뷰": [
+      {
+        "query": "스타벅스 북커버",
+        "ratio": 0.0035086948848208448,
+        "rank": 1,
+        "rankChange": 1
+      },
+      {
+        "query": "스타벅스 키티",
+        "ratio": 0.0025632654684598615,
+        "rank": 2,
+        "rankChange": 16
+      },
+      {
+        "query": "스타벅스 헬로키티",
+        "ratio": 0.0022500557231623576,
+        "rank": 3,
+        "rankChange": 4
+      },
+      {
+        "query": "스타벅스 프리퀀시",
+        "ratio": 0.0007693525092823603,
+        "rank": 4,
+        "rankChange": -3
+      },
+      {
+        "query": "한정선",
+        "ratio": 0.000634705462692825,
+        "rank": 5,
+        "rankChange": 29
+      },
+      {
+        "query": "코스트코 전기담요",
+        "ratio": 0.0005187018533233791,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 키티 콜라보",
+        "ratio": 0.0004590428542190927,
+        "rank": 7,
+        "rankChange": 74
+      },
+      {
+        "query": "코스트코 추천상품",
+        "ratio": 0.0004200987853593502,
+        "rank": 8,
+        "rankChange": -3
+      },
+      {
+        "query": "이진우 리트",
+        "ratio": 0.00039814095930013364,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "코스트코 할인",
+        "ratio": 0.000396898063485461,
+        "rank": 10,
+        "rankChange": 0
+      },
+      {
+        "query": "스벅 키티",
+        "ratio": 0.00037701173045069885,
+        "rank": 11,
+        "rankChange": 84
+      },
+      {
+        "query": "리트 이진우",
+        "ratio": 0.00037204014719200833,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "버거킹 초콜릿와퍼",
+        "ratio": 0.00036043978625506376,
+        "rank": 13,
+        "rankChange": 70
+      },
+      {
+        "query": "리트 만점자 이진우",
+        "ratio": 0.00035339670997191884,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "맛피아 감자스틱",
+        "ratio": 0.0003521538141572462,
+        "rank": 15,
+        "rankChange": -9
+      },
+      {
+        "query": "볶음너구리",
+        "ratio": 0.0003504966197376827,
+        "rank": 16,
+        "rankChange": 17
+      },
+      {
+        "query": "본죽 초코케이크",
+        "ratio": 0.0003405534532203016,
+        "rank": 17,
+        "rankChange": 8
+      },
+      {
+        "query": "스타벅스 코듀로이백",
+        "ratio": 0.00031569553692684896,
+        "rank": 18,
+        "rankChange": 2
+      },
+      {
+        "query": "스타벅스 프리퀀시 가방",
+        "ratio": 0.0003127954466926128,
+        "rank": 19,
+        "rankChange": -3
+      },
+      {
+        "query": "맥도날드 빅아치",
+        "ratio": 0.0003069952662241405,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "일상·생각": [
+      {
+        "query": "리트 만점자",
+        "ratio": 0.004188420969096258,
+        "rank": 1,
+        "rankChange": 5
+      },
+      {
+        "query": "리트 시험",
+        "ratio": 0.003059343566943693,
+        "rank": 2,
+        "rankChange": 46
+      },
+      {
+        "query": "리트 이진우",
+        "ratio": 0.002835523930405874,
+        "rank": 3,
+        "rankChange": 20
+      },
+      {
+        "query": "리트냥이",
+        "ratio": 0.0026421171531852954,
+        "rank": 4,
+        "rankChange": 26
+      },
+      {
+        "query": "이진우 심정지 사망",
+        "ratio": 0.002466292810257497,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 부모",
+        "ratio": 0.0017991107089855268,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 심정지 발견",
+        "ratio": 0.001628988777179711,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "리트 뜻",
+        "ratio": 0.0013552730433245438,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 리트",
+        "ratio": 0.001333413800690277,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 헬로키티",
+        "ratio": 0.0013001497358120448,
+        "rank": 10,
+        "rankChange": 5
+      },
+      {
+        "query": "카카오페이 퀴즈",
+        "ratio": 0.0012436008255190501,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 키티",
+        "ratio": 0.0012350472088360762,
+        "rank": 12,
+        "rankChange": -1
+      },
+      {
+        "query": "이진우 서울대 치대",
+        "ratio": 0.0011718454855674351,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이 사망",
+        "ratio": 0.0009713106944443785,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "리트",
+        "ratio": 0.000947550648102784,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "수능 재난문자 적발",
+        "ratio": 0.0009185633915660389,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 북커버",
+        "ratio": 0.0008781713127853284,
+        "rank": 17,
+        "rankChange": 57
+      },
+      {
+        "query": "감평냥이",
+        "ratio": 0.0008643904859072037,
+        "rank": 18,
+        "rankChange": -2
+      },
+      {
+        "query": "용인 초소형카메라 발견",
+        "ratio": 0.0007774287162969683,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "이진우",
+        "ratio": 0.0007242062124917969,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "육아·결혼": [
+      {
+        "query": "수능 끝나는 시간",
+        "ratio": 0.0010268700152456468,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "2026 수능 등급컷",
+        "ratio": 0.0009084426704216963,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "2026 수능 국어 등급컷",
+        "ratio": 0.0005756468406632531,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "작년 수능 등급컷",
+        "ratio": 0.0005496627818833146,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "임신 극초기증상",
+        "ratio": 0.0004936971168188316,
+        "rank": 5,
+        "rankChange": -2
+      },
+      {
+        "query": "이진우 심정지",
+        "ratio": 0.00048270386118116535,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "글로벌 베이비페어",
+        "ratio": 0.00039026057513715336,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "작년 수능 등급컷 원점수",
+        "ratio": 0.00032130288068270117,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "2026 수능 등급컷 원점수",
+        "ratio": 0.00031780502661617096,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "2025학년도 수능 등급컷",
+        "ratio": 0.000315806252863868,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "수능 종료 나오는 시간",
+        "ratio": 0.00030731146441658044,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "아떼아떼 패딩",
+        "ratio": 0.00028282648595086914,
+        "rank": 12,
+        "rankChange": 60
+      },
+      {
+        "query": "수능 퇴실시간",
+        "ratio": 0.0002748313909416573,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "2025 수능 등급컷",
+        "ratio": 0.0002588412009232336,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "2026수능",
+        "ratio": 0.00024085223715250695,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 키티",
+        "ratio": 0.0002403525437144312,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "유치원 일반모집 발표",
+        "ratio": 0.00022036480619140158,
+        "rank": 17,
+        "rankChange": -4
+      },
+      {
+        "query": "착상혈",
+        "ratio": 0.00021986511275332582,
+        "rank": 18,
+        "rankChange": -9
+      },
+      {
+        "query": "스타벅스 코듀로이백",
+        "ratio": 0.0002158675652487199,
+        "rank": 19,
+        "rankChange": -9
+      },
+      {
+        "query": "수능 끝나고 나오는 시간",
+        "ratio": 0.00020437461617297788,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "교육·학문": [
+      {
+        "query": "이진우",
+        "ratio": 0.018880401583872466,
+        "rank": 1,
+        "rankChange": 6
+      },
+      {
+        "query": "리트 시험",
+        "ratio": 0.017165876831567426,
+        "rank": 2,
+        "rankChange": -1
+      },
+      {
+        "query": "리트",
+        "ratio": 0.016363625944793677,
+        "rank": 3,
+        "rankChange": 2
+      },
+      {
+        "query": "리트 만점자",
+        "ratio": 0.006477029838002624,
+        "rank": 4,
+        "rankChange": 18
+      },
+      {
+        "query": "수능 등급컷",
+        "ratio": 0.00395738901718536,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "수능 난이도",
+        "ratio": 0.0038032422396552614,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이",
+        "ratio": 0.003584342354835567,
+        "rank": 7,
+        "rankChange": 59
+      },
+      {
+        "query": "2026 수능 등급컷",
+        "ratio": 0.003563713046318528,
+        "rank": 8,
+        "rankChange": 35
+      },
+      {
+        "query": "2026학년도 수능 등급컷",
+        "ratio": 0.0034227461047854264,
+        "rank": 9,
+        "rankChange": 35
+      },
+      {
+        "query": "수능",
+        "ratio": 0.0029906766986229935,
+        "rank": 10,
+        "rankChange": -6
+      },
+      {
+        "query": "리트 이진우",
+        "ratio": 0.0028296534849205487,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "2027 수능 등급컷",
+        "ratio": 0.002538551020291217,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "2027 수능 등급컷 예상",
+        "ratio": 0.002470932731263144,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "27 수능 난이도",
+        "ratio": 0.002452595568136887,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "세무냥이",
+        "ratio": 0.0024468652046599317,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "leet 시험",
+        "ratio": 0.001869244566182833,
+        "rank": 16,
+        "rankChange": -3
+      },
+      {
+        "query": "수능 시간표",
+        "ratio": 0.0016646705900555273,
+        "rank": 17,
+        "rankChange": 66
+      },
+      {
+        "query": "수능 부정행위",
+        "ratio": 0.001662378444664745,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "2026 수능 국어 등급컷",
+        "ratio": 0.001585018537725848,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "브레인악셀",
+        "ratio": 0.0015586588657318533,
+        "rank": 20,
+        "rankChange": 61
+      }
+    ],
+    "스타·연예인": [
+      {
+        "query": "이진우",
+        "ratio": 0.10884126183153896,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "승리 와이프",
+        "ratio": 0.020819380557237994,
+        "rank": 2,
+        "rankChange": 81
+      },
+      {
+        "query": "리트 만점자",
+        "ratio": 0.019938976695987366,
+        "rank": 3,
+        "rankChange": 16
+      },
+      {
+        "query": "이진우 리트",
+        "ratio": 0.01695257847302242,
+        "rank": 4,
+        "rankChange": 5
+      },
+      {
+        "query": "리트 만점자 이진우",
+        "ratio": 0.015260808078363773,
+        "rank": 5,
+        "rankChange": 12
+      },
+      {
+        "query": "승리 임신한 아내와 입국",
+        "ratio": 0.012238111878904256,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이",
+        "ratio": 0.011870150038753427,
+        "rank": 7,
+        "rankChange": 17
+      },
+      {
+        "query": "이진우 심정지 발견",
+        "ratio": 0.009579818894449043,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "승리 만삭 아내 입국",
+        "ratio": 0.008974852619539557,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "리트 이진우",
+        "ratio": 0.008167044711278066,
+        "rank": 10,
+        "rankChange": 8
+      },
+      {
+        "query": "이진우 사망",
+        "ratio": 0.007978437578512167,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 심정지 사망",
+        "ratio": 0.007359236803016575,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "한예슬 임신설 후 근황",
+        "ratio": 0.007174188295397203,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "승리 임신 8개월 아내와 입국",
+        "ratio": 0.0068076499053049844,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 리트 만점자 사망",
+        "ratio": 0.006777045729044858,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 심정지",
+        "ratio": 0.004809837748045069,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "승리 아내 공항 포착",
+        "ratio": 0.0047351066199680155,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 나이",
+        "ratio": 0.0046973851934148355,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "문무 최수린 선덕여왕 연기 호평",
+        "ratio": 0.004442587632923546,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "리트",
+        "ratio": 0.004051138866805643,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "건강·의학": [
+      {
+        "query": "독감 증상",
+        "ratio": 0.001267513532851253,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "일본 마운자로",
+        "ratio": 0.0012301259156300766,
+        "rank": 2,
+        "rankChange": 3
+      },
+      {
+        "query": "일본 마운자로 가격",
+        "ratio": 0.0011516852285189812,
+        "rank": 3,
+        "rankChange": 0
+      },
+      {
+        "query": "마운자로 가격",
+        "ratio": 0.0010094656649717614,
+        "rank": 4,
+        "rankChange": -2
+      },
+      {
+        "query": "마그네슘 효능",
+        "ratio": 0.0009192955293206889,
+        "rank": 5,
+        "rankChange": 2
+      },
+      {
+        "query": "대마도 마운자로",
+        "ratio": 0.0008709115540932843,
+        "rank": 6,
+        "rankChange": 7
+      },
+      {
+        "query": "배우 이성민 다이어트",
+        "ratio": 0.0008320577558046108,
+        "rank": 7,
+        "rankChange": 70
+      },
+      {
+        "query": "편도결석 빼는법",
+        "ratio": 0.0008225275788658796,
+        "rank": 8,
+        "rankChange": 3
+      },
+      {
+        "query": "이진우 심정지 사망",
+        "ratio": 0.0007499516160247726,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "심정지",
+        "ratio": 0.0006788418342511626,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "당뇨 초기증상",
+        "ratio": 0.0006693116573124315,
+        "rank": 11,
+        "rankChange": -7
+      },
+      {
+        "query": "왼쪽 아랫배 통증",
+        "ratio": 0.0006275254968887637,
+        "rank": 12,
+        "rankChange": -3
+      },
+      {
+        "query": "대상포진증상",
+        "ratio": 0.0005747429784588678,
+        "rank": 13,
+        "rankChange": -7
+      },
+      {
+        "query": "오른쪽 옆구리 통증",
+        "ratio": 0.0005432200855076799,
+        "rank": 14,
+        "rankChange": -6
+      },
+      {
+        "query": "왼쪽 옆구리 통증",
+        "ratio": 0.0005417539044401828,
+        "rank": 15,
+        "rankChange": -3
+      },
+      {
+        "query": "대마도 마운자로 후기",
+        "ratio": 0.00047870811853780696,
+        "rank": 16,
+        "rankChange": 5
+      },
+      {
+        "query": "a형 독감",
+        "ratio": 0.00047577575640281273,
+        "rank": 17,
+        "rankChange": -7
+      },
+      {
+        "query": "투엑스비 츄어블",
+        "ratio": 0.0004735764848015671,
+        "rank": 18,
+        "rankChange": -3
+      },
+      {
+        "query": "헬리코박터균",
+        "ratio": 0.00045964776466034447,
+        "rank": 19,
+        "rankChange": -1
+      },
+      {
+        "query": "독감증상",
+        "ratio": 0.00044865140665411614,
+        "rank": 20,
+        "rankChange": 2
+      }
+    ],
+    "인테리어·DIY": [
+      {
+        "query": "코스트코",
+        "ratio": 0.0015268663915943854,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "코스트코 회원권",
+        "ratio": 0.0015066094577092194,
+        "rank": 2,
+        "rankChange": 0
+      },
+      {
+        "query": "변기 뚫는법",
+        "ratio": 0.0008710481570621369,
+        "rank": 3,
+        "rankChange": 0
+      },
+      {
+        "query": "니트 만점자",
+        "ratio": 0.0006646806431070085,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "초소형 카메라",
+        "ratio": 0.0005646620320490015,
+        "rank": 5,
+        "rankChange": 38
+      },
+      {
+        "query": "대전 이케아",
+        "ratio": 0.000549469331635127,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "패딩 세탁법",
+        "ratio": 0.0005355426895890755,
+        "rank": 7,
+        "rankChange": -3
+      },
+      {
+        "query": "스타벅스 프리퀀시",
+        "ratio": 0.0004975609385543892,
+        "rank": 8,
+        "rankChange": 37
+      },
+      {
+        "query": "이불 버리는 방법",
+        "ratio": 0.00043045984505977694,
+        "rank": 9,
+        "rankChange": 2
+      },
+      {
+        "query": "이광구 부채",
+        "ratio": 0.0003937441523929136,
+        "rank": 10,
+        "rankChange": 3
+      },
+      {
+        "query": "다이소 크리스마스 레고",
+        "ratio": 0.0003912120356572679,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "쿠팡 체험단 하는법",
+        "ratio": 0.000379817510346862,
+        "rank": 12,
+        "rankChange": -6
+      },
+      {
+        "query": "코스트코 전기담요",
+        "ratio": 0.00037855145197903913,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "다이소 크리스마스",
+        "ratio": 0.0003367715258408843,
+        "rank": 14,
+        "rankChange": 20
+      },
+      {
+        "query": "트레이더스 추천",
+        "ratio": 0.00033044123400176995,
+        "rank": 15,
+        "rankChange": -3
+      },
+      {
+        "query": "px 추천템",
+        "ratio": 0.0003291751756339471,
+        "rank": 16,
+        "rankChange": -9
+      },
+      {
+        "query": "탄 냄비 닦는법",
+        "ratio": 0.0003241109421626556,
+        "rank": 17,
+        "rankChange": -7
+      },
+      {
+        "query": "트레이더스",
+        "ratio": 0.0003139824752200726,
+        "rank": 18,
+        "rankChange": -3
+      },
+      {
+        "query": "코스트코 추천",
+        "ratio": 0.00029372554133490664,
+        "rank": 19,
+        "rankChange": -2
+      },
+      {
+        "query": "다이소 트리",
+        "ratio": 0.00024814744009328315,
+        "rank": 20,
+        "rankChange": 7
+      }
+    ],
+    "사회·정치": [
+      {
+        "query": "이진우 심정지 발견",
+        "ratio": 0.023554472187451964,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 심정지 사망",
+        "ratio": 0.016556499842618824,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이",
+        "ratio": 0.0157747179948906,
+        "rank": 3,
+        "rankChange": 18
+      },
+      {
+        "query": "이진우 사망",
+        "ratio": 0.010561374999084994,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이 심정지",
+        "ratio": 0.009499967059753606,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 리트 만점자 사망",
+        "ratio": 0.009292077504739735,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 심정지",
+        "ratio": 0.009289149482838132,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이 사망",
+        "ratio": 0.009229125033855253,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "파기환송뜻",
+        "ratio": 0.00799349979137844,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 사망 사건",
+        "ratio": 0.006920379764440638,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이 자살",
+        "ratio": 0.006681745979459927,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "리트 만점자 고발",
+        "ratio": 0.006375767690742327,
+        "rank": 12,
+        "rankChange": 12
+      },
+      {
+        "query": "리트 만점자 실종",
+        "ratio": 0.006037581161107085,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 서울대 치대",
+        "ratio": 0.0056993946314718436,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "오경미대법관",
+        "ratio": 0.005690610565767032,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "리트 만점자",
+        "ratio": 0.00529093557619811,
+        "rank": 16,
+        "rankChange": 39
+      },
+      {
+        "query": "이진우 자살",
+        "ratio": 0.005195774864395986,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "경찰 리트 만점자 추적",
+        "ratio": 0.005097686130692258,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "리트 만점자 이진우",
+        "ratio": 0.005066941900725417,
+        "rank": 19,
+        "rankChange": 51
+      },
+      {
+        "query": "한덕수 석방",
+        "ratio": 0.005050837780266596,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "자동차": [
+      {
+        "query": "테슬라 모델y",
+        "ratio": 0.0015022452595980056,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "타이어 공기압 경고등",
+        "ratio": 0.0014447501024593184,
+        "rank": 2,
+        "rankChange": 98
+      },
+      {
+        "query": "kgm se10",
+        "ratio": 0.0009258194534127062,
+        "rank": 3,
+        "rankChange": 0
+      },
+      {
+        "query": "bmw x5",
+        "ratio": 0.000797561025949481,
+        "rank": 4,
+        "rankChange": 1
+      },
+      {
+        "query": "싼타페 페이스리프트",
+        "ratio": 0.0007430143384076495,
+        "rank": 5,
+        "rankChange": 3
+      },
+      {
+        "query": "5w 네메시스",
+        "ratio": 0.000737117399213938,
+        "rank": 6,
+        "rankChange": 8
+      },
+      {
+        "query": "아이오닉9",
+        "ratio": 0.0007326946948186544,
+        "rank": 7,
+        "rankChange": -1
+      },
+      {
+        "query": "쏘렌토 풀체인지",
+        "ratio": 0.0006501375461066934,
+        "rank": 8,
+        "rankChange": 9
+      },
+      {
+        "query": "테슬라 모델3",
+        "ratio": 0.0006501375461066934,
+        "rank": 9,
+        "rankChange": -5
+      },
+      {
+        "query": "gv90",
+        "ratio": 0.0006280240241302752,
+        "rank": 10,
+        "rankChange": 2
+      },
+      {
+        "query": "렉서스 nx350h",
+        "ratio": 0.0006236013197349915,
+        "rank": 11,
+        "rankChange": -4
+      },
+      {
+        "query": "박지윤 전남편 상간소송 입장 표명",
+        "ratio": 0.0006132816761459964,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "엔진오일 교환주기",
+        "ratio": 0.000605910502153857,
+        "rank": 13,
+        "rankChange": 0
+      },
+      {
+        "query": "렉서스 es300h",
+        "ratio": 0.0006044362673554292,
+        "rank": 14,
+        "rankChange": -3
+      },
+      {
+        "query": "운전면허증 갱신",
+        "ratio": 0.0006000135629601456,
+        "rank": 15,
+        "rankChange": -13
+      },
+      {
+        "query": "bmw x3",
+        "ratio": 0.0005882196845727226,
+        "rank": 16,
+        "rankChange": -1
+      },
+      {
+        "query": "카니발 풀체인지",
+        "ratio": 0.0005572607538057371,
+        "rank": 17,
+        "rankChange": 3
+      },
+      {
+        "query": "KGM SE10",
+        "ratio": 0.0005292502926356075,
+        "rank": 18,
+        "rankChange": -9
+      },
+      {
+        "query": "타이어 공기압",
+        "ratio": 0.0005100852402560451,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "아반떼 신형",
+        "ratio": 0.00049976559666705,
+        "rank": 20,
+        "rankChange": -10
+      }
+    ],
+    "취미": [
+      {
+        "query": "스타벅스 키티",
+        "ratio": 0.0058121168816516865,
+        "rank": 1,
+        "rankChange": 53
+      },
+      {
+        "query": "토스 행운퀴즈",
+        "ratio": 0.003736226542815238,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 헬로키티",
+        "ratio": 0.0022187958331766388,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "카뱅 ai 퀴즈 정답 11월19일",
+        "ratio": 0.0015832424504531608,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "카뱅 이모지 퀴즈 11월19일",
+        "ratio": 0.0009965777894776428,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 사주",
+        "ratio": 0.0009176037005001693,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "마방진",
+        "ratio": 0.000904441352337257,
+        "rank": 7,
+        "rankChange": 16
+      },
+      {
+        "query": "팀홀튼 케이크",
+        "ratio": 0.0007352111616712422,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "올팜 맞팜",
+        "ratio": 0.0007333308262193975,
+        "rank": 9,
+        "rankChange": -4
+      },
+      {
+        "query": "ㅎㄷㅇㄹ",
+        "ratio": 0.000586664660975518,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이 사주",
+        "ratio": 0.0005452972810349367,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 키티 콜라보",
+        "ratio": 0.0005227332556128014,
+        "rank": 12,
+        "rankChange": -6
+      },
+      {
+        "query": "맥도날드 스누피",
+        "ratio": 0.0005058102365461998,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "캡틴큐",
+        "ratio": 0.0004982888947388214,
+        "rank": 14,
+        "rankChange": 43
+      },
+      {
+        "query": "스타벅스 다이어리 2027",
+        "ratio": 0.0004794855402203753,
+        "rank": 15,
+        "rankChange": -3
+      },
+      {
+        "query": "이진우 가족",
+        "ratio": 0.0004700838629611523,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "헬로키티 스타벅스",
+        "ratio": 0.0004550411793463954,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "49 마방진",
+        "ratio": 0.0004531608438945508,
+        "rank": 18,
+        "rankChange": 41
+      },
+      {
+        "query": "카뱅 ai 퀴즈 정답",
+        "ratio": 0.00043247715392426007,
+        "rank": 19,
+        "rankChange": -16
+      },
+      {
+        "query": "카카오뱅크 ai퀴즈",
+        "ratio": 0.00041931480576134784,
+        "rank": 20,
+        "rankChange": -1
+      }
+    ],
+    "방송": [
+      {
+        "query": "승리 와이프",
+        "ratio": 0.01279115914155753,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 사망 의문",
+        "ratio": 0.01060740198023832,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "내새끼의연애3 이재시 이준수 재회",
+        "ratio": 0.0075790416297788765,
+        "rank": 3,
+        "rankChange": 3
+      },
+      {
+        "query": "승리 만삭 아내와 입국",
+        "ratio": 0.007481352586215669,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "이진우",
+        "ratio": 0.007406050615135696,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "승리 임신 8개월 아내와 입국",
+        "ratio": 0.0070315759481434,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "승리 만삭 아내 입국",
+        "ratio": 0.006803634846495914,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "승리 임신한 아내와 입국",
+        "ratio": 0.004731813047592881,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이",
+        "ratio": 0.00463615919243724,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥",
+        "ratio": 0.0041355028441758,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "경찰 리트 만점자 추적",
+        "ratio": 0.003832259771448342,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "나는솔로",
+        "ratio": 0.003734570727885134,
+        "rank": 12,
+        "rankChange": 31
+      },
+      {
+        "query": "이재시 메기 효과",
+        "ratio": 0.00373050035107,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "수능",
+        "ratio": 0.003221703249178293,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "재혼황후 결말",
+        "ratio": 0.0031647179737664213,
+        "rank": 15,
+        "rankChange": -6
+      },
+      {
+        "query": "이진우 심정지",
+        "ratio": 0.002889967538744899,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "나는솔로 34기",
+        "ratio": 0.002710870958879018,
+        "rank": 17,
+        "rankChange": 66
+      },
+      {
+        "query": "제갈성렬",
+        "ratio": 0.0026803431327655156,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "승리 만삭 아내 공항",
+        "ratio": 0.0025134576833450357,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "34기 순자",
+        "ratio": 0.0024890354224542336,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "스포츠": [
+      {
+        "query": "노시환 계약 조건에 따른 한화 FA 지갑",
+        "ratio": 0.00899508831520163,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "2026 KBO 골든글러브 수상자 예측",
+        "ratio": 0.007208599276587945,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "롯데 홍창기 4년 50억원 FA 계약설",
+        "ratio": 0.006294473716570033,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "노시환 계약에 따른 한화 FA 예산 변동",
+        "ratio": 0.004412859936939257,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "한화 허인서 3관왕 KIA 김도영 4관왕 유력",
+        "ratio": 0.003197119344428126,
+        "rank": 5,
+        "rankChange": 11
+      },
+      {
+        "query": "홍창기 기아 이적설 대두",
+        "ratio": 0.0029047847744731597,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "포체티노 맨유 첫 출근과 3가지 규칙 도입",
+        "ratio": 0.002691334136093343,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "노시환 포스팅 결과에 따른 한화 FA 예산",
+        "ratio": 0.00246628291954071,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "LG 테스트 중인 이준명 193cm 투수",
+        "ratio": 0.001986018983186122,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "롯데 중견수 FA",
+        "ratio": 0.001986018983186122,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "구자욱 몸값 152억원 상회 전망",
+        "ratio": 0.001953537364302237,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "김원중 결혼",
+        "ratio": 0.0018073700793247536,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "구자욱 FA 쟁탈전",
+        "ratio": 0.0016960045288657187,
+        "rank": 13,
+        "rankChange": 83
+      },
+      {
+        "query": "LG 이준명 입단 테스트",
+        "ratio": 0.0015939194409449367,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "구자욱 FA 경쟁",
+        "ratio": 0.0015103952781006604,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "도란",
+        "ratio": 0.0014987946999278443,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "맨시티 강등 시 홀란드 이적 전망",
+        "ratio": 0.001167018164185303,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "원태인 해외 진출 기준 언급",
+        "ratio": 0.0010556526137262682,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "FA 구자욱 역대 최고 계약 전망",
+        "ratio": 0.0010370916886497624,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "구자욱 영입 경쟁",
+        "ratio": 0.0010208508792078196,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "드라마": [
+      {
+        "query": "재혼황후",
+        "ratio": 0.01499057678092181,
+        "rank": 1,
+        "rankChange": 3
+      },
+      {
+        "query": "재혼 황후 기본정보",
+        "ratio": 0.011184661796338596,
+        "rank": 2,
+        "rankChange": -1
+      },
+      {
+        "query": "재혼황후 이준혁 등장",
+        "ratio": 0.007868221442318577,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "재혼황후 결말",
+        "ratio": 0.006652859264389555,
+        "rank": 4,
+        "rankChange": 7
+      },
+      {
+        "query": "100일의 거짓말 신이치",
+        "ratio": 0.0057238563941369594,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "재혼황후 몇부작",
+        "ratio": 0.005044585478253341,
+        "rank": 6,
+        "rankChange": 22
+      },
+      {
+        "query": "문무 기본정보",
+        "ratio": 0.005014617643729064,
+        "rank": 7,
+        "rankChange": -5
+      },
+      {
+        "query": "재혼황후 이준혁 출연",
+        "ratio": 0.004255432502447373,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "라이어 기본정보",
+        "ratio": 0.003869180413023355,
+        "rank": 9,
+        "rankChange": -3
+      },
+      {
+        "query": "오늘은 여우비",
+        "ratio": 0.003859191134848596,
+        "rank": 10,
+        "rankChange": -3
+      },
+      {
+        "query": "라이어 원작 결말",
+        "ratio": 0.0036627353307450003,
+        "rank": 11,
+        "rankChange": -8
+      },
+      {
+        "query": "닥터x",
+        "ratio": 0.003403014098201264,
+        "rank": 12,
+        "rankChange": -3
+      },
+      {
+        "query": "크래시2 분노의 도로 기본정보",
+        "ratio": 0.0032232070910556,
+        "rank": 13,
+        "rankChange": -8
+      },
+      {
+        "query": "뜨거운 안녕 기본정보",
+        "ratio": 0.002880241873722205,
+        "rank": 14,
+        "rankChange": 49
+      },
+      {
+        "query": "재혼황후 촬영지",
+        "ratio": 0.002687115829010196,
+        "rank": 15,
+        "rankChange": 5
+      },
+      {
+        "query": "재혼황후 특별출연",
+        "ratio": 0.002663807513269091,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "100일의 거짓말 기본정보",
+        "ratio": 0.0025672444909130864,
+        "rank": 17,
+        "rankChange": 5
+      },
+      {
+        "query": "100일의 거짓말",
+        "ratio": 0.0025272873782140504,
+        "rank": 18,
+        "rankChange": -10
+      },
+      {
+        "query": "더 바디 기본정보",
+        "ratio": 0.0024074160401169413,
+        "rank": 19,
+        "rankChange": -7
+      },
+      {
+        "query": "보스의 노골적 취향 기본정보",
+        "ratio": 0.00223426855175445,
+        "rank": 20,
+        "rankChange": -10
+      }
+    ],
+    "문학·책": [
+      {
+        "query": "이진우 사망 후폭풍",
+        "ratio": 0.017158968750813686,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "브레인악셀",
+        "ratio": 0.00547539605488787,
+        "rank": 2,
+        "rankChange": -1
+      },
+      {
+        "query": "재혼황후 결말",
+        "ratio": 0.005374964197902834,
+        "rank": 3,
+        "rankChange": 69
+      },
+      {
+        "query": "수능 난이도",
+        "ratio": 0.004738895770330941,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "리트냥이 자살",
+        "ratio": 0.0031394254553840776,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "강원석 비상",
+        "ratio": 0.003068751185653867,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "바른뇌연구소",
+        "ratio": 0.0027265389322233755,
+        "rank": 7,
+        "rankChange": 14
+      },
+      {
+        "query": "승리 만삭 아내 입국",
+        "ratio": 0.0024884782341847724,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "리틀냥이",
+        "ratio": 0.002246697837739316,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "2027 수능샤프",
+        "ratio": 0.0018970461874951178,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "민음사 릿터",
+        "ratio": 0.0017147809655593124,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "수능 국어 난이도",
+        "ratio": 0.001554833934064626,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "브레인 악셀",
+        "ratio": 0.0014990384579618285,
+        "rank": 13,
+        "rankChange": -9
+      },
+      {
+        "query": "수능 국어",
+        "ratio": 0.001446962680265884,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "리트",
+        "ratio": 0.0013762884105356738,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "수능 국어 등급컷",
+        "ratio": 0.0013390914264671421,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "브레인 악셀 후기",
+        "ratio": 0.0013093338392123166,
+        "rank": 17,
+        "rankChange": 38
+      },
+      {
+        "query": "리트 이진우",
+        "ratio": 0.0012572580615163723,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "2027수능",
+        "ratio": 0.001208901982227281,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "승리 임신한 아내와 입국",
+        "ratio": 0.0010712731411737135,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "공연·전시": [
+      {
+        "query": "크러쉬 콘서트",
+        "ratio": 0.004880563043646829,
+        "rank": 1,
+        "rankChange": 1
+      },
+      {
+        "query": "더현대 크리스마스 빌리지",
+        "ratio": 0.0031564015198164543,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "안전가옥 팝업",
+        "ratio": 0.0023946687830977437,
+        "rank": 3,
+        "rankChange": 0
+      },
+      {
+        "query": "포항국제불빛축제",
+        "ratio": 0.002303443305646401,
+        "rank": 4,
+        "rankChange": 5
+      },
+      {
+        "query": "강식당4",
+        "ratio": 0.0017697742625560466,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "2026 MBC 대학가요제 기본정보",
+        "ratio": 0.001746967893193211,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "원더리벳 2026",
+        "ratio": 0.0014139949004958105,
+        "rank": 7,
+        "rankChange": 26
+      },
+      {
+        "query": "서울 전시회",
+        "ratio": 0.0014048723527506763,
+        "rank": 8,
+        "rankChange": -3
+      },
+      {
+        "query": "TAEYEON CONCERT FLY in Seoul",
+        "ratio": 0.0014003110788781091,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "침착맨 팝업",
+        "ratio": 0.0012406664933382594,
+        "rank": 10,
+        "rankChange": -3
+      },
+      {
+        "query": "2026 DAY6 Special Concert The Present",
+        "ratio": 0.0011768086591223198,
+        "rank": 11,
+        "rankChange": 69
+      },
+      {
+        "query": "태연 콘서트",
+        "ratio": 0.001154002289759484,
+        "rank": 12,
+        "rankChange": 18
+      },
+      {
+        "query": "2026 MAMA AWARDS 수상 정보",
+        "ratio": 0.0011129508249063799,
+        "rank": 13,
+        "rankChange": 6
+      },
+      {
+        "query": "서도호 전시",
+        "ratio": 0.0010901444555435442,
+        "rank": 14,
+        "rankChange": -1
+      },
+      {
+        "query": "2026 27 로이킴 LIVE TOUR ROY in SEOUL",
+        "ratio": 0.0010582155384355743,
+        "rank": 15,
+        "rankChange": 21
+      },
+      {
+        "query": "한덕수 재판",
+        "ratio": 0.0010582155384355743,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "K 베이커리 페스티벌 in 광화문 예매",
+        "ratio": 0.0010536542645630071,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "우피치 특별전",
+        "ratio": 0.0010536542645630071,
+        "rank": 18,
+        "rankChange": 43
+      },
+      {
+        "query": "스페인 미술 500년",
+        "ratio": 0.0009897964303470673,
+        "rank": 19,
+        "rankChange": -3
+      },
+      {
+        "query": "2026 크러쉬 콘서트",
+        "ratio": 0.0009715513348567988,
+        "rank": 20,
+        "rankChange": 8
+      }
+    ],
+    "반려동물": [
+      {
+        "query": "이미티사이드",
+        "ratio": 0.0025501103923024266,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "강아지 심장사상충약",
+        "ratio": 0.0018366579574049613,
+        "rank": 2,
+        "rankChange": 15
+      },
+      {
+        "query": "부캉이",
+        "ratio": 0.0014269048697949306,
+        "rank": 3,
+        "rankChange": 27
+      },
+      {
+        "query": "일산 메가주 2026",
+        "ratio": 0.0013160305049122164,
+        "rank": 4,
+        "rankChange": 8
+      },
+      {
+        "query": "리뉴독 가격",
+        "ratio": 0.0011762323926687941,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "강아지 감",
+        "ratio": 0.001171411768108676,
+        "rank": 6,
+        "rankChange": -4
+      },
+      {
+        "query": "그로넨달",
+        "ratio": 0.00113766739618785,
+        "rank": 7,
+        "rankChange": 0
+      },
+      {
+        "query": "메가주",
+        "ratio": 0.001094281775146788,
+        "rank": 8,
+        "rankChange": 12
+      },
+      {
+        "query": "심장사상충 치료제",
+        "ratio": 0.001079819901466434,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "2026 메가주 일산 시즌2",
+        "ratio": 0.00106535802778608,
+        "rank": 10,
+        "rankChange": 1
+      },
+      {
+        "query": "다이소 유모차 장갑",
+        "ratio": 0.0010316136558652538,
+        "rank": 11,
+        "rankChange": 40
+      },
+      {
+        "query": "꼬똥 드 툴레아",
+        "ratio": 0.0009737661611438378,
+        "rank": 12,
+        "rankChange": -9
+      },
+      {
+        "query": "일산 메가주 2026 부스배치도",
+        "ratio": 0.0008580711717010056,
+        "rank": 13,
+        "rankChange": 40
+      },
+      {
+        "query": "피그미다람쥐",
+        "ratio": 0.0008387886734605336,
+        "rank": 14,
+        "rankChange": -10
+      },
+      {
+        "query": "리뉴독",
+        "ratio": 0.0007954030524194715,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "개늑시 히죽이",
+        "ratio": 0.0007761205541789994,
+        "rank": 16,
+        "rankChange": -3
+      },
+      {
+        "query": "진실이네 빛소금",
+        "ratio": 0.0007086318103373473,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "말티푸",
+        "ratio": 0.0006652461892962852,
+        "rank": 18,
+        "rankChange": -9
+      },
+      {
+        "query": "크레스티드 게코",
+        "ratio": 0.0006266811928153412,
+        "rank": 19,
+        "rankChange": -3
+      },
+      {
+        "query": "메가주 오픈런",
+        "ratio": 0.0005929368208945151,
+        "rank": 20,
+        "rankChange": 70
+      }
+    ],
+    "어학·외국어": [
+      {
+        "query": "리트",
+        "ratio": 0.060143653031747124,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "파기환송뜻",
+        "ratio": 0.02885834160337221,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "리트 만점자",
+        "ratio": 0.027325518556002085,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "리트 만점자 이진우",
+        "ratio": 0.012581922513829797,
+        "rank": 4,
+        "rankChange": 4
+      },
+      {
+        "query": "리트만점자",
+        "ratio": 0.010022304540496988,
+        "rank": 5,
+        "rankChange": 2
+      },
+      {
+        "query": "leet",
+        "ratio": 0.005507354602890747,
+        "rank": 6,
+        "rankChange": -3
+      },
+      {
+        "query": "리트만점",
+        "ratio": 0.00364536763188665,
+        "rank": 7,
+        "rankChange": 6
+      },
+      {
+        "query": "이진우 책",
+        "ratio": 0.0036158902655910705,
+        "rank": 8,
+        "rankChange": 51
+      },
+      {
+        "query": "브레인악셀",
+        "ratio": 0.0034685034341131733,
+        "rank": 9,
+        "rankChange": 7
+      },
+      {
+        "query": "리트 만점",
+        "ratio": 0.0031049492498010276,
+        "rank": 10,
+        "rankChange": 0
+      },
+      {
+        "query": "리트 시험 만점자",
+        "ratio": 0.0027708724317844617,
+        "rank": 11,
+        "rankChange": 21
+      },
+      {
+        "query": "수능 부정행위 적발",
+        "ratio": 0.0016605583013176383,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "leet 만점",
+        "ratio": 0.0015475617305179172,
+        "rank": 13,
+        "rankChange": 4
+      },
+      {
+        "query": "모니모 영어 11월19일",
+        "ratio": 0.0011643559686753855,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "LEET",
+        "ratio": 0.0011496172855275956,
+        "rank": 15,
+        "rankChange": 9
+      },
+      {
+        "query": "브레인 악셀 후기",
+        "ratio": 0.0010955754473190335,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "라우럴 뜻",
+        "ratio": 0.0010022304540496989,
+        "rank": 17,
+        "rankChange": 3
+      },
+      {
+        "query": "brace",
+        "ratio": 0.0009973175596671023,
+        "rank": 18,
+        "rankChange": 10
+      },
+      {
+        "query": "유플투쁠",
+        "ratio": 0.0009727530877541194,
+        "rank": 19,
+        "rankChange": -14
+      },
+      {
+        "query": "세무사 시험 ai",
+        "ratio": 0.0009039725663977676,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "음악": [
+      {
+        "query": "존박 맥도날드 랩 가사",
+        "ratio": 0.002214356505734107,
+        "rank": 1,
+        "rankChange": 2
+      },
+      {
+        "query": "꿈꾸던 어른이 되었나요? 곡 정보",
+        "ratio": 0.002135070083533909,
+        "rank": 2,
+        "rankChange": -1
+      },
+      {
+        "query": "존박 맥도날드 가사",
+        "ratio": 0.0019368540280334135,
+        "rank": 3,
+        "rankChange": 2
+      },
+      {
+        "query": "꿈꾸던 어른이 ai",
+        "ratio": 0.0017896078153759026,
+        "rank": 4,
+        "rankChange": 3
+      },
+      {
+        "query": "머무르",
+        "ratio": 0.0016820048138184906,
+        "rank": 5,
+        "rankChange": -3
+      },
+      {
+        "query": "꿈꾸던 어른이",
+        "ratio": 0.0015913917598754071,
+        "rank": 6,
+        "rankChange": -2
+      },
+      {
+        "query": "히로인 가사",
+        "ratio": 0.0014328189154750107,
+        "rank": 7,
+        "rankChange": 4
+      },
+      {
+        "query": "꿈꾸던 어른이 되었나요",
+        "ratio": 0.001319552598046156,
+        "rank": 8,
+        "rankChange": -2
+      },
+      {
+        "query": "존박 랩 가사",
+        "ratio": 0.001257256123460286,
+        "rank": 9,
+        "rankChange": 1
+      },
+      {
+        "query": "mama",
+        "ratio": 0.0011892963330029733,
+        "rank": 10,
+        "rankChange": 11
+      },
+      {
+        "query": "만찬가 가사 발음",
+        "ratio": 0.0010024069092453632,
+        "rank": 11,
+        "rankChange": 1
+      },
+      {
+        "query": "만찬가 가사",
+        "ratio": 0.0008494973807164094,
+        "rank": 12,
+        "rankChange": 1
+      },
+      {
+        "query": "Waste my time 가사",
+        "ratio": 0.000775874274387654,
+        "rank": 13,
+        "rankChange": 1
+      },
+      {
+        "query": "오경미대법관 프로필",
+        "ratio": 0.0007418943791589976,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "우사기 랩 가사",
+        "ratio": 0.0007249044315446694,
+        "rank": 15,
+        "rankChange": 4
+      },
+      {
+        "query": "프리텐더 가사",
+        "ratio": 0.0007022511680588985,
+        "rank": 16,
+        "rankChange": 10
+      },
+      {
+        "query": "히로인 가사 발음",
+        "ratio": 0.0006909245363160131,
+        "rank": 17,
+        "rankChange": 6
+      },
+      {
+        "query": "멜론차트",
+        "ratio": 0.0006795979045731275,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "머무르 가수",
+        "ratio": 0.0006569446410873566,
+        "rank": 19,
+        "rankChange": -11
+      },
+      {
+        "query": "babydoll 가사 해석",
+        "ratio": 0.0006173014299872575,
+        "rank": 20,
+        "rankChange": 15
+      }
+    ],
+    "만화·애니": [
+      {
+        "query": "에버랜드 치이카와",
+        "ratio": 0.00458778693896706,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "원피스 1199화",
+        "ratio": 0.004377412229243703,
+        "rank": 2,
+        "rankChange": 0
+      },
+      {
+        "query": "스타벅스 키티",
+        "ratio": 0.003438817370477955,
+        "rank": 3,
+        "rankChange": 5
+      },
+      {
+        "query": "에버랜드 먼작귀",
+        "ratio": 0.0027267798914142843,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "치이카와",
+        "ratio": 0.0024193091618186086,
+        "rank": 5,
+        "rankChange": 0
+      },
+      {
+        "query": "반딧불이의 혼례",
+        "ratio": 0.0023060304719675698,
+        "rank": 6,
+        "rankChange": -2
+      },
+      {
+        "query": "치이카와 클리닉",
+        "ratio": 0.0022412997920526908,
+        "rank": 7,
+        "rankChange": 3
+      },
+      {
+        "query": "먼작귀",
+        "ratio": 0.0017477283577017372,
+        "rank": 8,
+        "rankChange": 6
+      },
+      {
+        "query": "티니핑 시즌7",
+        "ratio": 0.0017234543527336575,
+        "rank": 9,
+        "rankChange": -8
+      },
+      {
+        "query": "열혈강호 733",
+        "ratio": 0.0016991803477655778,
+        "rank": 10,
+        "rankChange": -7
+      },
+      {
+        "query": "스타벅스 키티 콜라보",
+        "ratio": 0.0015778103229251795,
+        "rank": 11,
+        "rankChange": -5
+      },
+      {
+        "query": "카레곰 블로그",
+        "ratio": 0.00152117097799966,
+        "rank": 12,
+        "rankChange": 39
+      },
+      {
+        "query": "에레키맨의 무겐",
+        "ratio": 0.0015130796430103002,
+        "rank": 13,
+        "rankChange": 0
+      },
+      {
+        "query": "푸른팬시",
+        "ratio": 0.001456440298084781,
+        "rank": 14,
+        "rankChange": 59
+      },
+      {
+        "query": "산리오문방구",
+        "ratio": 0.0014078922881486217,
+        "rank": 15,
+        "rankChange": 60
+      },
+      {
+        "query": "스타벅스 헬로키티",
+        "ratio": 0.0013998009531592617,
+        "rank": 16,
+        "rankChange": -7
+      },
+      {
+        "query": "산리오 문방구",
+        "ratio": 0.001157060903478465,
+        "rank": 17,
+        "rankChange": 64
+      },
+      {
+        "query": "용치마",
+        "ratio": 0.001157060903478465,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "카레곰",
+        "ratio": 0.0011085128935423056,
+        "rank": 19,
+        "rankChange": 64
+      },
+      {
+        "query": "먼작귀 캐릭터",
+        "ratio": 0.0010923302235635857,
+        "rank": 20,
+        "rankChange": -9
+      }
+    ],
+    "좋은글·이미지": [
+      {
+        "query": "이진우 자살",
+        "ratio": 0.03884079440766631,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "리트 만점자 자살",
+        "ratio": 0.007666311744826629,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "하트 특수기호",
+        "ratio": 0.006240451830933753,
+        "rank": 3,
+        "rankChange": -2
+      },
+      {
+        "query": "공차 토핑 무료",
+        "ratio": 0.005184945141428638,
+        "rank": 4,
+        "rankChange": 12
+      },
+      {
+        "query": "리트냥이",
+        "ratio": 0.005184945141428638,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "수능 입실 시간",
+        "ratio": 0.004573862321188834,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "리트만점자 자살",
+        "ratio": 0.0036109439377806584,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "수능 적발",
+        "ratio": 0.0031202259154668767,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "이진우자살",
+        "ratio": 0.0029535669644923847,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "수능장 입실 시간",
+        "ratio": 0.0027498726910791167,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "샤브올데이 할인",
+        "ratio": 0.002323966483033193,
+        "rank": 11,
+        "rankChange": 11
+      },
+      {
+        "query": "수능 입실 가능 시간",
+        "ratio": 0.002027683903522985,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "특수 이모티콘",
+        "ratio": 0.002027683903522985,
+        "rank": 13,
+        "rankChange": -10
+      },
+      {
+        "query": "리트냥이 사망",
+        "ratio": 0.001898060274987269,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "공차데이",
+        "ratio": 0.0015740012036479793,
+        "rank": 15,
+        "rankChange": 32
+      },
+      {
+        "query": "트레이더스",
+        "ratio": 0.0015091893893801212,
+        "rank": 16,
+        "rankChange": -10
+      },
+      {
+        "query": "샤브올데이 수험생할인",
+        "ratio": 0.0014351187445025694,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "리트 만점자 이진우 자살",
+        "ratio": 0.0013332716077959353,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "머무르 가수",
+        "ratio": 0.0012962362853571594,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "치이카와 배경화면",
+        "ratio": 0.0012962362853571594,
+        "rank": 20,
+        "rankChange": -8
+      }
+    ],
+    "원예·재배": [
+      {
+        "query": "감평냥이",
+        "ratio": 0.0030324823205082107,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "남대문 꽃시장",
+        "ratio": 0.00290063526309481,
+        "rank": 2,
+        "rankChange": -1
+      },
+      {
+        "query": "포인세티아 키우기",
+        "ratio": 0.0013544288625194775,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "고속터미널 꽃시장",
+        "ratio": 0.0010547764593072037,
+        "rank": 4,
+        "rankChange": 7
+      },
+      {
+        "query": "완두콩심는시기",
+        "ratio": 0.0008390267289943665,
+        "rank": 5,
+        "rankChange": 5
+      },
+      {
+        "query": "포인세티아",
+        "ratio": 0.0008390267289943665,
+        "rank": 6,
+        "rankChange": 9
+      },
+      {
+        "query": "게발선인장",
+        "ratio": 0.0007790962483519118,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "배추 보관법",
+        "ratio": 0.000731151863837948,
+        "rank": 8,
+        "rankChange": 1
+      },
+      {
+        "query": "차요태효능",
+        "ratio": 0.0006712213831954932,
+        "rank": 9,
+        "rankChange": 31
+      },
+      {
+        "query": "양재꽃시장",
+        "ratio": 0.0006592352870670023,
+        "rank": 10,
+        "rankChange": 11
+      },
+      {
+        "query": "배추 영하 몇도까지",
+        "ratio": 0.0006472491909385113,
+        "rank": 11,
+        "rankChange": -4
+      },
+      {
+        "query": "양재 꽃시장",
+        "ratio": 0.0006352630948100204,
+        "rank": 12,
+        "rankChange": 17
+      },
+      {
+        "query": "엔부사과",
+        "ratio": 0.0006232769986815294,
+        "rank": 13,
+        "rankChange": 3
+      },
+      {
+        "query": "생강차 효능",
+        "ratio": 0.0006112909025530385,
+        "rank": 14,
+        "rankChange": 12
+      },
+      {
+        "query": "김장배추 수확시기",
+        "ratio": 0.0005993048064245475,
+        "rank": 15,
+        "rankChange": -11
+      },
+      {
+        "query": "호접란",
+        "ratio": 0.0005993048064245475,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "장미 꽃말",
+        "ratio": 0.0005633465180390747,
+        "rank": 17,
+        "rankChange": 52
+      },
+      {
+        "query": "김장무 수확시기",
+        "ratio": 0.0005513604219105837,
+        "rank": 18,
+        "rankChange": -10
+      },
+      {
+        "query": "무우 보관법",
+        "ratio": 0.0005513604219105837,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "사랑초",
+        "ratio": 0.0005154021335251109,
+        "rank": 20,
+        "rankChange": -3
+      }
+    ],
+    "미술·디자인": [
+      {
+        "query": "세계아동미술대회",
+        "ratio": 0.0031560561344335363,
+        "rank": 1,
+        "rankChange": 2
+      },
+      {
+        "query": "고흐 꽃 핀 밤나무",
+        "ratio": 0.0030235499608504486,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "고흐 꽃핀 밤나무 경매",
+        "ratio": 0.0019273625248449075,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "어반스케치",
+        "ratio": 0.0014455218936336807,
+        "rank": 4,
+        "rankChange": -2
+      },
+      {
+        "query": "국민대 정시 입결",
+        "ratio": 0.0009275432150816118,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "따니네만들기",
+        "ratio": 0.0008914051677407697,
+        "rank": 6,
+        "rankChange": -2
+      },
+      {
+        "query": "리트 문제 예시",
+        "ratio": 0.0008311750888393664,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "개구리 접기",
+        "ratio": 0.0007950370414985244,
+        "rank": 8,
+        "rankChange": 7
+      },
+      {
+        "query": "스퀴시 도안",
+        "ratio": 0.0007468529783774017,
+        "rank": 9,
+        "rankChange": -3
+      },
+      {
+        "query": "아이폰 카톡 테마 무료",
+        "ratio": 0.0006745768836957176,
+        "rank": 10,
+        "rankChange": 3
+      },
+      {
+        "query": "세계아동미술대회 99회",
+        "ratio": 0.0006625308679154369,
+        "rank": 11,
+        "rankChange": 62
+      },
+      {
+        "query": "꽃핀 밤나무",
+        "ratio": 0.0006384388363548756,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "꽃피는 밤나무",
+        "ratio": 0.0006143468047943143,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "서울디자인페스티벌",
+        "ratio": 0.0006023007890140336,
+        "rank": 14,
+        "rankChange": 44
+      },
+      {
+        "query": "동국대 정시 입결",
+        "ratio": 0.0005661627416731915,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "서도호",
+        "ratio": 0.0005661627416731915,
+        "rank": 16,
+        "rankChange": 0
+      },
+      {
+        "query": "12월 달력",
+        "ratio": 0.0005541167258929109,
+        "rank": 17,
+        "rankChange": 3
+      },
+      {
+        "query": "단국대 정시 입결",
+        "ratio": 0.0005420707101126302,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "카톡 테마",
+        "ratio": 0.0005420707101126302,
+        "rank": 19,
+        "rankChange": 24
+      },
+      {
+        "query": "서하 미술학원",
+        "ratio": 0.0005300246943323496,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "사진": [
+      {
+        "query": "캐논 익서스 70",
+        "ratio": 0.0013261259440753746,
+        "rank": 1,
+        "rankChange": 2
+      },
+      {
+        "query": "운전면허증 사진",
+        "ratio": 0.0010482709843643435,
+        "rank": 2,
+        "rankChange": -1
+      },
+      {
+        "query": "여권사진",
+        "ratio": 0.0008588244209250044,
+        "rank": 3,
+        "rankChange": 2
+      },
+      {
+        "query": "용인 초소형카메라 발견",
+        "ratio": 0.0008209351082371366,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "밸런스게임",
+        "ratio": 0.0007704160246533128,
+        "rank": 5,
+        "rankChange": 8
+      },
+      {
+        "query": "편의점 전자담배",
+        "ratio": 0.000732526711965445,
+        "rank": 6,
+        "rankChange": 4
+      },
+      {
+        "query": "리코 gr4",
+        "ratio": 0.000719896941069489,
+        "rank": 7,
+        "rankChange": 4
+      },
+      {
+        "query": "강릉 안반데기",
+        "ratio": 0.0007072671701735331,
+        "rank": 8,
+        "rankChange": -4
+      },
+      {
+        "query": "여권사진 규격",
+        "ratio": 0.0006946373992775772,
+        "rank": 9,
+        "rankChange": -2
+      },
+      {
+        "query": "캐논 ae1",
+        "ratio": 0.0006693778574856652,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "캐논 파워샷 v1",
+        "ratio": 0.0006441183156937533,
+        "rank": 11,
+        "rankChange": 44
+      },
+      {
+        "query": "안동 가볼만한곳",
+        "ratio": 0.0006314885447977974,
+        "rank": 12,
+        "rankChange": 2
+      },
+      {
+        "query": "안동 하회마을",
+        "ratio": 0.0006062290030058855,
+        "rank": 13,
+        "rankChange": 6
+      },
+      {
+        "query": "진도 가볼만한곳",
+        "ratio": 0.0005683396903180177,
+        "rank": 14,
+        "rankChange": 12
+      },
+      {
+        "query": "증명사진 어플",
+        "ratio": 0.0005557099194220616,
+        "rank": 15,
+        "rankChange": 29
+      },
+      {
+        "query": "치이카와 캐릭터",
+        "ratio": 0.0005304503776301498,
+        "rank": 16,
+        "rankChange": 38
+      },
+      {
+        "query": "커플 밸런스게임",
+        "ratio": 0.0005304503776301498,
+        "rank": 17,
+        "rankChange": 31
+      },
+      {
+        "query": "02-423-2227",
+        "ratio": 0.0005178206067341938,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "가족사진",
+        "ratio": 0.0005051908358382379,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "리코 cx5",
+        "ratio": 0.0004546717522544141,
+        "rank": 20,
+        "rankChange": null
+      }
+    ]
+  },
+  "demo_inflow_ranks": [
+    "f_05",
+    "f_06",
+    "f_07",
+    "f_04",
+    "f_08",
+    "m_07",
+    "f_09",
+    "f_03",
+    "m_06",
+    "m_05",
+    "m_08",
+    "f_10",
+    "m_04",
+    "m_09",
+    "f_11",
+    "m_11",
+    "m_10",
+    "m_03",
+    "f_02",
+    "m_02",
+    "f_01",
+    "m_01"
+  ],
+  "demo_queries": {
+    "f_05": {
+      "label": "30-34세 여자",
+      "queries": [
+        {
+          "query": "이진우",
+          "ratio": 0.005608500856220308,
+          "rank": 1,
+          "rankChange": 2
+        },
+        {
+          "query": "리트 만점자",
+          "ratio": 0.0026215659033706775,
+          "rank": 2,
+          "rankChange": 5
+        },
+        {
+          "query": "리트냥이",
+          "ratio": 0.00208201150463673,
+          "rank": 3,
+          "rankChange": 2
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0012865268778307507,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "리트 만점자 이진우",
+          "ratio": 0.0011150154264809862,
+          "rank": 5,
+          "rankChange": 13
+        },
+        {
+          "query": "리트",
+          "ratio": 0.0010586725777636358,
+          "rank": 6,
+          "rankChange": 3
+        },
+        {
+          "query": "세무냥이",
+          "ratio": 0.0010109244008845255,
+          "rank": 7,
+          "rankChange": -3
+        },
+        {
+          "query": "스타벅스 키티",
+          "ratio": 0.0009570644573648889,
+          "rank": 8,
+          "rankChange": -6
+        },
+        {
+          "query": "리트 시험",
+          "ratio": 0.0008501085411556816,
+          "rank": 9,
+          "rankChange": -1
+        },
+        {
+          "query": "이진우 리트",
+          "ratio": 0.0008466706724203856,
+          "rank": 10,
+          "rankChange": 4
+        },
+        {
+          "query": "리트 이진우",
+          "ratio": 0.0008460976942978363,
+          "rank": 11,
+          "rankChange": 19
+        },
+        {
+          "query": "이진우 사망",
+          "ratio": 0.0005861566193679593,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이 자살",
+          "ratio": 0.0005160622957094252,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "스타벅스 헬로키티",
+          "ratio": 0.000479200703158752,
+          "rank": 14,
+          "rankChange": -1
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.00044004719811788147,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 심정지 발견",
+          "ratio": 0.000435081387722454,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "리트만점자",
+          "ratio": 0.0004127352409430303,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 사주",
+          "ratio": 0.0003930629920688368,
+          "rank": 18,
+          "rankChange": 60
+        },
+        {
+          "query": "이진우 심정지",
+          "ratio": 0.00037339074319464333,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이 사망",
+          "ratio": 0.0003695708890443145,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    },
+    "f_06": {
+      "label": "35-39세 여자",
+      "queries": [
+        {
+          "query": "이진우",
+          "ratio": 0.006607463850986735,
+          "rank": 1,
+          "rankChange": 1
+        },
+        {
+          "query": "리트 만점자",
+          "ratio": 0.0029008488415751777,
+          "rank": 2,
+          "rankChange": 5
+        },
+        {
+          "query": "리트냥이",
+          "ratio": 0.00165027980887299,
+          "rank": 3,
+          "rankChange": 6
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0015333576090407145,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "리트 만점자 이진우",
+          "ratio": 0.0013156013415236277,
+          "rank": 5,
+          "rankChange": 13
+        },
+        {
+          "query": "리트",
+          "ratio": 0.001309256726028853,
+          "rank": 6,
+          "rankChange": 5
+        },
+        {
+          "query": "이진우 리트",
+          "ratio": 0.00113772551425941,
+          "rank": 7,
+          "rankChange": 8
+        },
+        {
+          "query": "리트 시험",
+          "ratio": 0.001064535842658974,
+          "rank": 8,
+          "rankChange": 5
+        },
+        {
+          "query": "리트 이진우",
+          "ratio": 0.0010266947431008537,
+          "rank": 9,
+          "rankChange": 18
+        },
+        {
+          "query": "스타벅스 키티",
+          "ratio": 0.0009380967195845364,
+          "rank": 10,
+          "rankChange": -4
+        },
+        {
+          "query": "세무냥이",
+          "ratio": 0.0008918716638368926,
+          "rank": 11,
+          "rankChange": -3
+        },
+        {
+          "query": "이진우 심정지 발견",
+          "ratio": 0.0008123373767416819,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.000769511222151953,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 리트 만점자 사망",
+          "ratio": 0.0006761547370145547,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "스타벅스 북커버",
+          "ratio": 0.0006344615494774643,
+          "rank": 15,
+          "rankChange": 21
+        },
+        {
+          "query": "이진우 심정지 사망",
+          "ratio": 0.0005784929770771308,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 사망",
+          "ratio": 0.0005472230864243129,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 부모",
+          "ratio": 0.000543824185266398,
+          "rank": 18,
+          "rankChange": null
+        },
+        {
+          "query": "리트만점자",
+          "ratio": 0.0005270562728873507,
+          "rank": 19,
+          "rankChange": 76
+        },
+        {
+          "query": "승리 만삭 아내 입국",
+          "ratio": 0.00048332374465551116,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    },
+    "f_07": {
+      "label": "40-44세 여자",
+      "queries": [
+        {
+          "query": "이진우",
+          "ratio": 0.008089033094932087,
+          "rank": 1,
+          "rankChange": 3
+        },
+        {
+          "query": "리트 만점자",
+          "ratio": 0.0038475877746009532,
+          "rank": 2,
+          "rankChange": 4
+        },
+        {
+          "query": "리트 시험",
+          "ratio": 0.0017667831089350665,
+          "rank": 3,
+          "rankChange": 6
+        },
+        {
+          "query": "이진우 심정지 발견",
+          "ratio": 0.0016757954262342073,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "리트",
+          "ratio": 0.0016400593168725886,
+          "rank": 5,
+          "rankChange": 10
+        },
+        {
+          "query": "리트 만점자 이진우",
+          "ratio": 0.0016306817562599652,
+          "rank": 6,
+          "rankChange": 24
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0014991424600991133,
+          "rank": 7,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 리트",
+          "ratio": 0.0014791201009532416,
+          "rank": 8,
+          "rankChange": 3
+        },
+        {
+          "query": "이진우 리트 만점자 사망",
+          "ratio": 0.00146011153214387,
+          "rank": 9,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이",
+          "ratio": 0.0014104358056553786,
+          "rank": 10,
+          "rankChange": 7
+        },
+        {
+          "query": "이진우 심정지 사망",
+          "ratio": 0.001397256531280881,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.0012505103800725316,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "승리 만삭 아내 입국",
+          "ratio": 0.0010703091477596881,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "리트 이진우",
+          "ratio": 0.0010097351751538236,
+          "rank": 14,
+          "rankChange": 30
+        },
+        {
+          "query": "이진우 사망 후폭풍",
+          "ratio": 0.0008946699719610938,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신 8개월 아내와 입국",
+          "ratio": 0.0007284083567751228,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 부모",
+          "ratio": 0.000715735977568875,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "스타벅스 북커버",
+          "ratio": 0.0007091463403816261,
+          "rank": 18,
+          "rankChange": 31
+        },
+        {
+          "query": "한예슬 임신설 후 근황",
+          "ratio": 0.00068734984814688,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 사망 의문",
+          "ratio": 0.0006820274488802559,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    },
+    "f_04": {
+      "label": "25-29세 여자",
+      "queries": [
+        {
+          "query": "이진우",
+          "ratio": 0.005239825978766273,
+          "rank": 1,
+          "rankChange": 6
+        },
+        {
+          "query": "리트냥이",
+          "ratio": 0.0026013430213544316,
+          "rank": 2,
+          "rankChange": 3
+        },
+        {
+          "query": "리트 만점자",
+          "ratio": 0.0024251862413043547,
+          "rank": 3,
+          "rankChange": 6
+        },
+        {
+          "query": "세무냥이",
+          "ratio": 0.0011539171800059218,
+          "rank": 4,
+          "rankChange": -2
+        },
+        {
+          "query": "스타벅스 헬로키티",
+          "ratio": 0.0011013022705912575,
+          "rank": 5,
+          "rankChange": -2
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.001051782355848044,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "스타벅스 키티",
+          "ratio": 0.0009805974784046748,
+          "rank": 7,
+          "rankChange": -3
+        },
+        {
+          "query": "리트 만점자 이진우",
+          "ratio": 0.0009328829772198076,
+          "rank": 8,
+          "rankChange": 20
+        },
+        {
+          "query": "리트",
+          "ratio": 0.000915860506526828,
+          "rank": 9,
+          "rankChange": 3
+        },
+        {
+          "query": "리트 시험",
+          "ratio": 0.0008949692924945348,
+          "rank": 10,
+          "rankChange": -4
+        },
+        {
+          "query": "이진우 리트",
+          "ratio": 0.0008640193457800263,
+          "rank": 11,
+          "rankChange": 9
+        },
+        {
+          "query": "리트 이진우",
+          "ratio": 0.0008364223099595896,
+          "rank": 12,
+          "rankChange": 26
+        },
+        {
+          "query": "이진우 사망",
+          "ratio": 0.0007172650151087323,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이 자살",
+          "ratio": 0.0007061746175360334,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이 사망",
+          "ratio": 0.0005692211033243338,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 심정지",
+          "ratio": 0.0005122216181251141,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이 심정지",
+          "ratio": 0.0005109320370120096,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "천호동 이너스모텔",
+          "ratio": 0.00037449435524555173,
+          "rank": 18,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 심정지 발견",
+          "ratio": 0.00035644021966208845,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "수능 재난문자",
+          "ratio": 0.00035257147632277493,
+          "rank": 20,
+          "rankChange": -10
+        }
+      ]
+    },
+    "f_08": {
+      "label": "45-49세 여자",
+      "queries": [
+        {
+          "query": "이진우",
+          "ratio": 0.009031214900994924,
+          "rank": 1,
+          "rankChange": 3
+        },
+        {
+          "query": "리트 만점자",
+          "ratio": 0.004335951510734443,
+          "rank": 2,
+          "rankChange": 5
+        },
+        {
+          "query": "리트 시험",
+          "ratio": 0.0021705240665695334,
+          "rank": 3,
+          "rankChange": 6
+        },
+        {
+          "query": "이진우 심정지 발견",
+          "ratio": 0.002127521315030513,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 리트",
+          "ratio": 0.0017650240465015828,
+          "rank": 5,
+          "rankChange": 9
+        },
+        {
+          "query": "이진우 심정지 사망",
+          "ratio": 0.0017427263234813498,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "리트 만점자 이진우",
+          "ratio": 0.0017146949002559142,
+          "rank": 7,
+          "rankChange": 29
+        },
+        {
+          "query": "리트",
+          "ratio": 0.0016433421865911686,
+          "rank": 8,
+          "rankChange": 21
+        },
+        {
+          "query": "이진우 리트 만점자 사망",
+          "ratio": 0.0014697384859336407,
+          "rank": 9,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.0012190483714061644,
+          "rank": 10,
+          "rankChange": null
+        },
+        {
+          "query": "승리 만삭 아내 입국",
+          "ratio": 0.001207899509896048,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "리트 이진우",
+          "ratio": 0.0011747714642659877,
+          "rank": 12,
+          "rankChange": 32
+        },
+        {
+          "query": "리트냥이",
+          "ratio": 0.001057867687859909,
+          "rank": 13,
+          "rankChange": 29
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.001002760458109905,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 사망 후폭풍",
+          "ratio": 0.0010014863025087487,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 사망 의문",
+          "ratio": 0.0008970055432139429,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 부모",
+          "ratio": 0.0007896579338165356,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "수능",
+          "ratio": 0.0007447439488757807,
+          "rank": 18,
+          "rankChange": 43
+        },
+        {
+          "query": "한예슬 임신설 후 근황",
+          "ratio": 0.0007428327154740465,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신 8개월 아내와 입국",
+          "ratio": 0.0006584199068974502,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    },
+    "m_07": {
+      "label": "40-44세 남자",
+      "queries": [
+        {
+          "query": "이진우",
+          "ratio": 0.008436024303529613,
+          "rank": 1,
+          "rankChange": 0
+        },
+        {
+          "query": "리트 만점자",
+          "ratio": 0.0031755432118934813,
+          "rank": 2,
+          "rankChange": 5
+        },
+        {
+          "query": "리트냥이",
+          "ratio": 0.001956087940812659,
+          "rank": 3,
+          "rankChange": 3
+        },
+        {
+          "query": "리트 시험",
+          "ratio": 0.0018573840253304393,
+          "rank": 4,
+          "rankChange": 0
+        },
+        {
+          "query": "리트",
+          "ratio": 0.0016356648851339262,
+          "rank": 5,
+          "rankChange": 9
+        },
+        {
+          "query": "이진우 심정지 발견",
+          "ratio": 0.0011640254860316942,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 리트",
+          "ratio": 0.0010906053321508313,
+          "rank": 7,
+          "rankChange": 8
+        },
+        {
+          "query": "이진우 심정지 사망",
+          "ratio": 0.0008693724181389595,
+          "rank": 8,
+          "rankChange": null
+        },
+        {
+          "query": "리트 만점자 이진우",
+          "ratio": 0.0008601341206307715,
+          "rank": 9,
+          "rankChange": 26
+        },
+        {
+          "query": "리트 이진우",
+          "ratio": 0.0007794205739802864,
+          "rank": 10,
+          "rankChange": 15
+        },
+        {
+          "query": "이진우 사망",
+          "ratio": 0.0007376051221011195,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 리트 만점자 사망",
+          "ratio": 0.0006957896702219525,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.0006680747776973884,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0006379287542496168,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "세무냥이",
+          "ratio": 0.0005615912432609051,
+          "rank": 15,
+          "rankChange": 5
+        },
+        {
+          "query": "수능 주식",
+          "ratio": 0.000541169743505963,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "승리 만삭 아내 입국",
+          "ratio": 0.0004760154347640053,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "미트냥이",
+          "ratio": 0.00045996997067083653,
+          "rank": 18,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 사망 후폭풍",
+          "ratio": 0.0004380897923619701,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "gta6",
+          "ratio": 0.00043274130433091387,
+          "rank": 20,
+          "rankChange": 4
+        }
+      ]
+    },
+    "f_09": {
+      "label": "50-54세 여자",
+      "queries": [
+        {
+          "query": "이진우",
+          "ratio": 0.009053918382726695,
+          "rank": 1,
+          "rankChange": 3
+        },
+        {
+          "query": "리트 만점자",
+          "ratio": 0.004112474742749051,
+          "rank": 2,
+          "rankChange": 9
+        },
+        {
+          "query": "리트 시험",
+          "ratio": 0.0023468063960589837,
+          "rank": 3,
+          "rankChange": 7
+        },
+        {
+          "query": "이진우 심정지 발견",
+          "ratio": 0.0020236147393603433,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 리트",
+          "ratio": 0.0018728931216824174,
+          "rank": 5,
+          "rankChange": 4
+        },
+        {
+          "query": "이진우 심정지 사망",
+          "ratio": 0.0017054808550670028,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "리트 만점자 이진우",
+          "ratio": 0.0016422587000007587,
+          "rank": 7,
+          "rankChange": 32
+        },
+        {
+          "query": "리트",
+          "ratio": 0.0014713059927016344,
+          "rank": 8,
+          "rankChange": 30
+        },
+        {
+          "query": "이진우 리트 만점자 사망",
+          "ratio": 0.0013291825881127175,
+          "rank": 9,
+          "rankChange": null
+        },
+        {
+          "query": "리트 이진우",
+          "ratio": 0.0012224635903608973,
+          "rank": 10,
+          "rankChange": 48
+        },
+        {
+          "query": "이진우 사망 후폭풍",
+          "ratio": 0.0009635056432095612,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "승리 만삭 아내 입국",
+          "ratio": 0.0009377110039425336,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.0009311358998156442,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 사망 의문",
+          "ratio": 0.000889662166092188,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "수능 난이도",
+          "ratio": 0.0008097493620884554,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 부모",
+          "ratio": 0.0007991280400373264,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "27 수능 난이도",
+          "ratio": 0.0007880009407456674,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이",
+          "ratio": 0.0007743449552513586,
+          "rank": 18,
+          "rankChange": 56
+        },
+        {
+          "query": "이진우 서울대 치대",
+          "ratio": 0.0007439983208195614,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0006913974878044463,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    },
+    "f_03": {
+      "label": "19-24세 여자",
+      "queries": [
+        {
+          "query": "이진우",
+          "ratio": 0.007174953922081351,
+          "rank": 1,
+          "rankChange": 14
+        },
+        {
+          "query": "리트냥이",
+          "ratio": 0.003631396960634479,
+          "rank": 2,
+          "rankChange": 5
+        },
+        {
+          "query": "리트 만점자",
+          "ratio": 0.0028733326901888307,
+          "rank": 3,
+          "rankChange": 15
+        },
+        {
+          "query": "이진우 사망",
+          "ratio": 0.001303383109332873,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "세무냥이",
+          "ratio": 0.0011708614920613967,
+          "rank": 5,
+          "rankChange": -2
+        },
+        {
+          "query": "이진우 심정지",
+          "ratio": 0.001160706578860517,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이 심정지",
+          "ratio": 0.0010652503947722507,
+          "rank": 7,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이 자살",
+          "ratio": 0.000992642765385963,
+          "rank": 8,
+          "rankChange": null
+        },
+        {
+          "query": "리트 시험",
+          "ratio": 0.0009804568695449076,
+          "rank": 9,
+          "rankChange": 5
+        },
+        {
+          "query": "2026 수능 등급컷",
+          "ratio": 0.0009672554823837643,
+          "rank": 10,
+          "rankChange": 82
+        },
+        {
+          "query": "이진우 리트",
+          "ratio": 0.0009621780257833246,
+          "rank": 11,
+          "rankChange": 51
+        },
+        {
+          "query": "리트",
+          "ratio": 0.0009068337488385318,
+          "rank": 12,
+          "rankChange": 18
+        },
+        {
+          "query": "리트냥이 사망",
+          "ratio": 0.0008875394137568609,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0008814464658363333,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "스타벅스 헬로키티",
+          "ratio": 0.0007682191836465278,
+          "rank": 15,
+          "rankChange": -5
+        },
+        {
+          "query": "리트 만점자 이진우",
+          "ratio": 0.0007164291263220428,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "천호동 이너스모텔",
+          "ratio": 0.0007057664674611193,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "수능",
+          "ratio": 0.0006829179127591407,
+          "rank": 18,
+          "rankChange": -13
+        },
+        {
+          "query": "리트 이진우",
+          "ratio": 0.0006488989535361946,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "수능 재난문자",
+          "ratio": 0.0006296046184545238,
+          "rank": 20,
+          "rankChange": -9
+        }
+      ]
+    },
+    "m_06": {
+      "label": "35-39세 남자",
+      "queries": [
+        {
+          "query": "이진우",
+          "ratio": 0.009846274370232189,
+          "rank": 1,
+          "rankChange": 0
+        },
+        {
+          "query": "리트냥이",
+          "ratio": 0.00343635231202079,
+          "rank": 2,
+          "rankChange": 0
+        },
+        {
+          "query": "리트 만점자",
+          "ratio": 0.003181694060326392,
+          "rank": 3,
+          "rankChange": 0
+        },
+        {
+          "query": "리트",
+          "ratio": 0.001799994068201366,
+          "rank": 4,
+          "rankChange": 3
+        },
+        {
+          "query": "리트 시험",
+          "ratio": 0.0015284608721175806,
+          "rank": 5,
+          "rankChange": 0
+        },
+        {
+          "query": "이진우 사망",
+          "ratio": 0.0011464734945759837,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "리트 이진우",
+          "ratio": 0.0010805078028720133,
+          "rank": 7,
+          "rankChange": 11
+        },
+        {
+          "query": "이진우 리트",
+          "ratio": 0.0010411329326301083,
+          "rank": 8,
+          "rankChange": 1
+        },
+        {
+          "query": "세무냥이",
+          "ratio": 0.0009848831179988158,
+          "rank": 9,
+          "rankChange": -3
+        },
+        {
+          "query": "리트 만점자 이진우",
+          "ratio": 0.0009685195355606215,
+          "rank": 10,
+          "rankChange": 13
+        },
+        {
+          "query": "리트냥이 자살",
+          "ratio": 0.0008509062867861004,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0007910769384964527,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 심정지 발견",
+          "ratio": 0.0007762474419118391,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "수능 주식",
+          "ratio": 0.000643293334601511,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 심정지 사망",
+          "ratio": 0.0006044298263107997,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 심정지",
+          "ratio": 0.000599316206798864,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "리트냥이 사망",
+          "ratio": 0.0005875548819214119,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "이진우 자살",
+          "ratio": 0.0005875548819214119,
+          "rank": 18,
+          "rankChange": null
+        },
+        {
+          "query": "리트만점자",
+          "ratio": 0.000581418538507089,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "미트냥이",
+          "ratio": 0.000549202735581894,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    }
+  },
+  "main_inflow_referrer_domains": [
+    {
+      "referrerDomain": "네이버 메인_모바일_홈판",
+      "rank": 1,
+      "ratio": 0.7842950836967634
+    },
+    {
+      "referrerDomain": "네이버 메인_PC",
+      "rank": 2,
+      "ratio": 0.07032898441234492
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일",
+      "rank": 3,
+      "ratio": 0.032219460203341085
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일_스포츠판",
+      "rank": 4,
+      "ratio": 0.024639496116041666
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일_엔터판",
+      "rank": 5,
+      "ratio": 0.017631151421042834
+    }
+  ],
+  "main_inflow_contents": [
+    {
+      "title": "빠니보틀 유튜브 수익 고백, 구독자 261만 1년 조회수 1억 광고 수익 얼마?(여행유튜버)",
+      "url": "http://blog.naver.com/every215/224474685683"
+    },
+    {
+      "title": "100일의 거짓말 류관실에 유관순이? 사토가 함부로 못 대하는 이유(tvN 토일드라마 추천)",
+      "url": "http://blog.naver.com/ddo-play/224482123600"
+    },
+    {
+      "title": "얼굴은 리즈인데 비율은 또 폭망? 요즘 핫한 라스타의 아쉬운 패션",
+      "url": "http://blog.naver.com/jinseo-00/224481930584"
+    },
+    {
+      "title": "롯데 자이언츠, LG 외야수 홍창기와 4년 50억원 FA 계약할까?",
+      "url": "http://blog.naver.com/gaoblade/224481975649"
+    },
+    {
+      "title": "강동원♥김고은, 결국 결혼 발표 …두 사람이 부부가 된다는 소식에 다들 깜짝",
+      "url": "http://blog.naver.com/fandom15/224481127178"
+    },
+    {
+      "title": "'이걸 내보내? 제작진들 너무해...' 계약결혼 국화 정민현, 휴지 장면 해명",
+      "url": "http://blog.naver.com/above_cloud/224480164179"
+    },
+    {
+      "title": "\"땅 치고 통곡할 일\" 농지 전수조사 후 당진 밭 2억 9만원→3,690만원",
+      "url": "http://blog.naver.com/cxrr0202/224477808733"
+    },
+    {
+      "title": "리트 최초 만점자 이진우 커뮤니티 글 전부 삭제",
+      "url": "http://blog.naver.com/psyche-_/224478954052"
+    },
+    {
+      "title": "최태원 연인 김희영과 딸이 선택한 겨울 명품 니트 패션",
+      "url": "http://blog.naver.com/xoouu/224481893256"
+    },
+    {
+      "title": "김장에 50만원 보탰는데, 시어머니는 김치 10통을 동서네로 보내셨습니다",
+      "url": "http://blog.naver.com/mining_health/224480509274"
+    },
+    {
+      "title": "실제 연인 둘 다 캐스팅해 놓고.. 각자 딴 사람과 연애시켜 14.6% 찍은 드라마",
+      "url": "http://blog.naver.com/myu_chae/224478810243"
+    },
+    {
+      "title": "\"효과 좋네?\" 98kg였던 카더가든 뼈말라되어 가는 9개월 다이어트 근황",
+      "url": "http://blog.naver.com/bbekimha/224479103403"
+    },
+    {
+      "title": "로고 하나 없는데 이 분위기? 최태원 옆 그녀 김희영 겨울 코트 패션",
+      "url": "http://blog.naver.com/pmrjja9/224482379247"
+    },
+    {
+      "title": "머리부터 발끝까지 중티 제대로 난다고 난리난 장원영 홍콩 디즈니 행사 패션",
+      "url": "http://blog.naver.com/a_ololo/224481867636"
+    },
+    {
+      "title": "65세도 아니고 68세..? 국민연금수령나이 또 늦추자는 말 나온 이유",
+      "url": "http://blog.naver.com/chu0618/224478254680"
+    },
+    {
+      "title": "결혼식도 아닌데... 진짜 웨딩드레스 입고 나타난 티파니",
+      "url": "http://blog.naver.com/orotday/224480932245"
+    },
+    {
+      "title": "바싹 마른게 더 이상 안 예쁜 이유..",
+      "url": "http://blog.naver.com/borareview/224482712788"
+    },
+    {
+      "title": "이게 44세라고..? 김고은도 흰 드레스 입은 날 안 밀린 여배우",
+      "url": "http://blog.naver.com/eotjdxkq12/224479347915"
+    },
+    {
+      "title": "이규한 솔비 4월 비공개 결혼 올린다더니... 전 시즌 통틀어 처음 찍게 된 장면",
+      "url": "http://blog.naver.com/qkrwlsn102109/224475171838"
+    },
+    {
+      "title": "30억 걸고 경호원까지 붙은 김성령 칸 드레스 ㄷㄷ",
+      "url": "http://blog.naver.com/adorable_468/224477288873"
+    }
+  ],
+  "category_comparison": [
+    {
+      "group": "취미·여가·여행",
+      "category": "맛집",
+      "cv_index": 100,
+      "duration_ms": 128129
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "패션·미용",
+      "cv_index": 86,
+      "duration_ms": 108553
+    },
+    {
+      "group": "지식·동향",
+      "category": "비즈니스·경제",
+      "cv_index": 75,
+      "duration_ms": 189855
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "상품리뷰",
+      "cv_index": 54,
+      "duration_ms": 128383
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "일상·생각",
+      "cv_index": 53,
+      "duration_ms": 155299
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "세계여행",
+      "cv_index": 43,
+      "duration_ms": 190871
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "국내여행",
+      "cv_index": 43,
+      "duration_ms": 152152
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "육아·결혼",
+      "cv_index": 38,
+      "duration_ms": 151944
+    },
+    {
+      "group": "지식·동향",
+      "category": "교육·학문",
+      "cv_index": 37,
+      "duration_ms": 190069
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "스타·연예인",
+      "cv_index": 34,
+      "duration_ms": 143934
+    },
+    {
+      "group": "지식·동향",
+      "category": "건강·의학",
+      "cv_index": 33,
+      "duration_ms": 176138
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "인테리어·DIY",
+      "cv_index": 29,
+      "duration_ms": 145893
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "스포츠",
+      "cv_index": 29,
+      "duration_ms": 139439
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "요리·레시피",
+      "cv_index": 23,
+      "duration_ms": 214116
+    },
+    {
+      "group": "지식·동향",
+      "category": "IT·컴퓨터",
+      "cv_index": 23,
+      "duration_ms": 229831
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "자동차",
+      "cv_index": 22,
+      "duration_ms": 147079
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "드라마",
+      "cv_index": 16,
+      "duration_ms": 161099
+    },
+    {
+      "group": "지식·동향",
+      "category": "사회·정치",
+      "cv_index": 13,
+      "duration_ms": 187643
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "방송",
+      "cv_index": 13,
+      "duration_ms": 153050
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "취미",
+      "cv_index": 12,
+      "duration_ms": 153171
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "게임",
+      "cv_index": 11,
+      "duration_ms": 321236
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "문학·책",
+      "cv_index": 11,
+      "duration_ms": 173114
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "영화",
+      "cv_index": 5,
+      "duration_ms": 166045
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "반려동물",
+      "cv_index": 5,
+      "duration_ms": 139135
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "만화·애니",
+      "cv_index": 5,
+      "duration_ms": 152574
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "공연·전시",
+      "cv_index": 4,
+      "duration_ms": 156271
+    },
+    {
+      "group": "지식·동향",
+      "category": "어학·외국어",
+      "cv_index": 4,
+      "duration_ms": 221834
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "음악",
+      "cv_index": 4,
+      "duration_ms": 211963
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "좋은글·이미지",
+      "cv_index": 4,
+      "duration_ms": 158046
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "미술·디자인",
+      "cv_index": 3,
+      "duration_ms": 198313
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "원예·재배",
+      "cv_index": 2,
+      "duration_ms": 160832
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "사진",
+      "cv_index": 2,
+      "duration_ms": 130438
+    }
+  ],
+  "interest_category_timeseries": {
+    "요리·레시피": [
+      {
+        "date": "2026-11-05",
+        "metricValue": 94
+      },
+      {
+        "date": "2026-11-06",
+        "metricValue": 88
+      },
+      {
+        "date": "2026-11-07",
+        "metricValue": 90
+      },
+      {
+        "date": "2026-11-08",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-09",
+        "metricValue": 99
+      },
+      {
+        "date": "2026-11-10",
+        "metricValue": 97
+      },
+      {
+        "date": "2026-11-11",
+        "metricValue": 93
+      },
+      {
+        "date": "2026-11-12",
+        "metricValue": 93
+      },
+      {
+        "date": "2026-11-13",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-14",
+        "metricValue": 98
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 99
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 98
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 91
+      }
+    ],
+    "IT·컴퓨터": [
+      {
+        "date": "2026-11-05",
+        "metricValue": 93
+      },
+      {
+        "date": "2026-11-06",
+        "metricValue": 90
+      },
+      {
+        "date": "2026-11-07",
+        "metricValue": 82
+      },
+      {
+        "date": "2026-11-08",
+        "metricValue": 83
+      },
+      {
+        "date": "2026-11-09",
+        "metricValue": 97
+      },
+      {
+        "date": "2026-11-10",
+        "metricValue": 95
+      },
+      {
+        "date": "2026-11-11",
+        "metricValue": 96
+      },
+      {
+        "date": "2026-11-12",
+        "metricValue": 95
+      },
+      {
+        "date": "2026-11-13",
+        "metricValue": 96
+      },
+      {
+        "date": "2026-11-14",
+        "metricValue": 84
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 83
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 97
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 96
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 94
+      }
+    ],
+    "패션·미용": [
+      {
+        "date": "2026-11-05",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-06",
+        "metricValue": 93
+      },
+      {
+        "date": "2026-11-07",
+        "metricValue": 94
+      },
+      {
+        "date": "2026-11-08",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-09",
+        "metricValue": 99
+      },
+      {
+        "date": "2026-11-10",
+        "metricValue": 94
+      },
+      {
+        "date": "2026-11-11",
+        "metricValue": 93
+      },
+      {
+        "date": "2026-11-12",
+        "metricValue": 95
+      },
+      {
+        "date": "2026-11-13",
+        "metricValue": 97
+      },
+      {
+        "date": "2026-11-14",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 99
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 96
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 90
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 94
+      }
+    ],
+    "비즈니스·경제": [
+      {
+        "date": "2026-11-05",
+        "metricValue": 82
+      },
+      {
+        "date": "2026-11-06",
+        "metricValue": 78
+      },
+      {
+        "date": "2026-11-07",
+        "metricValue": 62
+      },
+      {
+        "date": "2026-11-08",
+        "metricValue": 67
+      },
+      {
+        "date": "2026-11-09",
+        "metricValue": 88
+      },
+      {
+        "date": "2026-11-10",
+        "metricValue": 84
+      },
+      {
+        "date": "2026-11-11",
+        "metricValue": 82
+      },
+      {
+        "date": "2026-11-12",
+        "metricValue": 87
+      },
+      {
+        "date": "2026-11-13",
+        "metricValue": 86
+      },
+      {
+        "date": "2026-11-14",
+        "metricValue": 74
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 78
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 95
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 88
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 86
+      }
+    ],
+    "영화": [
+      {
+        "date": "2026-11-05",
+        "metricValue": 67
+      },
+      {
+        "date": "2026-11-06",
+        "metricValue": 71
+      },
+      {
+        "date": "2026-11-07",
+        "metricValue": 90
+      },
+      {
+        "date": "2026-11-08",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-09",
+        "metricValue": 86
+      },
+      {
+        "date": "2026-11-10",
+        "metricValue": 76
+      },
+      {
+        "date": "2026-11-11",
+        "metricValue": 74
+      },
+      {
+        "date": "2026-11-12",
+        "metricValue": 75
+      },
+      {
+        "date": "2026-11-13",
+        "metricValue": 77
+      },
+      {
+        "date": "2026-11-14",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 86
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 68
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 66
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 70
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 67
+      }
+    ],
+    "게임": [
+      {
+        "date": "2026-11-05",
+        "metricValue": 70
+      },
+      {
+        "date": "2026-11-06",
+        "metricValue": 71
+      },
+      {
+        "date": "2026-11-07",
+        "metricValue": 81
+      },
+      {
+        "date": "2026-11-08",
+        "metricValue": 88
+      },
+      {
+        "date": "2026-11-09",
+        "metricValue": 77
+      },
+      {
+        "date": "2026-11-10",
+        "metricValue": 72
+      },
+      {
+        "date": "2026-11-11",
+        "metricValue": 71
+      },
+      {
+        "date": "2026-11-12",
+        "metricValue": 71
+      },
+      {
+        "date": "2026-11-13",
+        "metricValue": 74
+      },
+      {
+        "date": "2026-11-14",
+        "metricValue": 93
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 80
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 75
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 75
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 76
+      }
+    ],
+    "국내여행": [
+      {
+        "date": "2026-11-05",
+        "metricValue": 83
+      },
+      {
+        "date": "2026-11-06",
+        "metricValue": 90
+      },
+      {
+        "date": "2026-11-07",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-08",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-09",
+        "metricValue": 83
+      },
+      {
+        "date": "2026-11-10",
+        "metricValue": 80
+      },
+      {
+        "date": "2026-11-11",
+        "metricValue": 77
+      },
+      {
+        "date": "2026-11-12",
+        "metricValue": 80
+      },
+      {
+        "date": "2026-11-13",
+        "metricValue": 84
+      },
+      {
+        "date": "2026-11-14",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 82
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 77
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 75
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 72
+      }
+    ],
+    "세계여행": [
+      {
+        "date": "2026-11-05",
+        "metricValue": 88
+      },
+      {
+        "date": "2026-11-06",
+        "metricValue": 83
+      },
+      {
+        "date": "2026-11-07",
+        "metricValue": 80
+      },
+      {
+        "date": "2026-11-08",
+        "metricValue": 94
+      },
+      {
+        "date": "2026-11-09",
+        "metricValue": 94
+      },
+      {
+        "date": "2026-11-10",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-11",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-12",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-13",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-14",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 96
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 95
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 87
+      }
+    ]
+  }
+}

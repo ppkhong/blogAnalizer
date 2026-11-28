@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post45",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 9,
+  "history_sheet_no": 93,
+  "keyword": "이케아 설명서 글자 없는 이유",
+  "title": "전 세계에 팔리는 이케아 조립 설명서에 '글자'가 단 한 줄도 없는 이유",
+  "main_title": "전 세계에 팔리는 이케아 조립 설명서에 '글자'가 단 한 줄도 없는 이유",
+  "sub_title": "\"번역비를 0원으로 만든 비결?\" — 글자 대신 만화 캐릭터만으로 전 세계 가구를 조립하게 만든 원리",
+  "hero_headline": "\"번역비를 0원으로 만든 비결?\"",
+  "hero_sub": "글자 대신 만화 캐릭터만으로 전 세계 가구를 조립하게 만든 원리",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-09",
+  "chars_no_space": 1446,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_이케아설명서글자없는이유.png",
+      "subhead": "1956년 평면 포장 혁신과 함께 탄생한 무언어 매뉴얼"
+    },
+    {
+      "file": "02_인포_소제목2_일반번역매뉴얼vs이케아픽토그램설명서비교.png",
+      "subhead": "언어 장벽을 뛰어넘는 픽토그램과 '조립맨'의 시각 심리학"
+    },
+    {
+      "file": "03_인포_소제목3_이케아설명서3대혁신효과.png",
+      "subhead": "불편함을 애착으로 바꾸는 소비자 심리학 '이케아 효과'"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post10",
+      "title": "모든 아이폰 광고 속 시계가 항상 '9시 41분'에 멈춰 있는 이유",
+      "url": "https://blog.naver.com/lifenknow/224459988596"
+    },
+    {
+      "post_no": "post16",
+      "title": "아디다스 3줄 로고는 원래 위스키 2병 주고 산 남의 상표였다",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    },
+    {
+      "post_no": "post22",
+      "title": "게임 제국 닌텐도가 원래 교토에서 '화투'를 만들던 가게였다고?",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    }
+  ],
+  "tags": [
+    "#이케아설명서",
+    "#이케아조립설명서",
+    "#이케아효과",
+    "#플랫팩가구",
+    "#유니버설디자인",
+    "#픽토그램",
+    "#브랜드비화",
+    "#디자인상식",
+    "#역사어원상식",
+    "#지식교양"
+  ],
+  "refs": "IKEA Museum Official History (Gillis Lundgren & Flat-pack 1956) / Norton, Mochon & Ariely (2012, Journal of Consumer Psychology 'The IKEA Effect') / FunFact Wiki"
+}

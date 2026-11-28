@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post52",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 18,
+  "history_sheet_no": 100,
+  "keyword": "최초로 사람이 찍힌 사진 1838 다게르",
+  "title": "1838년 파리 거리를 찍은 사진에서 수백 명이 증발하고 단 한 사람만 찍힌 이유",
+  "main_title": "1838년 파리 거리를 찍은 사진에서 수백 명이 증발하고 단 한 사람만 찍힌 이유",
+  "sub_title": "\"인류 최초로 사진에 찍힌 사람은 누구일까?\" — 10분간의 장노출이 만든 광학과 화학의 마법",
+  "hero_headline": "\"수백 명 중 딱 한 명만 찍혔다?\"",
+  "hero_sub": "1838년 파리 거리 10분 장노출 사진에 남은 인류 최초의 인물",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-16",
+  "chars_no_space": 1419,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_1838파리탕플대로사진핵심수치.png",
+      "subhead": "출근길 파리 한복판이 유령 도시처럼 텅 비어 찍힌 이유"
+    },
+    {
+      "file": "02_인포_소제목2_움직이는행인vs구두닦는남자비교.png",
+      "subhead": "우연히 10분 동안 멈춰 서 있다가 인류 최초의 피사체가 된 남자"
+    },
+    {
+      "file": "03_인포_소제목3_다게레오타이프은판사진원리3단계.png",
+      "subhead": "거울처럼 좌우가 뒤집힌 은판 사진술 '다게레오타이프'의 과학"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    },
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    }
+  ],
+  "tags": [
+    "#최초의인물사진",
+    "#루이다게르",
+    "#다게레오타이프",
+    "#파리탕플대로",
+    "#장노출사진",
+    "#사진의역사",
+    "#광학원리",
+    "#은판사진",
+    "#역사어원상식",
+    "#지식교양"
+  ],
+  "refs": "Bayerisches Nationalmuseum (Munich) 'Boulevard du Temple (1838)' by Louis Daguerre / Mental Floss / Smithsonian Magazine"
+}

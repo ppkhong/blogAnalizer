@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post15",
+  "topic": "지식교양",
+  "category": "우주/지구/자연",
+  "topic_sheet_id": 11,
+  "history_sheet_no": 63,
+  "keyword": "투명한 피 남극빙어",
+  "title": "피가 물처럼 투명한 유일한 척추동물, 남극빙어는 어떻게 숨 쉴까?",
+  "main_title": "피가 물처럼 투명한 유일한 척추동물, 남극빙어는 어떻게 숨 쉴까?",
+  "sub_title": "\"피가 물처럼 투명하다고?\" — 적혈구 없이 영하 1.9도 남극 바다를 사는 물고기",
+  "hero_headline": "\"피가 물처럼 투명하다고?\"",
+  "hero_sub": "적혈구 없이 영하 1.9도 남극 바다를 사는 물고기",
+  "url": "https://blog.naver.com/lifenknow/224460007055",
+  "status": "발행완료",
+  "date": "2026-10-30",
+  "chars_no_space": 1311,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_투명한피남극빙어.png",
+      "subhead": "척추동물 중 유일하게 적혈구와 헤모글로빈이 없는 물고기"
+    },
+    {
+      "file": "02_인포_소제목2_일반어류vs남극빙어비교.png",
+      "subhead": "영하 1.9도에서 끈적이는 적혈구를 버린 역발상 진화"
+    },
+    {
+      "file": "03_인포_소제목3_남극빙어의학가치.png",
+      "subhead": "일반 물고기보다 4배 큰 심장과 부동액 단백질의 비밀"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    },
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    }
+  ],
+  "tags": [
+    "#남극빙어",
+    "#투명한피",
+    "#자연의신비",
+    "#진화생물학",
+    "#해양생물",
+    "#극지연구소",
+    "#부동액단백질",
+    "#동물상식",
+    "#과학상식",
+    "#오늘의지식"
+  ],
+  "refs": "Kim et al., Nature Ecology & Evolution (2019, Antarctic blackfin icefish genome reveals adaptations to extreme environments) / IFLScience"
+}

@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post29",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 2,
+  "history_sheet_no": 77,
+  "keyword": "애플 커맨드 키 기호 유래",
+  "title": "맥북 커맨드 키(⌘) 기호가 스웨덴 캠핑장 표지판에서 탄생한 비화",
+  "main_title": "맥북 커맨드 키(⌘) 기호가 스웨덴 캠핑장 표지판에서 탄생한 비화",
+  "sub_title": "\"스웨덴 도로 표지판이었다?\" — 스티브 잡스의 불호령이 탄생시킨 맥북 커맨드 키(⌘) 유래",
+  "hero_headline": "\"스웨덴 도로 표지판이었다?\"",
+  "hero_sub": "스티브 잡스의 불호령이 탄생시킨 맥북 커맨드 키(⌘) 유래",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-01",
+  "chars_no_space": 1369,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_애플커맨드키유래.png",
+      "subhead": "화면에 사과가 너무 많다며 화를 낸 스티브 잡스"
+    },
+    {
+      "file": "02_인포_소제목2_사과로고vs커맨드기호비교.png",
+      "subhead": "스웨덴 캠핑장 명소 표지판에서 찾은 천재적 해법"
+    },
+    {
+      "file": "03_인포_소제목3_일상속IT기호유래.png",
+      "subhead": "블루투스와 전원 버튼까지, IT 기호 속에 숨은 북유럽과 역사"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    },
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    },
+    {
+      "post_no": "post24",
+      "title": "강아지를 쓰다듬는 것만으로 다가올 스트레스까지 예방된다는 뇌과학 연구",
+      "url": "https://blog.naver.com/lifenknow/224460095106"
+    }
+  ],
+  "tags": [
+    "#애플커맨드키",
+    "#맥북단축키",
+    "#커맨드키유래",
+    "#스티브잡스",
+    "#수잔케어",
+    "#스웨덴표지판",
+    "#블루투스로고유래",
+    "#역사상식",
+    "#IT상식",
+    "#지식교양"
+  ],
+  "refs": "Folklore.org 'Swedish Campground' by Andy Hertzfeld / Mental Floss / Unicode Standard U+2318"
+}

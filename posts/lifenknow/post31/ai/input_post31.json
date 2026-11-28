@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post31",
+  "topic": "지식교양",
+  "category": "오해와 진실 (팩트체크)",
+  "topic_sheet_id": 28,
+  "history_sheet_no": 79,
+  "keyword": "딸기 과일 채소 가짜열매 진실",
+  "title": "우리가 먹는 딸기의 빨간 살은 열매가 아니라 부풀어 오른 꽃받침이었다",
+  "main_title": "우리가 먹는 딸기의 빨간 살은 열매가 아니라 부풀어 오른 꽃받침이었다",
+  "sub_title": "\"빨간 살은 열매가 아니다?\" — 겉에 박힌 씨앗이 진짜 열매인 딸기의 식물학적 반전",
+  "hero_headline": "\"빨간 살은 열매가 아니다?\"",
+  "hero_sub": "겉에 박힌 씨앗이 진짜 열매인 딸기의 식물학적 반전",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-01",
+  "chars_no_space": 1365,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_딸기가짜열매진실.png",
+      "subhead": "달콤한 빨간 과육은 열매가 아니라 부풀어 오른 꽃받침(화탁)"
+    },
+    {
+      "file": "02_인포_소제목2_진짜열매vs가짜열매비교.png",
+      "subhead": "겉에 박힌 200개의 깨알이 씨앗이 아니라 진짜 열매인 이유"
+    },
+    {
+      "file": "03_인포_소제목3_과일채소구분기준.png",
+      "subhead": "딸기·수박·토마토는 과일일까 채소일까? 명쾌한 구분 공식"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post24",
+      "title": "강아지를 쓰다듬는 것만으로 다가올 스트레스까지 예방된다는 뇌과학 연구",
+      "url": "https://blog.naver.com/lifenknow/224460095106"
+    },
+    {
+      "post_no": "post25",
+      "title": "5천만 개가 팔릴 때까지 아무도 몰랐던 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "url": "https://blog.naver.com/lifenknow/224460097354"
+    },
+    {
+      "post_no": "post01",
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "url": "https://blog.naver.com/lifenknow/224451824363"
+    }
+  ],
+  "tags": [
+    "#딸기과일채소",
+    "#딸기씨앗비밀",
+    "#가짜열매위과",
+    "#과채류구분법",
+    "#오해와진실",
+    "#식물학상식",
+    "#딸기맛있게먹는법",
+    "#팩트체크",
+    "#KISTI과학향기",
+    "#지식교양"
+  ],
+  "refs": "KISTI 과학향기 / 국립원예특작과학원 '과수와 과채류의 분류' / Botanical Society of America"
+}

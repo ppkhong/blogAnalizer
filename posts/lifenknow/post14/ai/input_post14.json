@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post14",
+  "topic": "지식교양",
+  "category": "인체/뇌과학/심리",
+  "topic_sheet_id": 57,
+  "history_sheet_no": 62,
+  "keyword": "AI 가짜 얼굴 신뢰도 이유",
+  "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+  "main_title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+  "sub_title": "\"진짜 사람보다 더 믿음직?\" — AI가 만든 가상 얼굴에 뇌가 속아 넘어가는 이유",
+  "hero_headline": "\"진짜 사람보다 더 믿음직?\"",
+  "hero_sub": "AI가 만든 가상 얼굴에 뇌가 속아 넘어가는 이유",
+  "url": "https://blog.naver.com/lifenknow/224460001188",
+  "status": "발행완료",
+  "date": "2026-10-30",
+  "chars_no_space": 1392,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_AI얼굴신뢰도원리.png",
+      "subhead": "진짜 사람보다 가짜 얼굴을 더 신뢰한 블라인드 실험 결과"
+    },
+    {
+      "file": "02_인포_소제목2_실제얼굴vsAI얼굴비교.png",
+      "subhead": "수백만 명의 평균치가 건드리는 뇌의 '친숙함 편향'"
+    },
+    {
+      "file": "03_인포_소제목3_가짜프로필구별법.png",
+      "subhead": "딥페이크와 가상 프로필에 속지 않는 3가지 관찰 포인트"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    },
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    }
+  ],
+  "tags": [
+    "#AI얼굴",
+    "#뇌과학",
+    "#인지심리학",
+    "#친숙함편향",
+    "#평균얼굴효과",
+    "#딥페이크구별법",
+    "#가상인플루언서",
+    "#심리학상식",
+    "#최신과학뉴스",
+    "#오늘의지식"
+  ],
+  "refs": "Sophie J. Nightingale & Hany Farid, PNAS (2022, AI-synthesized faces are indistinguishable from real faces and more trustworthy) / KISTI 과학향기"
+}

@@ -1,0 +1,64 @@
+{
+  "blog_id": "khnav0516",
+  "post": "post43",
+  "topic": "건강",
+  "age_axis": "20·30대",
+  "keyword": "계란 콜레스테롤 하루 몇 개",
+  "title": "노른자와 흰자, 콜레스테롤은 정말 노른자에만 있을까",
+  "title_note": "23번 확정 · 20·30대 축 재생성 후 선택",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-27",
+  "chars_no_space": 1287,
+  "subheads": 5,
+  "main_image": "main_A_v2.png",
+  "main_image_url": "https://www.genspark.ai/api/files/s/Xo0YVpkw",
+  "info_images": [
+    {
+      "file": "info_1.png",
+      "url": "https://www.genspark.ai/api/files/s/7OJWMBf6",
+      "subhead": "노른자에만 있는 이유"
+    },
+    {
+      "file": "info_2.png",
+      "url": "https://www.genspark.ai/api/files/s/0b522Ac1",
+      "subhead": "노른자를 버릴 이유는 없어요"
+    },
+    {
+      "file": "info_3.png",
+      "url": "https://www.genspark.ai/api/files/s/y1MzvupA",
+      "subhead": "식이 콜레스테롤은 혈중과 달라요"
+    },
+    {
+      "file": "info_4.png",
+      "url": "https://www.genspark.ai/api/files/s/qtfJirAr",
+      "subhead": "그래서 하루 몇 개일까"
+    },
+    {
+      "file": "info_5.png",
+      "url": "https://www.genspark.ai/api/files/s/nR0qrQEY",
+      "subhead": "이럴 땐 병원 상담을"
+    }
+  ],
+  "tags": [
+    "#계란콜레스테롤하루몇개",
+    "#계란콜레스테롤",
+    "#노른자흰자",
+    "#계란하루몇개",
+    "#식이콜레스테롤",
+    "#LDL콜레스테롤",
+    "#2030건강",
+    "#직장인식사",
+    "#편의점계란",
+    "#건강상식"
+  ],
+  "sources_count": 18,
+  "facts_count": 20,
+  "factcheck": "A PASS / B PASS",
+  "series": "건강 상식 오해교정 클러스터 2편",
+  "main_image_copy": [
+    "노른자에 콜레스테롤 있어도",
+    "빼고 먹으면 손해인 이유"
+  ],
+  "main_image_note": "2026-10-27 문구 교체(사용자 지시) — 구 문구: 노른자만 빼고 드세요? / 콜레스테롤은 전부 노른자에 있어요"
+}

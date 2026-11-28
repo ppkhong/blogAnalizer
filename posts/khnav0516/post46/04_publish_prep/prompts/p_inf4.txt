@@ -1,0 +1,2 @@
+Title: "물 과다섭취 주의 신호". Checklist: "지나치게 많이 마시면 저나트륨혈증", "두통·오심·구토가 동반될 때", "혈청 나트륨 135 미만이 기준", "이뇨제·신부전·심부전·간경화라면", Bottom banner in Korean only: "수분 제한이 필요할 수 있어요".
+Flat vector infographic, ivory #F7F4EE background, deep teal #12545A and coral #E4816B accents, rounded 24px cards, clean Noto Sans KR style, dense grid layout, thin table borders, consistent 8px spacing. Render ONLY the Korean strings listed below, spelled exactly as given. No English words, no Chinese characters, no extra text, no watermark, no logo, no URL.

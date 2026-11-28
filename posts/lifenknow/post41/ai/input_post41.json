@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post41",
+  "topic": "지식교양",
+  "category": "인체/뇌과학/심리",
+  "topic_sheet_id": 56,
+  "history_sheet_no": 89,
+  "keyword": "뇌 시각 정보 15초 착시 원리",
+  "title": "우리 눈이 보는 세상은 실시간이 아니라 '15초 전 과거'가 섞인 화면이다",
+  "main_title": "우리 눈이 보는 세상은 실시간이 아니라 '15초 전 과거'가 섞인 화면이다",
+  "sub_title": "\"실시간 화면이 아니었다?\" — 어지럼증을 막으려 15초 동안의 영상을 합치는 뇌의 마법",
+  "hero_headline": "\"실시간 화면이 아니었다?\"",
+  "hero_sub": "어지럼증을 막으려 15초 동안의 영상을 합치는 뇌의 마법",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-08",
+  "chars_no_space": 1410,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_뇌시각정보15초착시원리.png",
+      "subhead": "눈은 1초에 수없이 흔들리는데 세상이 어지럽지 않은 이유"
+    },
+    {
+      "file": "02_인포_소제목2_실시간카메라vs인간뇌시각비교.png",
+      "subhead": "최근 15초 동안 본 과거 이미지와 현재를 섞는 뇌의 편집술"
+    },
+    {
+      "file": "03_인포_소제목3_뇌연속성장필터3가지효과.png",
+      "subhead": "에너지를 아끼며 안정감을 얻는 대신 일상의 착시를 부르는 양날의 검"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post14",
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "url": "https://blog.naver.com/lifenknow/224460001188"
+    },
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    },
+    {
+      "post_no": "post24",
+      "title": "강아지를 쓰다듬는 것만으로 다가올 스트레스까지 예방된다는 뇌과학 연구",
+      "url": "https://blog.naver.com/lifenknow/224460095106"
+    }
+  ],
+  "tags": [
+    "#뇌시각처리",
+    "#15초과거화면",
+    "#연속성장",
+    "#시각착시원리",
+    "#뇌과학",
+    "#인지심리학",
+    "#UC버클리연구",
+    "#변화맹",
+    "#인체뇌과학심리",
+    "#지식교양"
+  ],
+  "refs": "Science Advances (2022) 'Continuity fields enhance visual perception through positive serial dependence' by Mauro Manassi & David Whitney (UC Berkeley) / ScienceAlert"
+}

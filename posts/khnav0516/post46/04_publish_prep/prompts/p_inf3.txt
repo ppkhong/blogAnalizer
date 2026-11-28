@@ -1,0 +1,2 @@
+Title: "내 수분 필요량 계산법". Step guide: "1 체중 1kg당 30mL 계산", "2 60kg이면 하루 1.8L", "3 건강한 성인은 1.5~2L로 충분", "4 소변 무색~연노랑이면 충분", Bottom banner in Korean only: "갈증과 소변 색으로 점검하세요".
+Flat vector infographic, ivory #F7F4EE background, deep teal #12545A and coral #E4816B accents, rounded 24px cards, clean Noto Sans KR style, dense grid layout, thin table borders, consistent 8px spacing. Render ONLY the Korean strings listed below, spelled exactly as given. No English words, no Chinese characters, no extra text, no watermark, no logo, no URL.

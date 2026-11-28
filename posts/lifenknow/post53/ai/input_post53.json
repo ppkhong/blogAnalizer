@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post53",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 45,
+  "history_sheet_no": 101,
+  "keyword": "19세기 미국 시신 방부제 우유 사건",
+  "title": "상한 우유에 분필 가루와 '시신 방부제'를 넣었다? 19세기 미국 우유 스캔들과 식품법의 탄생",
+  "main_title": "상한 우유에 분필 가루와 '시신 방부제'를 넣었다? 19세기 미국 우유 스캔들과 식품법의 탄생",
+  "sub_title": "\"우유가 하얗고 달콤해진 끔찍한 비결?\" — 화학자 하비 와일리의 '독극물 기동대'가 바꾼 식탁의 안전",
+  "hero_headline": "\"상한 우유에 시신 방부제를?\"",
+  "hero_sub": "분필 가루와 포르말린 우유가 현대 식품안전법(FDA)을 만든 사연",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-16",
+  "chars_no_space": 1440,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_19세기불량우유vs현대살균우유비교.png",
+      "subhead": "푸르스름한 구정물 우유를 눈부신 흰색으로 둔갑시킨 속임수"
+    },
+    {
+      "file": "02_인포_소제목2_19세기식품위생스캔들핵심수치.png",
+      "subhead": "신선한 우유인 줄 알았는데 '시신 방부제'가 들어 있었던 비극"
+    },
+    {
+      "file": "03_인포_소제목3_현대식품안전법탄생과정3단계.png",
+      "subhead": "목숨 걸고 독을 먹어 증명한 '독극물 기동대'와 FDA의 탄생"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post25",
+      "title": "5천만 개가 팔릴 때까지 아무도 몰랐던 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "url": "https://blog.naver.com/lifenknow/224460097354"
+    },
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    },
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    }
+  ],
+  "tags": [
+    "#우유역사",
+    "#스윌밀크",
+    "#폼알데하이드우유",
+    "#하비와일리",
+    "#독극물기동대",
+    "#FDA탄생비화",
+    "#식품위생법",
+    "#과학사",
+    "#역사어원상식",
+    "#지식교양"
+  ],
+  "refs": "Smithsonian Magazine 'The 19th-Century Fight Against Bacteria-Ridden Milk Preserved With Embalming Fluid' / Deborah Blum 'The Poison Squad' / U.S. FDA History"
+}

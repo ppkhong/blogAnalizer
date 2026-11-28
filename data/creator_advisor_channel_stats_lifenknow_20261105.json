@@ -1,0 +1,487 @@
+{
+  "channel_id": "lifenknow",
+  "service": "naver_blog",
+  "date": "2026-11-05",
+  "collected_at": "2026-11-15 22:04 KST",
+  "view_count_series": [
+    {
+      "date": "2026-10-22",
+      "metricValue": 1
+    },
+    {
+      "date": "2026-10-23",
+      "metricValue": 0
+    },
+    {
+      "date": "2026-10-24",
+      "metricValue": 2
+    },
+    {
+      "date": "2026-10-25",
+      "metricValue": 0
+    },
+    {
+      "date": "2026-10-26",
+      "metricValue": 5
+    },
+    {
+      "date": "2026-10-27",
+      "metricValue": 10
+    },
+    {
+      "date": "2026-10-28",
+      "metricValue": 0
+    },
+    {
+      "date": "2026-10-29",
+      "metricValue": 0
+    },
+    {
+      "date": "2026-10-30",
+      "metricValue": 2
+    },
+    {
+      "date": "2026-10-31",
+      "metricValue": 19
+    },
+    {
+      "date": "2026-11-01",
+      "metricValue": 191
+    },
+    {
+      "date": "2026-11-02",
+      "metricValue": 76
+    },
+    {
+      "date": "2026-11-03",
+      "metricValue": 48
+    },
+    {
+      "date": "2026-11-04",
+      "metricValue": 48
+    },
+    {
+      "date": "2026-11-05",
+      "metricValue": 26
+    }
+  ],
+  "cv_ranks": [
+    {
+      "rank": 1,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "metricValue": 10,
+      "contentId": "http://blog.naver.com/lifenknow/224460001188",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460001188",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460001188/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460001188/cv",
+      "createdAt": 1793503200000
+    },
+    {
+      "rank": 2,
+      "title": "피가 물처럼 투명하다고? 남극빙어의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460063647",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460063647",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460063647/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460063647/cv",
+      "createdAt": 1793508000000
+    },
+    {
+      "rank": 2,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460070155",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460070155",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460070155/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460070155/cv",
+      "createdAt": 1793508600000
+    },
+    {
+      "rank": 2,
+      "title": "\"원래 화투 가게였다?\" 닌텐도 가게 역사 이야기",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460089115",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460089115",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460089115/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460089115/cv",
+      "createdAt": 1793517000000
+    },
+    {
+      "rank": 2,
+      "title": "\"딸기의 빨간 살은 열매가 아니다?\" 열매가 아닌 이유",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224464054258",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464054258",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464054258/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464054258/cv",
+      "createdAt": 1793831400000
+    },
+    {
+      "rank": 6,
+      "title": "인간과 침팬지의 운명을 가른 400만 년 전 고대 바이러스 'PTERV1'",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459994832",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459994832",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459994832/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459994832/cv",
+      "createdAt": 1793502600000
+    },
+    {
+      "rank": 6,
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460007055",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460007055",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460007055/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460007055/cv",
+      "createdAt": 1793504400000
+    },
+    {
+      "rank": 6,
+      "title": "위스키 2병 주고 샀다고? 아디다스 3줄의 유래",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460067916",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460067916",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460067916/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460067916/cv",
+      "createdAt": 1793508000000
+    },
+    {
+      "rank": 6,
+      "title": "\"나도 노인 냄새?\" 비누로 안 지워지는 과학적 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460084626",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460084626",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460084626/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460084626/cv",
+      "createdAt": 1793422672291
+    },
+    {
+      "rank": 6,
+      "title": "\"다친 눈이 더 잘 보인다?\" 라식 수술 탄생 비화",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460095106",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460095106",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460095106/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460095106/cv",
+      "createdAt": 1793423394504
+    },
+    {
+      "rank": 6,
+      "title": "\"아무도 눈치 못 챘다?\" 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460098998",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460098998",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460098998/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460098998/cv",
+      "createdAt": 1793503200000
+    },
+    {
+      "rank": 6,
+      "title": "\"2,400년 전 배가 그대로?\" 고대 그리스 보물선이 돛대까지 그대로 발견된 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464052402",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464052402",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464052402/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464052402/cv",
+      "createdAt": 1793748600000
+    },
+    {
+      "rank": 6,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464055018",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464055018",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464055018/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464055018/cv",
+      "createdAt": 1793835000000
+    }
+  ],
+  "referrer_domains": [
+    {
+      "referrerDomain": "네이버 통합검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.8076923076923077
+    },
+    {
+      "referrerDomain": "네이버 통합검색_PC",
+      "isSearchEngine": true,
+      "ratio": 0.19230769230769232
+    }
+  ],
+  "referrer_queries": [
+    {
+      "date": "2026-11-05",
+      "totalMetric": 26,
+      "searchRatio": 1,
+      "topN": [
+        {
+          "searchQuery": "오륜기 뜻",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EB%9C%BB",
+          "ratio": 0.19230769230769232
+        },
+        {
+          "searchQuery": "오륜기 대륙",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EB%8C%80%EB%A5%99",
+          "ratio": 0.11538461538461539
+        },
+        {
+          "searchQuery": "결빙방지단백질",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B2%B0%EB%B9%99%EB%B0%A9%EC%A7%80%EB%8B%A8%EB%B0%B1%EC%A7%88",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "고수 이름 유래",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EA%B3%A0%EC%88%98+%EC%9D%B4%EB%A6%84+%EC%9C%A0%EB%9E%98",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "닌텐도유래",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%8B%8C%ED%85%90%EB%8F%84%EC%9C%A0%EB%9E%98",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "라식의 역사",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%9D%BC%EC%8B%9D%EC%9D%98+%EC%97%AD%EC%82%AC",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "레트로 바이러스",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A0%88%ED%8A%B8%EB%A1%9C+%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "마리오 화투",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A7%88%EB%A6%AC%EC%98%A4+%ED%99%94%ED%88%AC",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "바둑 경우의 수 계산",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B0%94%EB%91%91+%EA%B2%BD%EC%9A%B0%EC%9D%98+%EC%88%98+%EA%B3%84%EC%82%B0",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "배의기원",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B0%B0%EC%9D%98%EA%B8%B0%EC%9B%90",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "비누로 샤워 안하면 냄새나나요",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B9%84%EB%88%84%EB%A1%9C+%EC%83%A4%EC%9B%8C+%EC%95%88%ED%95%98%EB%A9%B4+%EB%83%84%EC%83%88%EB%82%98%EB%82%98%EC%9A%94",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "빙어",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B9%99%EC%96%B4",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "사람얼굴",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%82%AC%EB%9E%8C%EC%96%BC%EA%B5%B4",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "씨앗은 열매",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%94%A8%EC%95%97%EC%9D%80+%EC%97%B4%EB%A7%A4",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "아디다스 트레포일 유래",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4+%ED%8A%B8%EB%A0%88%ED%8F%AC%EC%9D%BC+%EC%9C%A0%EB%9E%98",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "오륜기 상징",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EC%83%81%EC%A7%95",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "올림픽 노란색 상징",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%AC%EB%A6%BC%ED%94%BD+%EB%85%B8%EB%9E%80%EC%83%89+%EC%83%81%EC%A7%95",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "진과 위과",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%A7%84%EA%B3%BC+%EC%9C%84%EA%B3%BC",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "코에서 고수냄새",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%BD%94%EC%97%90%EC%84%9C+%EA%B3%A0%EC%88%98%EB%83%84%EC%83%88",
+          "ratio": 0.038461538461538464
+        },
+        {
+          "searchQuery": "크래프트 치즈",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8+%EC%B9%98%EC%A6%88",
+          "ratio": 0.038461538461538464
+        }
+      ]
+    }
+  ],
+  "article_details": [
+    {
+      "rank": 1,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "content_id": "http://blog.naver.com/lifenknow/224460001188",
+      "cv": 10,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.9,
+          "metricValue": 9
+        },
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EB%9C%BB",
+          "searchQuery": "오륜기 뜻",
+          "ratio": 0.5,
+          "metricValue": 5
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EB%8C%80%EB%A5%99",
+          "searchQuery": "오륜기 대륙",
+          "ratio": 0.3,
+          "metricValue": 3
+        },
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EC%83%81%EC%A7%95",
+          "searchQuery": "오륜기 상징",
+          "ratio": 0.1,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%AC%EB%A6%BC%ED%94%BD+%EB%85%B8%EB%9E%80%EC%83%89+%EC%83%81%EC%A7%95",
+          "searchQuery": "올림픽 노란색 상징",
+          "ratio": 0.1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "피가 물처럼 투명하다고? 남극빙어의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224460063647",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B2%B0%EB%B9%99%EB%B0%A9%EC%A7%80%EB%8B%A8%EB%B0%B1%EC%A7%88",
+          "searchQuery": "결빙방지단백질",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B9%99%EC%96%B4",
+          "searchQuery": "빙어",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224460070155",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EA%B3%A0%EC%88%98+%EC%9D%B4%EB%A6%84+%EC%9C%A0%EB%9E%98",
+          "searchQuery": "고수 이름 유래",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%BD%94%EC%97%90%EC%84%9C+%EA%B3%A0%EC%88%98%EB%83%84%EC%83%88",
+          "searchQuery": "코에서 고수냄새",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "\"원래 화투 가게였다?\" 닌텐도 가게 역사 이야기",
+      "content_id": "http://blog.naver.com/lifenknow/224460089115",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%8B%8C%ED%85%90%EB%8F%84%EC%9C%A0%EB%9E%98",
+          "searchQuery": "닌텐도유래",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A7%88%EB%A6%AC%EC%98%A4+%ED%99%94%ED%88%AC",
+          "searchQuery": "마리오 화투",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "\"딸기의 빨간 살은 열매가 아니다?\" 열매가 아닌 이유",
+      "content_id": "http://blog.naver.com/lifenknow/224464054258",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%94%A8%EC%95%97%EC%9D%80+%EC%97%B4%EB%A7%A4",
+          "searchQuery": "씨앗은 열매",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%A7%84%EA%B3%BC+%EC%9C%84%EA%B3%BC",
+          "searchQuery": "진과 위과",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    }
+  ]
+}

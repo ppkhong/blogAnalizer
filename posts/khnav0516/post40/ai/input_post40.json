@@ -1,0 +1,59 @@
+{
+  "blog_id": "khnav0516",
+  "post": "post40",
+  "topic": "건강",
+  "age_axis": "40·60대",
+  "keyword": "오메가3 복용 시간",
+  "title": "\"저만 속이 안 좋은 게 아니었네요\" 오메가3 먹고 더부룩",
+  "title_note": "10번 유지 + 리서치 수정안 A(도입 축 보정: 빈속 vs 식사 직후)",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-27",
+  "chars_no_space": 1464,
+  "subheads": 5,
+  "main_image": "main_B.png",
+  "main_image_url": "https://www.genspark.ai/api/files/s/XksF8nEk",
+  "info_images": [
+    {
+      "file": "info_1.png",
+      "url": "https://www.genspark.ai/api/files/s/xyq1YcYp",
+      "subhead": "빈속에 먹으면 왜 더부룩할까"
+    },
+    {
+      "file": "info_2.png",
+      "url": "https://www.genspark.ai/api/files/s/wSqBKChZ",
+      "subhead": "아침이냐 저녁이냐는 근거가 없어요"
+    },
+    {
+      "file": "info_3.png",
+      "url": "https://www.genspark.ai/api/files/s/cvqO5wZ1",
+      "subhead": "트림을 줄이는 네 가지"
+    },
+    {
+      "file": "info_4.png",
+      "url": "https://www.genspark.ai/api/files/s/UftmYpzj",
+      "subhead": "먹어도 수치가 그대로인 이유"
+    },
+    {
+      "file": "info_5.png",
+      "url": "https://www.genspark.ai/api/files/s/1NBUbIBU",
+      "subhead": "이럴 땐 병원 상담을"
+    }
+  ],
+  "tags": [
+    "#오메가3복용시간",
+    "#오메가3먹는시간",
+    "#오메가3더부룩",
+    "#오메가3산패",
+    "#중성지방",
+    "#혈관건강",
+    "#40대건강",
+    "#50대영양제",
+    "#오메가3트림",
+    "#지용성영양제"
+  ],
+  "sources_count": 15,
+  "facts_count": 20,
+  "factcheck": "PASS (A/B both)",
+  "series": "영양제 복용시간 클러스터 2편 (post39 프로바이오틱스 → post40 오메가3)"
+}

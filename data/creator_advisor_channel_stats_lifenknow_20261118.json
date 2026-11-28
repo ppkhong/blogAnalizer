@@ -1,0 +1,501 @@
+{
+  "channel_id": "lifenknow",
+  "service": "naver_blog",
+  "date": "2026-11-18",
+  "collected_at": "2026-11-19 09:01 KST",
+  "view_count_series": [
+    {
+      "date": "2026-11-04",
+      "metricValue": 48
+    },
+    {
+      "date": "2026-11-05",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-06",
+      "metricValue": 41
+    },
+    {
+      "date": "2026-11-07",
+      "metricValue": 51
+    },
+    {
+      "date": "2026-11-08",
+      "metricValue": 25
+    },
+    {
+      "date": "2026-11-09",
+      "metricValue": 46
+    },
+    {
+      "date": "2026-11-10",
+      "metricValue": 35
+    },
+    {
+      "date": "2026-11-11",
+      "metricValue": 33
+    },
+    {
+      "date": "2026-11-12",
+      "metricValue": 34
+    },
+    {
+      "date": "2026-11-13",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-14",
+      "metricValue": 29
+    },
+    {
+      "date": "2026-11-15",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-16",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-17",
+      "metricValue": 21
+    },
+    {
+      "date": "2026-11-18",
+      "metricValue": 23
+    }
+  ],
+  "cv_ranks": [
+    {
+      "rank": 1,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "metricValue": 5,
+      "contentId": "http://blog.naver.com/lifenknow/224464057776",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464057776",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464057776/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464057776/cv",
+      "createdAt": 1793925600000
+    },
+    {
+      "rank": 2,
+      "title": "\"에펠탑 꼭대기에 집이 있다?\" 쥐스타브 에펠의 비밀 아파트",
+      "metricValue": 3,
+      "contentId": "http://blog.naver.com/lifenknow/224464053310",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464053310",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464053310/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464053310/cv",
+      "createdAt": 1793752200000
+    },
+    {
+      "rank": 2,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "metricValue": 3,
+      "contentId": "http://blog.naver.com/lifenknow/224464055018",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464055018",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464055018/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464055018/cv",
+      "createdAt": 1793835000000
+    },
+    {
+      "rank": 4,
+      "title": "단순한 뼈 헬맷이 아니다. 두개골 뼈 속에 숨어 있던 '비밀 면역 검문소' 장기 최초 발견",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224459985796",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459985796",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459985796/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459985796/cv",
+      "createdAt": 1793415325474
+    },
+    {
+      "rank": 4,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460001188",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460001188",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460001188/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460001188/cv",
+      "createdAt": 1793503200000
+    },
+    {
+      "rank": 4,
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460007055",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460007055",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460007055/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460007055/cv",
+      "createdAt": 1793504400000
+    },
+    {
+      "rank": 7,
+      "title": "최초의 인터넷 메시지 LO?? 10월 29일 인터넷의 날 탄생 비화",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459971360",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459971360",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459971360/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459971360/cv",
+      "createdAt": 1793414240160
+    },
+    {
+      "rank": 7,
+      "title": "안보고도 멈춘다? 텀블러에 물 채울 때 넘치기 직전 소리가 갑자기 높아지는 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459973759",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459973759",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459973759/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459973759/cv",
+      "createdAt": 1793414418680
+    },
+    {
+      "rank": 7,
+      "title": "\"4년만에 깨어났다?\" 달팽이의 부활 기적",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460086766",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460086766",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460086766/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460086766/cv",
+      "createdAt": 1793498400000
+    },
+    {
+      "rank": 7,
+      "title": "\"원래 화투 가게였다?\" 닌텐도 가게 역사 이야기",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460089115",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460089115",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460089115/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460089115/cv",
+      "createdAt": 1793517000000
+    },
+    {
+      "rank": 7,
+      "title": "\"0과 1이 동시에 존재한다?\" 슈퍼컴퓨터로 1만 년 걸릴 계산을 몇 분 만에 끝내는 '양자 컴퓨터'의 원리",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469307618",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469307618",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469307618/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469307618/cv",
+      "createdAt": 1794187800000
+    },
+    {
+      "rank": 7,
+      "title": "\"동전 주머니가 아니었다?\" 청바지 앞주머니의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469653819",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469653819",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469653819/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469653819/cv",
+      "createdAt": 1794363000000
+    }
+  ],
+  "referrer_domains": [
+    {
+      "referrerDomain": "네이버 통합검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.6521739130434783
+    },
+    {
+      "referrerDomain": "네이버 통합검색_PC",
+      "isSearchEngine": true,
+      "ratio": 0.34782608695652173
+    }
+  ],
+  "referrer_queries": [
+    {
+      "date": "2026-11-18",
+      "totalMetric": 23,
+      "searchRatio": 1,
+      "topN": [
+        {
+          "searchQuery": "우샤인볼트 허리",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%83%A4%EC%9D%B8%EB%B3%BC%ED%8A%B8+%ED%97%88%EB%A6%AC",
+          "ratio": 0.08695652173913043
+        },
+        {
+          "searchQuery": "ai사진 특징",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=ai%EC%82%AC%EC%A7%84+%ED%8A%B9%EC%A7%95",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "게임이론 수학",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EA%B2%8C%EC%9E%84%EC%9D%B4%EB%A1%A0+%EC%88%98%ED%95%99",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "공기 기둥 공명 주파수",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EA%B3%B5%EA%B8%B0+%EA%B8%B0%EB%91%A5+%EA%B3%B5%EB%AA%85+%EC%A3%BC%ED%8C%8C%EC%88%98",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "뇌 외부에 뼈가 있나",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EB%87%8C+%EC%99%B8%EB%B6%80%EC%97%90+%EB%BC%88%EA%B0%80+%EC%9E%88%EB%82%98",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "닌텐도 역사",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%8B%8C%ED%85%90%EB%8F%84+%EC%97%AD%EC%82%AC",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "딥페이크 얼굴에 속는 이유",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EB%94%A5%ED%8E%98%EC%9D%B4%ED%81%AC+%EC%96%BC%EA%B5%B4%EC%97%90+%EC%86%8D%EB%8A%94+%EC%9D%B4%EC%9C%A0",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "머리뼈 골수",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A8%B8%EB%A6%AC%EB%BC%88+%EA%B3%A8%EC%88%98",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "볼트 다리길이",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B3%BC%ED%8A%B8+%EB%8B%A4%EB%A6%AC%EA%B8%B8%EC%9D%B4",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "사막달팽이",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%82%AC%EB%A7%89%EB%8B%AC%ED%8C%BD%EC%9D%B4",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "양자컴 1큐비트",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%96%91%EC%9E%90%EC%BB%B4+1%ED%81%90%EB%B9%84%ED%8A%B8",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "에펠탑 꼭대기 아파트",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%97%90%ED%8E%A0%ED%83%91+%EA%BC%AD%EB%8C%80%EA%B8%B0+%EC%95%84%ED%8C%8C%ED%8A%B8",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "에펠탑 비밀아파트",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%97%90%ED%8E%A0%ED%83%91+%EB%B9%84%EB%B0%80%EC%95%84%ED%8C%8C%ED%8A%B8",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "에펠탑 아파트",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%97%90%ED%8E%A0%ED%83%91+%EC%95%84%ED%8C%8C%ED%8A%B8",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "오륜기 색깔",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EC%83%89%EA%B9%94",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "올림픽 오륜기 상징",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%98%AC%EB%A6%BC%ED%94%BD+%EC%98%A4%EB%A5%9C%EA%B8%B0+%EC%83%81%EC%A7%95",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "우사인볼트 코치",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%EC%BD%94%EC%B9%98",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "우사인볼트 키",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%ED%82%A4",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "청바지 주머니",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%B2%AD%EB%B0%94%EC%A7%80+%EC%A3%BC%EB%A8%B8%EB%8B%88",
+          "ratio": 0.043478260869565216
+        },
+        {
+          "searchQuery": "체커 규칙",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%BB%A4+%EA%B7%9C%EC%B9%99",
+          "ratio": 0.043478260869565216
+        }
+      ]
+    }
+  ],
+  "article_details": [
+    {
+      "rank": 1,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224464057776",
+      "cv": 5,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 5
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%83%A4%EC%9D%B8%EB%B3%BC%ED%8A%B8+%ED%97%88%EB%A6%AC",
+          "searchQuery": "우샤인볼트 허리",
+          "ratio": 0.4,
+          "metricValue": 2
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B3%BC%ED%8A%B8+%EB%8B%A4%EB%A6%AC%EA%B8%B8%EC%9D%B4",
+          "searchQuery": "볼트 다리길이",
+          "ratio": 0.2,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%EC%BD%94%EC%B9%98",
+          "searchQuery": "우사인볼트 코치",
+          "ratio": 0.2,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%ED%82%A4",
+          "searchQuery": "우사인볼트 키",
+          "ratio": 0.2,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "\"에펠탑 꼭대기에 집이 있다?\" 쥐스타브 에펠의 비밀 아파트",
+      "content_id": "http://blog.naver.com/lifenknow/224464053310",
+      "cv": 3,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.6666666666666666,
+          "metricValue": 2
+        },
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%97%90%ED%8E%A0%ED%83%91+%EA%BC%AD%EB%8C%80%EA%B8%B0+%EC%95%84%ED%8C%8C%ED%8A%B8",
+          "searchQuery": "에펠탑 꼭대기 아파트",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%97%90%ED%8E%A0%ED%83%91+%EB%B9%84%EB%B0%80%EC%95%84%ED%8C%8C%ED%8A%B8",
+          "searchQuery": "에펠탑 비밀아파트",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%97%90%ED%8E%A0%ED%83%91+%EC%95%84%ED%8C%8C%ED%8A%B8",
+          "searchQuery": "에펠탑 아파트",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "content_id": "http://blog.naver.com/lifenknow/224464055018",
+      "cv": 3,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.6666666666666666,
+          "metricValue": 2
+        },
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EA%B2%8C%EC%9E%84%EC%9D%B4%EB%A1%A0+%EC%88%98%ED%95%99",
+          "searchQuery": "게임이론 수학",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%BB%A4+%EA%B7%9C%EC%B9%99",
+          "searchQuery": "체커 규칙",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%BB%A4%EA%B2%8C%EC%9E%84",
+          "searchQuery": "체커게임",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "단순한 뼈 헬맷이 아니다. 두개골 뼈 속에 숨어 있던 '비밀 면역 검문소' 장기 최초 발견",
+      "content_id": "http://blog.naver.com/lifenknow/224459985796",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EB%87%8C+%EC%99%B8%EB%B6%80%EC%97%90+%EB%BC%88%EA%B0%80+%EC%9E%88%EB%82%98",
+          "searchQuery": "뇌 외부에 뼈가 있나",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A8%B8%EB%A6%AC%EB%BC%88+%EA%B3%A8%EC%88%98",
+          "searchQuery": "머리뼈 골수",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "content_id": "http://blog.naver.com/lifenknow/224460001188",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EC%83%89%EA%B9%94",
+          "searchQuery": "오륜기 색깔",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%98%AC%EB%A6%BC%ED%94%BD+%EC%98%A4%EB%A5%9C%EA%B8%B0+%EC%83%81%EC%A7%95",
+          "searchQuery": "올림픽 오륜기 상징",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    }
+  ]
+}

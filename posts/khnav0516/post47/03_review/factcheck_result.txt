@@ -1,0 +1,2 @@
+| 02_composition/manuscript_final.md | 수치 문장 7개 | F목록 미확인 0 | 금지 표현 0 | PASS |
+| — | ★11 I-7 출처 없는 분석 종결 | 0건 | — | PASS |

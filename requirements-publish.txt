@@ -1,0 +1,10 @@
+selenium>=4.15.0
+undetected-chromedriver>=3.5.0
+pyperclip>=1.8.2
+pyautogui>=0.9.54
+pydantic>=2.5.0
+# HTTP requests (for Naver/Unsplash API)
+requests>=2.31.0
+Pillow>=10.0.0
+# Python 3.12+ 호환 (undetected-chromedriver가 distutils 사용 → setuptools가 제공)
+python-dotenv

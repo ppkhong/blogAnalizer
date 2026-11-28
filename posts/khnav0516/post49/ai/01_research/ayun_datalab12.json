@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/.opencode-skills-repo/skills/blog-harness/scripts/naver_research.py", line 429, in <module>
+    main()
+  File "/home/user/.opencode-skills-repo/skills/blog-harness/scripts/naver_research.py", line 410, in main
+    _p(trend_summary(keyword_trend(a.keywords, a.period, a.device, a.ages, a.gender), a.keywords))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/.opencode-skills-repo/skills/blog-harness/scripts/naver_research.py", line 121, in keyword_trend
+    s, e = period.split(":")
+    ^^^^
+ValueError: not enough values to unpack (expected 2, got 1)

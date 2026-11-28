@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post60",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 53,
+  "history_sheet_no": 108,
+  "keyword": "샌드위치 이름 유래 샌드위치 백작",
+  "title": "우리가 매일 먹는 '샌드위치'는 사실 밤새 카드놀이를 하던 영국 백작의 이름이었다",
+  "main_title": "우리가 매일 먹는 '샌드위치'는 사실 밤새 카드놀이를 하던 영국 백작의 이름이었다",
+  "sub_title": "\"손에 기름을 묻히기 싫어서 발명했다?\" — 1762년 존 몬태규 백작의 식탁에서 시작된 간편식의 대명사",
+  "hero_headline": "\"샌드위치가 사람 이름이었다?\"",
+  "hero_sub": "손에 기름을 묻히기 싫었던 18세기 영국 백작의 발명 비화",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-16",
+  "chars_no_space": 1456,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_샌드위치이름탄생3단계.png",
+      "subhead": "모래(Sand)와 마녀(Witch)가 아니라 영국의 실제 항구 마을 이름"
+    },
+    {
+      "file": "02_인포_소제목2_샌드위치백작유래통설vs학계재평가비교.png",
+      "subhead": "카드 패에 기름을 묻히지 않으려던 제4대 샌드위치 백작의 주문"
+    },
+    {
+      "file": "03_인포_소제목3_샌드위치역사핵심수치.png",
+      "subhead": "도박꾼이 아니라 밤낮으로 해군 서류를 보던 워커홀릭이었다는 반전"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    },
+    {
+      "post_no": "post25",
+      "title": "5천만 개가 팔릴 때까지 아무도 몰랐던 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "url": "https://blog.naver.com/lifenknow/224460097354"
+    },
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    }
+  ],
+  "tags": [
+    "#샌드위치유래",
+    "#샌드위치백작",
+    "#존몬태규",
+    "#음식어원",
+    "#영어어원상식",
+    "#영국역사",
+    "#간편식의역사",
+    "#제임스쿡",
+    "#역사어원상식",
+    "#지식교양"
+  ],
+  "refs": "N. A. M. Rodger (1993) 'The Insatiable Earl: A Life of John Montagu, Fourth Earl of Sandwich' / History.com / Encyclopædia Britannica"
+}

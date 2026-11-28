@@ -1,0 +1,70 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post02",
+  "topic": "지식교양",
+  "category": "일상 속 과학",
+  "topic_sheet_id": 54,
+  "history_sheet_no": 46,
+  "keyword": "뜨거운 물 찬물 소리 차이",
+  "title": "뜨거운 물 찬물 소리 차이, 눈 감고도 80% 맞히는 물리학 원리",
+  "main_title": "뜨거운 물 찬물 소리 차이, 눈 감고도 80% 맞히는 물리학 원리",
+  "sub_title": "\"붓는 소리만 들어도 안다?\" — 뜨거운 물과 찬물 소리가 완전히 다른 이유",
+  "hero_headline": "\"붓는 소리만 들어도 안다?\"",
+  "hero_sub": "뜨거운 물과 찬물 소리가 완전히 다른 이유",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-29",
+  "chars_no_space": 1254,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "B안 (00_메인_실사_B_유리컵클로즈업.png)",
+  "main_image_candidates": {
+    "A": "00_메인_실사_A_인물물붓기.png",
+    "B": "00_메인_실사_B_유리컵클로즈업.png",
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_물온도소리원리.png",
+      "subhead": "눈 감고 들어도 80%가 맞히는 물의 온도"
+    },
+    {
+      "file": "02_인포_소제목2_찬물vs뜨거운물비교.png",
+      "subhead": "물 분자의 끈적임, 점성도가 바꾸는 소리 주파수"
+    },
+    {
+      "file": "03_인포_소제목3_일상속물소리과학.png",
+      "subhead": "광고와 영화 음향 감독들이 이 원리를 쓰는 법"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    },
+    {
+      "post_no": "post14",
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "url": "https://blog.naver.com/lifenknow/224460001188"
+    },
+    {
+      "post_no": "post15",
+      "title": "피가 물처럼 투명한 유일한 척추동물, 남극빙어는 어떻게 숨 쉴까?",
+      "url": "https://blog.naver.com/lifenknow/224460007055"
+    }
+  ],
+  "tags": [
+    "#뜨거운물찬물소리",
+    "#일상속과학",
+    "#물리학상식",
+    "#점성도",
+    "#물소리차이",
+    "#과학상식",
+    "#옥스퍼드연구",
+    "#음향물리학",
+    "#호기심해결",
+    "#오늘의지식"
+  ],
+  "refs": "Charles Spence & Qian (Janice) Wang, Multisensory Research / Lund University Acoustics Lab (Hot vs Cold Water Sound Perception)"
+}

@@ -1,0 +1,403 @@
+{
+  "channel_id": "lifenknow",
+  "service": "naver_blog",
+  "date": "2026-11-19",
+  "collected_at": "2026-11-20 08:18 KST",
+  "view_count_series": [
+    {
+      "date": "2026-11-05",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-06",
+      "metricValue": 41
+    },
+    {
+      "date": "2026-11-07",
+      "metricValue": 51
+    },
+    {
+      "date": "2026-11-08",
+      "metricValue": 25
+    },
+    {
+      "date": "2026-11-09",
+      "metricValue": 46
+    },
+    {
+      "date": "2026-11-10",
+      "metricValue": 35
+    },
+    {
+      "date": "2026-11-11",
+      "metricValue": 33
+    },
+    {
+      "date": "2026-11-12",
+      "metricValue": 34
+    },
+    {
+      "date": "2026-11-13",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-14",
+      "metricValue": 29
+    },
+    {
+      "date": "2026-11-15",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-16",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-17",
+      "metricValue": 21
+    },
+    {
+      "date": "2026-11-18",
+      "metricValue": 23
+    },
+    {
+      "date": "2026-11-19",
+      "metricValue": 19
+    }
+  ],
+  "cv_ranks": [
+    {
+      "rank": 1,
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224451824363",
+      "metaUrl": "http://blog.naver.com/lifenknow/224451824363",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224451824363/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224451824363/cv",
+      "createdAt": 1792770956518
+    },
+    {
+      "rank": 1,
+      "title": "인간과 침팬지의 운명을 가른 400만 년 전 고대 바이러스 'PTERV1'",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224459994832",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459994832",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459994832/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459994832/cv",
+      "createdAt": 1793502600000
+    },
+    {
+      "rank": 1,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460070155",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460070155",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460070155/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460070155/cv",
+      "createdAt": 1793508600000
+    },
+    {
+      "rank": 1,
+      "title": "\"아무도 눈치 못 챘다?\" 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460098998",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460098998",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460098998/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460098998/cv",
+      "createdAt": 1793503200000
+    },
+    {
+      "rank": 1,
+      "title": "\"피땀이 아니라 선크림이다?\" 하마가 흘리는 '붉은 피땀'의 정체는?",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224464051568",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464051568",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464051568/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464051568/cv",
+      "createdAt": 1793745000000
+    },
+    {
+      "rank": 1,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224464055018",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464055018",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464055018/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464055018/cv",
+      "createdAt": 1793835000000
+    },
+    {
+      "rank": 7,
+      "title": "매운 음식을 먹을 때 땀이 나고 콧물이 쏟아지는 뇌의 착각 (TRPV1)",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459991176",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459991176",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459991176/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459991176/cv",
+      "createdAt": 1793502600000
+    },
+    {
+      "rank": 7,
+      "title": "\"원래 화투 가게였다?\" 닌텐도 가게 역사 이야기",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460089115",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460089115",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460089115/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460089115/cv",
+      "createdAt": 1793517000000
+    },
+    {
+      "rank": 7,
+      "title": "\"다친 눈이 더 잘 보인다?\" 라식 수술 탄생 비화",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460095106",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460095106",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460095106/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460095106/cv",
+      "createdAt": 1793423394504
+    },
+    {
+      "rank": 7,
+      "title": "\"2,400년 전 배가 그대로?\" 고대 그리스 보물선이 돛대까지 그대로 발견된 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464052402",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464052402",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464052402/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464052402/cv",
+      "createdAt": 1793748600000
+    },
+    {
+      "rank": 7,
+      "title": "블랙홀 근처에 가면 정말 시간이 느리게 흐를까? (인터스텔라 속 상대성이론)",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469303007",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469303007",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469303007/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469303007/cv",
+      "createdAt": 1794177000000
+    },
+    {
+      "rank": 7,
+      "title": "\"수증기가 아니라 공기였다?\" — 끓기 전 냄비 벽면에 붙는 작은 거품의 과학적 정체",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469311852",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469311852",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469311852/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469311852/cv",
+      "createdAt": 1794264000000
+    }
+  ],
+  "referrer_domains": [
+    {
+      "referrerDomain": "네이버 통합검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.5882352941176471
+    },
+    {
+      "referrerDomain": "네이버 블로그_모바일",
+      "isSearchEngine": false,
+      "ratio": 0.17647058823529413
+    },
+    {
+      "referrerDomain": "네이버 블로그_PC",
+      "isSearchEngine": false,
+      "ratio": 0.11764705882352941
+    },
+    {
+      "referrerDomain": "네이버 통합검색_PC",
+      "isSearchEngine": true,
+      "ratio": 0.11764705882352941
+    }
+  ],
+  "referrer_queries": [
+    {
+      "date": "2026-11-19",
+      "totalMetric": 19,
+      "searchRatio": 0.7058823529411765,
+      "topN": [
+        {
+          "searchQuery": "TRPV1 읽는 법",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=TRPV1+%EC%9D%BD%EB%8A%94+%EB%B2%95",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "고수 맛",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+%EB%A7%9B",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "고수 유전자",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+%EC%9C%A0%EC%A0%84%EC%9E%90",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "교정의 역사",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B5%90%EC%A0%95%EC%9D%98+%EC%97%AD%EC%82%AC",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "마리오 화투",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A7%88%EB%A6%AC%EC%98%A4+%ED%99%94%ED%88%AC",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "인터스텔라 중력방정식",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%9D%B8%ED%84%B0%EC%8A%A4%ED%85%94%EB%9D%BC+%EC%A4%91%EB%A0%A5%EB%B0%A9%EC%A0%95%EC%8B%9D",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "자이로 상쇄",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9E%90%EC%9D%B4%EB%A1%9C+%EC%83%81%EC%87%84",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "자이로스코프 자전거",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9E%90%EC%9D%B4%EB%A1%9C%EC%8A%A4%EC%BD%94%ED%94%84+%EC%9E%90%EC%A0%84%EA%B1%B0",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "체스 동그란거",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%8A%A4+%EB%8F%99%EA%B7%B8%EB%9E%80%EA%B1%B0",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "체커 무승부",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%BB%A4+%EB%AC%B4%EC%8A%B9%EB%B6%80",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "치즈 안나토색소",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%B9%98%EC%A6%88+%EC%95%88%EB%82%98%ED%86%A0%EC%83%89%EC%86%8C",
+          "ratio": 0.058823529411764705
+        },
+        {
+          "searchQuery": "하마체온",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%ED%95%98%EB%A7%88%EC%B2%B4%EC%98%A8",
+          "ratio": 0.058823529411764705
+        }
+      ]
+    }
+  ],
+  "article_details": [
+    {
+      "rank": 1,
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "content_id": "http://blog.naver.com/lifenknow/224451824363",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9E%90%EC%9D%B4%EB%A1%9C+%EC%83%81%EC%87%84",
+          "searchQuery": "자이로 상쇄",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9E%90%EC%9D%B4%EB%A1%9C%EC%8A%A4%EC%BD%94%ED%94%84+%EC%9E%90%EC%A0%84%EA%B1%B0",
+          "searchQuery": "자이로스코프 자전거",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "title": "인간과 침팬지의 운명을 가른 400만 년 전 고대 바이러스 'PTERV1'",
+      "content_id": "http://blog.naver.com/lifenknow/224459994832",
+      "cv": 2,
+      "domains": [],
+      "queries": []
+    },
+    {
+      "rank": 1,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224460070155",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+%EB%A7%9B",
+          "searchQuery": "고수 맛",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+%EC%9C%A0%EC%A0%84%EC%9E%90",
+          "searchQuery": "고수 유전자",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "title": "\"아무도 눈치 못 챘다?\" 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "content_id": "http://blog.naver.com/lifenknow/224460098998",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 블로그_모바일",
+          "isSearchEngine": false,
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%B9%98%EC%A6%88+%EC%95%88%EB%82%98%ED%86%A0%EC%83%89%EC%86%8C",
+          "searchQuery": "치즈 안나토색소",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "title": "\"피땀이 아니라 선크림이다?\" 하마가 흘리는 '붉은 피땀'의 정체는?",
+      "content_id": "http://blog.naver.com/lifenknow/224464051568",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 블로그_PC",
+          "isSearchEngine": false,
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%ED%95%98%EB%A7%88%EC%B2%B4%EC%98%A8",
+          "searchQuery": "하마체온",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    }
+  ]
+}

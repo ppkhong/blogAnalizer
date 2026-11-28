@@ -1,0 +1,40 @@
+{
+ "blog_id": "khnav0516",
+ "post": "post48",
+ "topic": "건강",
+ "category": "영양소 복용 가이드",
+ "series": "복용 시간 시리즈 4편째(post39 유산균·post40 오메가3·post41 마그네슘)",
+ "keyword": "비타민D 복용 시간",
+ "title": "매일 먹는데 수치가 그대로라면.. 비타민D 복용 시간이 문제였다는데",
+ "age_axis": "20-30",
+ "chars_no_space": 1220,
+ "factcheck": "PASS(수치 6개·미확인 0·금지 0)",
+ "ai_tell": "FAIL 0",
+ "images": {
+  "real_final": "https://www.genspark.ai/api/files/s/1qsWr2Yk?cache_control=3600",
+  "infographics": [
+   "https://www.genspark.ai/api/files/s/wwLSXmRF?cache_control=3600",
+   "https://www.genspark.ai/api/files/s/h5pw0TE7?cache_control=3600",
+   "https://www.genspark.ai/api/files/s/YmYJ0YVo?cache_control=3600",
+   "https://www.genspark.ai/api/files/s/quJqAYUy?cache_control=3600",
+   "https://www.genspark.ai/api/files/s/qpjsxGjS?cache_control=3600"
+  ]
+ },
+ "qa": "ACCEPT(⑤ 8축)",
+ "publish_status": "예약발행 대기(사용자 직접 발행)",
+ "info_title_lock_px": {
+  "1": 83,
+  "2": 90,
+  "3": 78,
+  "4": 80,
+  "5": 104
+ },
+ "info_title_lock_px_v2": {
+  "1": 90,
+  "2": 72,
+  "3": 80,
+  "4": 100,
+  "5": 90
+ },
+ "final_image_spec": "타이포 락 v2 — 제목 110px·본문 72px·강조바 75px·푸터 44px (135px 재생성 시도는 중단·폐기)"
+}

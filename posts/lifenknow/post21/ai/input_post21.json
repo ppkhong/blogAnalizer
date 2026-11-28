@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post21",
+  "topic": "지식교양",
+  "category": "우주/지구/자연",
+  "topic_sheet_id": 35,
+  "history_sheet_no": 69,
+  "keyword": "대영박물관 달팽이 4년 부활",
+  "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+  "main_title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+  "sub_title": "\"4년 만에 깨어났다?\" — 표본 카드에 풀로 붙어 죽은 줄 알았던 달팽이의 기적",
+  "hero_headline": "\"4년 만에 깨어났다?\"",
+  "hero_sub": "표본 카드에 풀로 붙어 죽은 줄 알았던 달팽이의 기적",
+  "url": "https://blog.naver.com/lifenknow/224460084626",
+  "status": "발행완료",
+  "date": "2026-10-30",
+  "chars_no_space": 1452,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_대영박물관달팽이부활.png",
+      "subhead": "1846년 대영박물관 전시대 위 표본 카드에서 벌어진 미스터리"
+    },
+    {
+      "file": "02_인포_소제목2_겨울잠vs여름잠비교.png",
+      "subhead": "신진대사를 평소의 100분의 1로 낮추는 극한의 '여름잠' 과학"
+    },
+    {
+      "file": "03_인포_소제목3_극한생존생물원리.png",
+      "subhead": "부활 후 양배추를 먹으며 2년을 더 산 전설의 달팽이"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post11",
+      "title": "매운 음식을 먹을 때 땀이 나고 콧물이 쏟아지는 뇌의 착각 (TRPV1)",
+      "url": "https://blog.naver.com/lifenknow/224459991176"
+    },
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    },
+    {
+      "post_no": "post14",
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "url": "https://blog.naver.com/lifenknow/224460001188"
+    }
+  ],
+  "tags": [
+    "#사막달팽이",
+    "#대영박물관달팽이",
+    "#자연의신비",
+    "#생물상식",
+    "#여름잠",
+    "#극한생존",
+    "#역사속실화",
+    "#동물상식",
+    "#과학상식",
+    "#오늘의지식"
+  ],
+  "refs": "Natural History Museum London Archives (William Baird's 1850 Account of Eremina desertorum) / Today I Learned"
+}

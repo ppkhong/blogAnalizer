@@ -1,0 +1,90 @@
+{
+  "query": "제육볶음 레시피",
+  "collected_at": "2026-11-12 00:15:11 KST",
+  "mate": {
+    "topic": "레시피 주제 네이버 메이트",
+    "mates": [
+      {
+        "rank": 1,
+        "name": "매력있는 쑤",
+        "platform": "블로그",
+        "quote_count": "176만 인용",
+        "description": "다양한 요리 레시피와 일상생활에 유용한 정보를 공유하는 블로그입니다.",
+        "url": "https://blog.naver.com/lovingssu"
+      },
+      {
+        "rank": 2,
+        "name": "보루빵",
+        "platform": "블로그",
+        "quote_count": "439만 인용",
+        "description": "보루빵네 먹고놀고사는 이야기는 다양한 집밥 레시피와 일상생활을 공유하는 블로그입니다.",
+        "url": "https://blog.naver.com/boru130"
+      },
+      {
+        "rank": 3,
+        "name": "행운",
+        "platform": "블로그",
+        "quote_count": "418만 인용",
+        "description": "행복이 넘치는 집 블로그는 다양한 요리 레시피와 간단한 요리법을 공유하는 블로그입니다.",
+        "url": "https://blog.naver.com/ilovezzangv2"
+      },
+      {
+        "rank": 4,
+        "name": "지나",
+        "platform": "블로그",
+        "quote_count": "793만 인용",
+        "description": "지나의 쉬운 집밥 레시피 블로그는 다양한 집밥 메뉴와 간단한 요리법을 소개하는 블로그입니다.",
+        "url": "https://blog.naver.com/jalee3228"
+      },
+      {
+        "rank": 5,
+        "name": "심플민",
+        "platform": "블로그",
+        "quote_count": "2,448만 인용",
+        "description": "다양한 한식 레시피와 간단한 요리법을 소개하는 블로그입니다.",
+        "url": "https://blog.naver.com/simplemin_life"
+      },
+      {
+        "rank": 6,
+        "name": "중년아빠 백호",
+        "platform": "블로그",
+        "quote_count": "510만 인용",
+        "description": "중년아빠 백호의 다양한 레시피와 음식 관련 정보를 공유하는 블로그입니다.",
+        "url": "https://blog.naver.com/wtiger5v"
+      },
+      {
+        "rank": 7,
+        "name": "민민냠냠",
+        "platform": "블로그",
+        "quote_count": "240만 인용",
+        "description": "다양한 요리 레시피와 맛집 정보를 공유하는 블로그입니다.",
+        "url": "https://blog.naver.com/yoco0930"
+      },
+      {
+        "rank": 8,
+        "name": "MJ의후다닥레시피",
+        "platform": "블로그",
+        "quote_count": "3,882만 인용",
+        "description": "다양한 레시피와 요리 정보를 공유하는 블로그입니다.",
+        "url": "https://blog.naver.com/mj_hudadak"
+      },
+      {
+        "rank": 9,
+        "name": "사부작 유주부",
+        "platform": "블로그",
+        "quote_count": "238만 인용",
+        "description": "사부작 유주부의 JS home 블로그는 다양한 요리 레시피와 홈베이킹, 여행 경험을 공유하는 블로그입니다.",
+        "url": "https://blog.naver.com/cakegirl79"
+      },
+      {
+        "rank": 10,
+        "name": "떡을사랑하는사람들 [떡사사,떡재료,떡만들기,전통떡,떡집창업]",
+        "platform": "카페",
+        "quote_count": "65.2만 인용",
+        "description": "설기떡의 식감 개선부터 찹쌀가루 돌로라 방법까지 떡 제조 과정의 기술적 난제를 해결하는 질의응답 공간",
+        "url": "https://cafe.naver.com/dduck05"
+      }
+    ]
+  },
+  "keyword_challenge": []
+}

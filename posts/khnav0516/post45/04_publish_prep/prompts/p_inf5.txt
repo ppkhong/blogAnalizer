@@ -1,0 +1,2 @@
+Title: "검사보다 먼저 할 일". Step guide: "1 균형 잡힌 식단 챙기기", "2 꾸준한 운동 습관 들이기", "3 유산균은 기능성 고시 수준으로 보기", "4 증상이 이어지면 내과 상담", Bottom banner in Korean only: "현시점엔 생활습관이 먼저라는 게 전문가 조언".
+Flat vector infographic, ivory #F7F4EE background, deep teal #12545A and coral #E4816B accents, rounded 24px cards, clean Noto Sans KR style, dense grid layout, thin table borders, consistent 8px spacing. Render ONLY the Korean strings listed below, spelled exactly as given. No English words, no Chinese characters, no extra text, no watermark, no logo, no URL.

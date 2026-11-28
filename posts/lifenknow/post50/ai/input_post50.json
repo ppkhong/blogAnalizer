@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post50",
+  "topic": "지식교양",
+  "category": "최신 과학 뉴스",
+  "topic_sheet_id": 57,
+  "history_sheet_no": 98,
+  "keyword": "화성 위성 포보스 탐사선 MMX",
+  "title": "세계 최초로 화성의 달 '포보스'에 내려앉아 흙을 퍼 오는 우주 탐사선 MMX의 비밀",
+  "main_title": "세계 최초로 화성의 달 '포보스'에 내려앉아 흙을 퍼 오는 우주 탐사선 MMX의 비밀",
+  "sub_title": "\"화성의 두 달은 어디서 왔을까?\" — 천문학 최대 미스터리를 풀 화성 위성 샘플 리턴 프로젝트",
+  "hero_headline": "\"화성의 달에서 흙을 퍼 온다?\"",
+  "hero_sub": "천문학 최대 미스터리를 풀 세계 최초 화성 위성 왕복 탐사선 MMX",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-15",
+  "chars_no_space": 1445,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_화성위성포보스탄생가설비교.png",
+      "subhead": "소행성이 붙잡힌 걸까, 거대 충돌의 파편일까? 화성 위성의 미스터리"
+    },
+    {
+      "file": "02_인포_소제목2_화성위성탐사선MMX핵심스펙.png",
+      "subhead": "세계 최초로 화성 위성 흙 10g을 퍼 오는 MMX 탐사선의 임무"
+    },
+    {
+      "file": "03_인포_소제목3_포보스샘플리턴과학적가치3가지.png",
+      "subhead": "화성의 물과 생명의 역사까지 한꺼번에 밝혀낼 결정적 열쇠"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post25",
+      "title": "나무는 혼자 살지 않는다: 땅속 곰팡이 통신망 '우드 와이드 웹'의 과학",
+      "url": "https://blog.naver.com/lifenknow/224460098987"
+    },
+    {
+      "post_no": "post18",
+      "title": "오리너구리가 처음 학계에 보고됐을 때 과학자들이 '가짜 박제'라고 비웃은 사연",
+      "url": "https://blog.naver.com/lifenknow/224460072909"
+    },
+    {
+      "post_no": "post14",
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "url": "https://blog.naver.com/lifenknow/224460001188"
+    }
+  ],
+  "tags": [
+    "#화성위성",
+    "#포보스",
+    "#데이모스",
+    "#MMX탐사선",
+    "#화성위성탐사",
+    "#샘플리턴",
+    "#JAXA",
+    "#우주탐사",
+    "#최신과학뉴스",
+    "#지식교양"
+  ],
+  "refs": "Earth, Planets and Space (2021) 'Martian Moons eXploration (MMX): conceptual study results of the spacecraft system' by JAXA / NASA Science / Nature Astronomy"
+}

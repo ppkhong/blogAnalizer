@@ -1,16 +1,49 @@
-# Python
+# macOS / OS / Editor
+.DS_Store
+.AppleDouble
+.LSOverride
+.vscode/
+.idea/
+
+# Python & Virtual Environments
+.venv/
 backend/.venv/
 __pycache__/
 *.py[cod]
 *$py.class
-.env
 
 # Node / Frontend
+node_modules/
 frontend/node_modules/
 frontend/dist/
-*.log
 
-# OS / Editor
-.DS_Store
-.vscode/
-.idea/
+# Logs & Cache
+*.log
+logs/
+publish_run.log
+.cache/
+
+# Secrets & Credentials — 절대 커밋 금지
+.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example.template
+credentials.json.enc
+cred_passphrase.key
+/web-dashboard/users.properties
+
+# Chrome Profiles & Naver Login Cookie Cache — 절대 커밋 금지
+.chrome_profile*/
+debug_login_*.png
+data/.ca_cookies*.json
+data/.ca_channels.json
+
+# Work-in-progress workspace intermediates
+_workspace/**/00_input/
+_workspace/**/02_composition/titles.md
+_workspace/**/02_composition/angle.md
+_workspace/**/02_composition/outline.md
+_workspace/**/05_analytics/metrics.md
+RELEASE/
+genspark/

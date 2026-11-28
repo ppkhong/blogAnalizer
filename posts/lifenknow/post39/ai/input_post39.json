@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post39",
+  "topic": "지식교양",
+  "category": "일상 속 과학",
+  "topic_sheet_id": 54,
+  "history_sheet_no": 87,
+  "keyword": "물 끓일 때 기포 생기는 이유",
+  "title": "물 끓일 때 100도도 안 됐는데 냄비 바닥에 기포가 먼저 맺히는 이유",
+  "main_title": "물 끓일 때 100도도 안 됐는데 냄비 바닥에 기포가 먼저 맺히는 이유",
+  "sub_title": "\"수증기가 아니라 공기였다?\" — 끓기 전 냄비 벽면에 붙는 작은 거품의 과학적 정체",
+  "hero_headline": "\"수증기가 아니라 공기였다?\"",
+  "hero_sub": "끓기 전 냄비 벽면에 붙는 작은 거품의 과학적 정체",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-08",
+  "chars_no_space": 1418,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_물끓일때기포정체.png",
+      "subhead": "50~60도부터 냄비 벽면에 다닥다닥 맺히는 작은 거품의 정체"
+    },
+    {
+      "file": "02_인포_소제목2_초기공기방울vs수증기기포비교.png",
+      "subhead": "온도가 올라갈수록 물속 공기가 밖으로 쫓겨나는 용해도 법칙"
+    },
+    {
+      "file": "03_인포_소제목3_물온도별기포변화3단계.png",
+      "subhead": "100도 진짜 끓음의 시작과 금속 냄비 미세 틈새의 핵생성 원리"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post01",
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "url": "https://blog.naver.com/lifenknow/224451824363"
+    },
+    {
+      "post_no": "post11",
+      "title": "매운 음식을 먹을 때 땀이 나고 콧물이 쏟아지는 뇌의 착각 (TRPV1)",
+      "url": "https://blog.naver.com/lifenknow/224459991176"
+    },
+    {
+      "post_no": "post25",
+      "title": "5천만 개가 팔릴 때까지 아무도 몰랐던 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "url": "https://blog.naver.com/lifenknow/224460097354"
+    }
+  ],
+  "tags": [
+    "#물끓일때기포",
+    "#냄비바닥기포",
+    "#기체의용해도",
+    "#용존산소",
+    "#수증기기포차이",
+    "#핵생성원리",
+    "#일상속과학",
+    "#생활화학",
+    "#과학상식",
+    "#지식교양"
+  ],
+  "refs": "USGS Water Science School (Dissolved Oxygen and Temperature) / American Chemical Society / AskScience Physics"
+}

@@ -1,0 +1,327 @@
+{
+  "channel_id": "lifenknow",
+  "service": "naver_blog",
+  "date": "2026-11-27",
+  "collected_at": "2026-11-28 09:00 KST",
+  "view_count_series": [
+    {
+      "date": "2026-11-13",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-14",
+      "metricValue": 29
+    },
+    {
+      "date": "2026-11-15",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-16",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-17",
+      "metricValue": 21
+    },
+    {
+      "date": "2026-11-18",
+      "metricValue": 23
+    },
+    {
+      "date": "2026-11-19",
+      "metricValue": 19
+    },
+    {
+      "date": "2026-11-20",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-21",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-22",
+      "metricValue": 13
+    },
+    {
+      "date": "2026-11-23",
+      "metricValue": 9
+    },
+    {
+      "date": "2026-11-24",
+      "metricValue": 18
+    },
+    {
+      "date": "2026-11-25",
+      "metricValue": 18
+    },
+    {
+      "date": "2026-11-26",
+      "metricValue": 20
+    },
+    {
+      "date": "2026-11-27",
+      "metricValue": 11
+    }
+  ],
+  "cv_ranks": [
+    {
+      "rank": 1,
+      "title": "위스키 2병 주고 샀다고? 아디다스 3줄의 유래",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460067916",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460067916",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460067916/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460067916/cv",
+      "createdAt": 1793508000000
+    },
+    {
+      "rank": 1,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224464057776",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464057776",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464057776/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464057776/cv",
+      "createdAt": 1793925600000
+    },
+    {
+      "rank": 1,
+      "title": "꽃이 사람처럼 36도까지 열을 낸다? 스스로 체온을 11도 올리는 시체꽃의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224469649938",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469649938",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469649938/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469649938/cv",
+      "createdAt": 1794348000000
+    },
+    {
+      "rank": 4,
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460007055",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460007055",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460007055/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460007055/cv",
+      "createdAt": 1793504400000
+    },
+    {
+      "rank": 4,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460070155",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460070155",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460070155/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460070155/cv",
+      "createdAt": 1793508600000
+    },
+    {
+      "rank": 4,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464055018",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464055018",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464055018/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464055018/cv",
+      "createdAt": 1793835000000
+    },
+    {
+      "rank": 4,
+      "title": "\"스웨덴 도로 표지판이었다?\" — 맥북 커맨드 키(⌘)  탄생 비화",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464055725",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464055725",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464055725/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464055725/cv",
+      "createdAt": 1793838600000
+    },
+    {
+      "rank": 4,
+      "title": "\"수증기가 아니라 공기였다?\" — 끓기 전 냄비 벽면에 붙는 작은 거품의 과학적 정체",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469311852",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469311852",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469311852/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469311852/cv",
+      "createdAt": 1794264000000
+    }
+  ],
+  "referrer_domains": [
+    {
+      "referrerDomain": "네이버 통합검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.5
+    },
+    {
+      "referrerDomain": "네이버 통합검색_PC",
+      "isSearchEngine": true,
+      "ratio": 0.3
+    },
+    {
+      "referrerDomain": "네이버 블로그_모바일",
+      "isSearchEngine": false,
+      "ratio": 0.2
+    }
+  ],
+  "referrer_queries": [
+    {
+      "date": "2026-11-27",
+      "totalMetric": 11,
+      "searchRatio": 0.8,
+      "topN": [
+        {
+          "searchQuery": "ai 처럼 보이는 이유",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=ai+%EC%B2%98%EB%9F%BC+%EB%B3%B4%EC%9D%B4%EB%8A%94+%EC%9D%B4%EC%9C%A0",
+          "ratio": 0.1
+        },
+        {
+          "searchQuery": "cilantro 고수",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=cilantro+%EA%B3%A0%EC%88%98",
+          "ratio": 0.1
+        },
+        {
+          "searchQuery": "맥북 기호 모양",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EB%A7%A5%EB%B6%81+%EA%B8%B0%ED%98%B8+%EB%AA%A8%EC%96%91",
+          "ratio": 0.1
+        },
+        {
+          "searchQuery": "생수물속 기포",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%83%9D%EC%88%98%EB%AC%BC%EC%86%8D+%EA%B8%B0%ED%8F%AC",
+          "ratio": 0.1
+        },
+        {
+          "searchQuery": "아디다스 어원",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4+%EC%96%B4%EC%9B%90",
+          "ratio": 0.1
+        },
+        {
+          "searchQuery": "우사인 볼트 시속 속도",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8+%EB%B3%BC%ED%8A%B8+%EC%8B%9C%EC%86%8D+%EC%86%8D%EB%8F%84",
+          "ratio": 0.1
+        },
+        {
+          "searchQuery": "우사인볼트 척추",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%EC%B2%99%EC%B6%94",
+          "ratio": 0.1
+        },
+        {
+          "searchQuery": "체커",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%B2%B4%EC%BB%A4",
+          "ratio": 0.1
+        }
+      ]
+    }
+  ],
+  "article_details": [
+    {
+      "rank": 1,
+      "title": "위스키 2병 주고 샀다고? 아디다스 3줄의 유래",
+      "content_id": "http://blog.naver.com/lifenknow/224460067916",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4+%EC%96%B4%EC%9B%90",
+          "searchQuery": "아디다스 어원",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224464057776",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8+%EB%B3%BC%ED%8A%B8+%EC%8B%9C%EC%86%8D+%EC%86%8D%EB%8F%84",
+          "searchQuery": "우사인 볼트 시속 속도",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%EC%B2%99%EC%B6%94",
+          "searchQuery": "우사인볼트 척추",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "title": "꽃이 사람처럼 36도까지 열을 낸다? 스스로 체온을 11도 올리는 시체꽃의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224469649938",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 블로그_모바일",
+          "isSearchEngine": false,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": []
+    },
+    {
+      "rank": 4,
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "content_id": "http://blog.naver.com/lifenknow/224460007055",
+      "cv": 1,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=ai+%EC%B2%98%EB%9F%BC+%EB%B3%B4%EC%9D%B4%EB%8A%94+%EC%9D%B4%EC%9C%A0",
+          "searchQuery": "ai 처럼 보이는 이유",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224460070155",
+      "cv": 1,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=cilantro+%EA%B3%A0%EC%88%98",
+          "searchQuery": "cilantro 고수",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    }
+  ]
+}

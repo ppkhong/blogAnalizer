@@ -1,0 +1,70 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post04",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 63,
+  "history_sheet_no": 48,
+  "keyword": "최초의 인터넷 메시지 LO",
+  "title": "최초의 인터넷 메시지 LO, 10월 29일 인터넷의 날 탄생 비화",
+  "main_title": "최초의 인터넷 메시지 LO, 10월 29일 인터넷의 날 탄생 비화",
+  "sub_title": "\"G를 치는 순간 멈춰버렸다\" — 1969년 그날 밤 연구원들이 목격한 첫 두 글자",
+  "hero_headline": "\"G를 치는 순간 멈춰버렸다\"",
+  "hero_sub": "1969년 그날 밤 연구원들이 목격한 첫 두 글자",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-29",
+  "chars_no_space": 1345,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "A안 (00_메인_실사_A_인물모니터관찰.png)",
+  "main_image_candidates": {
+    "A": "00_메인_실사_A_인물모니터관찰.png",
+    "B": "00_메인_실사_B_빈티지터미널.png",
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_최초인터넷메시지LO.png",
+      "subhead": "1969년 10월 29일 밤 10시 30분, 560km를 연결한 실험"
+    },
+    {
+      "file": "02_인포_소제목2_그날밤실험타임라인.png",
+      "subhead": "LOGIN을 치려다 G에서 서버가 다운된 역사의 순간"
+    },
+    {
+      "file": "03_인포_소제목3_세계2위한국인터넷역사.png",
+      "subhead": "미국에 이어 세계 두 번째로 인터넷을 연결한 나라, 한국"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post15",
+      "title": "피가 물처럼 투명한 유일한 척추동물, 남극빙어는 어떻게 숨 쉴까?",
+      "url": "https://blog.naver.com/lifenknow/224460007055"
+    },
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    },
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    }
+  ],
+  "tags": [
+    "#인터넷의날",
+    "#10월29일",
+    "#최초의인터넷메시지",
+    "#아파넷",
+    "#IT역사",
+    "#역사상식",
+    "#어원상식",
+    "#한국인터넷역사",
+    "#전길남박사",
+    "#오늘의역사"
+  ],
+  "refs": "UCLA Kleinrock Center for Internet Studies (ARPANET First Transmission Log, Oct 29, 1969) / 한국인터넷진흥원(KISA) 한국 인터넷 역사 프로젝트 (1982 SDN)"
+}

@@ -1,0 +1,59 @@
+{
+  "blog_id": "khnav0516",
+  "post": "post42",
+  "topic": "건강",
+  "age_axis": "40·60대",
+  "keyword": "체온 36.5 정상 근거",
+  "title": "\"열이 없다는데 오한\" 체온 36.5 정상 근거와 발열 기준",
+  "title_note": "3번 확정 · 앵글 수정안 A(내 평소 체온 기준선) 채택",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-27",
+  "chars_no_space": 1358,
+  "subheads": 5,
+  "main_image": "main_A.png",
+  "main_image_url": "https://www.genspark.ai/api/files/s/PtkJxvR8",
+  "info_images": [
+    {
+      "file": "info_1.png",
+      "url": "https://www.genspark.ai/api/files/s/Z6FPlybe",
+      "subhead": "36.5도는 평균값이에요"
+    },
+    {
+      "file": "info_2.png",
+      "url": "https://www.genspark.ai/api/files/s/8UiuZmJN",
+      "subhead": "발열 기준은 부위마다 달라요"
+    },
+    {
+      "file": "info_3.png",
+      "url": "https://www.genspark.ai/api/files/s/1gdToCbm",
+      "subhead": "같은 사람도 하루에 0.5도"
+    },
+    {
+      "file": "info_4.png",
+      "url": "https://www.genspark.ai/api/files/s/Q3Bomd3R",
+      "subhead": "40·60대는 열이 잘 안 올라요"
+    },
+    {
+      "file": "info_5.png",
+      "url": "https://www.genspark.ai/api/files/s/wttoIdNt",
+      "subhead": "이럴 땐 병원 상담을"
+    }
+  ],
+  "tags": [
+    "#체온365정상근거",
+    "#정상체온",
+    "#발열기준",
+    "#오한",
+    "#체온계",
+    "#기초체온",
+    "#40대건강",
+    "#50대건강",
+    "#60대건강",
+    "#건강상식"
+  ],
+  "sources_count": 16,
+  "facts_count": 20,
+  "factcheck": "A PASS / B PASS",
+  "series": "건강 상식 오해교정 클러스터 1편"
+}

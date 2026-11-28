@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post13",
+  "topic": "지식교양",
+  "category": "오해와 진실 (팩트체크)",
+  "topic_sheet_id": 19,
+  "history_sheet_no": 61,
+  "keyword": "올림픽 오륜기 색깔 의미",
+  "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+  "main_title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+  "sub_title": "\"파란색=유럽이 아니었다?\" — 오륜기 5가지 색상이 5대륙을 뜻한다는 오랜 오해",
+  "hero_headline": "\"파란색=유럽이 아니었다?\"",
+  "hero_sub": "오륜기 5가지 색상이 5대륙을 뜻한다는 오랜 오해",
+  "url": "https://blog.naver.com/lifenknow/224459994832",
+  "status": "발행완료",
+  "date": "2026-10-30",
+  "chars_no_space": 1364,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_오륜기색상진짜이유.png",
+      "subhead": "파랑은 유럽, 노랑은 아시아? 1951년에 삭제된 잘못된 상식"
+    },
+    {
+      "file": "02_인포_소제목2_대륙별색상오해비교.png",
+      "subhead": "흰색 바탕을 포함한 6가지 색으로 세상 모든 국기를 품다"
+    },
+    {
+      "file": "03_인포_소제목3_오륜기숨은상식.png",
+      "subhead": "1914년이 아닌 1920년에 처음 걸린 오륜기의 숨은 역사"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post15",
+      "title": "피가 물처럼 투명한 유일한 척추동물, 남극빙어는 어떻게 숨 쉴까?",
+      "url": "https://blog.naver.com/lifenknow/224460007055"
+    },
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    },
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    }
+  ],
+  "tags": [
+    "#올림픽오륜기",
+    "#오륜기색깔",
+    "#오해와진실",
+    "#팩트체크",
+    "#상식퀴즈",
+    "#스포츠역사",
+    "#쿠베르탱",
+    "#세계사상식",
+    "#역사상식",
+    "#오늘의지식"
+  ],
+  "refs": "International Olympic Committee (Olympic Charter Rule 8) / Pierre de Coubertin (1931 Olympic Review)"
+}

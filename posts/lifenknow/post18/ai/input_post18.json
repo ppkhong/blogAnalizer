@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post18",
+  "topic": "지식교양",
+  "category": "최신 과학 뉴스",
+  "topic_sheet_id": 13,
+  "history_sheet_no": 66,
+  "keyword": "갑오징어 마시멜로 테스트 지능",
+  "title": "더 맛있는 새우 먹으려고 130초 참는 갑오징어, 마시멜로 테스트 통과",
+  "main_title": "더 맛있는 새우 먹으려고 130초 참는 갑오징어, 마시멜로 테스트 통과",
+  "sub_title": "\"새우 먹으려고 130초 참는다?\" — 마시멜로 테스트 통과한 갑오징어의 놀라운 지능",
+  "hero_headline": "\"새우 먹으려고 130초 참는다?\"",
+  "hero_sub": "마시멜로 테스트 통과한 갑오징어의 놀라운 지능",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-30",
+  "chars_no_space": 1467,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_갑오징어마시멜로테스트.png",
+      "subhead": "눈앞의 먹이를 참고 저녁 메뉴를 기다린 최초의 무척추동물"
+    },
+    {
+      "file": "02_인포_소제목2_척추동물vs갑오징어비교.png",
+      "subhead": "오래 참는 개체일수록 학습 능력과 지능도 높았다"
+    },
+    {
+      "file": "03_인포_소제목3_갑오징어놀라운뇌능력.png",
+      "subhead": "포식자를 피해 은신하며 사냥 타이밍을 재는 전략가의 뇌"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    },
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    },
+    {
+      "post_no": "post24",
+      "title": "강아지를 쓰다듬는 것만으로 다가올 스트레스까지 예방된다는 뇌과학 연구",
+      "url": "https://blog.naver.com/lifenknow/224460095106"
+    }
+  ],
+  "tags": [
+    "#갑오징어지능",
+    "#마시멜로테스트",
+    "#최신과학뉴스",
+    "#동물행동학",
+    "#케임브리지연구",
+    "#무척추동물",
+    "#뇌과학",
+    "#진화생물학",
+    "#바다생물",
+    "#오늘의과학"
+  ],
+  "refs": "Alexandra K. Schnell et al., Proceedings of the Royal Society B (2021, Cuttlefish exert self-control in a delay of gratification task) / IFLScience"
+}

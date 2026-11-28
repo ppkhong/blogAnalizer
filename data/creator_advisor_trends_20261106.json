@@ -1,0 +1,491 @@
+{
+  "channel_id": "lifenknow",
+  "channel_name": "궁금증 해결소",
+  "target_date": "2026. 11. 06.",
+  "collected_at": "2026-11-07 14:49 KST",
+  "categories": {
+    "요리·레시피": {
+      "inflow_rank": 10,
+      "queries": []
+    },
+    "IT·컴퓨터": {
+      "inflow_rank": 13,
+      "queries": []
+    },
+    "패션·미용": {
+      "inflow_rank": 3,
+      "queries": []
+    },
+    "비즈니스·경제": {
+      "inflow_rank": 8,
+      "queries": []
+    },
+    "영화": {
+      "inflow_rank": 22,
+      "queries": []
+    },
+    "게임": {
+      "inflow_rank": 20,
+      "queries": []
+    },
+    "국내여행": {
+      "inflow_rank": 2,
+      "queries": []
+    },
+    "세계여행": {
+      "inflow_rank": 5,
+      "queries": []
+    },
+    "맛집": {
+      "inflow_rank": 1,
+      "queries": []
+    },
+    "상품리뷰": {
+      "inflow_rank": 4,
+      "queries": []
+    },
+    "육아·결혼": {
+      "inflow_rank": 6,
+      "queries": []
+    },
+    "일상·생각": {
+      "inflow_rank": 7,
+      "queries": []
+    },
+    "건강·의학": {
+      "inflow_rank": 9,
+      "queries": []
+    },
+    "교육·학문": {
+      "inflow_rank": 11,
+      "queries": []
+    },
+    "스타·연예인": {
+      "inflow_rank": 12,
+      "queries": []
+    },
+    "인테리어·DIY": {
+      "inflow_rank": 14,
+      "queries": []
+    },
+    "자동차": {
+      "inflow_rank": 15,
+      "queries": []
+    },
+    "취미": {
+      "inflow_rank": 16,
+      "queries": []
+    },
+    "스포츠": {
+      "inflow_rank": 17,
+      "queries": []
+    },
+    "방송": {
+      "inflow_rank": 18,
+      "queries": []
+    },
+    "드라마": {
+      "inflow_rank": 19,
+      "queries": []
+    },
+    "사회·정치": {
+      "inflow_rank": 21,
+      "queries": []
+    },
+    "공연·전시": {
+      "inflow_rank": 23,
+      "queries": []
+    },
+    "문학·책": {
+      "inflow_rank": 24,
+      "queries": []
+    },
+    "반려동물": {
+      "inflow_rank": 25,
+      "queries": []
+    },
+    "음악": {
+      "inflow_rank": 26,
+      "queries": []
+    },
+    "어학·외국어": {
+      "inflow_rank": 27,
+      "queries": []
+    },
+    "만화·애니": {
+      "inflow_rank": 28,
+      "queries": []
+    },
+    "원예·재배": {
+      "inflow_rank": 29,
+      "queries": []
+    },
+    "좋은글·이미지": {
+      "inflow_rank": 30,
+      "queries": []
+    },
+    "사진": {
+      "inflow_rank": 31,
+      "queries": []
+    },
+    "미술·디자인": {
+      "inflow_rank": 32,
+      "queries": []
+    },
+    "30-34세 여자": {
+      "inflow_rank": 1,
+      "queries": []
+    },
+    "35-39세 여자": {
+      "inflow_rank": 2,
+      "queries": []
+    },
+    "25-29세 여자": {
+      "inflow_rank": 3,
+      "queries": []
+    },
+    "40-44세 여자": {
+      "inflow_rank": 4,
+      "queries": []
+    },
+    "45-49세 여자": {
+      "inflow_rank": 5,
+      "queries": []
+    },
+    "40-44세 남자": {
+      "inflow_rank": 6,
+      "queries": []
+    },
+    "19-24세 여자": {
+      "inflow_rank": 7,
+      "queries": []
+    },
+    "35-39세 남자": {
+      "inflow_rank": 8,
+      "queries": []
+    },
+    "50-54세 여자": {
+      "inflow_rank": 9,
+      "queries": []
+    }
+  },
+  "demographics": {},
+  "main_inflow_domains": [
+    {
+      "referrerDomain": "네이버 메인_모바일_홈판",
+      "ratio_pct": 78.35
+    },
+    {
+      "referrerDomain": "네이버 메인_PC",
+      "ratio_pct": 7.58
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일",
+      "ratio_pct": 3.32
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일_스포츠판",
+      "ratio_pct": 2.63
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일_엔터판",
+      "ratio_pct": 1.6
+    }
+  ],
+  "main_inflow_top_posts": [
+    {
+      "rank": 1,
+      "title": "\"공식 발표\"가 열애 아니었다...성시경♥문가영, 내년 1월 하노이 MC 확정",
+      "url": "https://blog.naver.com/whdgus269/224463162202"
+    },
+    {
+      "rank": 2,
+      "title": "8년 사귄 동성 연인과 논밭 결혼식? 우승자 김나라 축하하러 달려간 차정원의 모습",
+      "url": "https://blog.naver.com/ynr053/224462594481"
+    },
+    {
+      "rank": 3,
+      "title": "요즘 엄마들이 몽클 대신 입는다는 100만원대 김지원 패딩",
+      "url": "https://blog.naver.com/orotday/224465006276"
+    },
+    {
+      "rank": 4,
+      "title": "'사과문 올리고 차단?' 계약결혼 정민현, 최정현과 결별 증거 어디? 인스타 프로필 과거",
+      "url": "https://blog.naver.com/daillystorytomorrow/224464597567"
+    },
+    {
+      "rank": 5,
+      "title": "기자들도 당황했다.. 레드카펫에 '인터넷 쇼핑몰 드레스' 입고 온 연예인",
+      "url": "https://blog.naver.com/adorable_468/224461680786"
+    },
+    {
+      "rank": 6,
+      "title": "명품 협찬 끊겼다던 김민희.. 칸에서 입은 드레스는?",
+      "url": "https://blog.naver.com/rongnews/224436138907"
+    },
+    {
+      "rank": 7,
+      "title": "모델 출신들 사이에서... 160cm 키로도 살아남은 33세 이세영 패션",
+      "url": "https://blog.naver.com/orotday/224465334546"
+    },
+    {
+      "rank": 8,
+      "title": "‘결국 3시즌 만에 LG를 떠난 염경엽 감독의 애제자’ 재취업을 노리고 있는 이 선수, LG 김주온(KBO)",
+      "url": "https://blog.naver.com/agentwannabe/224465367279"
+    },
+    {
+      "rank": 9,
+      "title": "이요원이 23살에 낳은 23살 딸... 모자이크 뚫고 나오는 비주얼과 트위드 패션",
+      "url": "https://blog.naver.com/miming_z/224466119287"
+    },
+    {
+      "rank": 10,
+      "title": "결혼 7년 만에 기다리던 소식.. 내년 2월 첫딸 품에 안는 배우·골퍼 부부",
+      "url": "https://blog.naver.com/aid3800/224460638241"
+    },
+    {
+      "rank": 11,
+      "title": "\"180cm 여자배구 선수가 수영복 사진으로 다시 화제?\" 그런데 국내에서는 전혀 다른 이야기가 나왔다",
+      "url": "https://blog.naver.com/ehdwns3405/224465217136"
+    },
+    {
+      "rank": 12,
+      "title": "02년생 서양인 옆에서 밀리지 않은 비주얼 보여준 78세 동양인",
+      "url": "https://blog.naver.com/somethingthatilove/224466323088"
+    },
+    {
+      "rank": 13,
+      "title": "“치마 길이 실화냐?”…초미니 입었는데 재벌집 막내딸 같은 28세 여배우",
+      "url": "https://blog.naver.com/qnxkzk369/224461413916"
+    },
+    {
+      "rank": 14,
+      "title": "\"국가대표도 아니고 프로레슨도 안 받았다.\" 최예지 프로, 독학으로 상금 5000만원",
+      "url": "https://blog.naver.com/cafriberry/224455604431"
+    },
+    {
+      "rank": 15,
+      "title": "'한화로 쫓겨나나?' 롯데 외야수 황성빈, 김호령 영입설에 밀린 입지 어디? (방출 트레이드)",
+      "url": "https://blog.naver.com/thermdlkitchen/224464816182"
+    },
+    {
+      "rank": 16,
+      "title": "'최태원 이혼 끝나자마자 뚝' SK하이닉스 140만원 붕괴...삼성전자 21만원대 급락",
+      "url": "https://blog.naver.com/kimje0920/224464044469"
+    },
+    {
+      "rank": 17,
+      "title": "\"공개되자마자 넷플릭스 1위 찍더니..\" 3주간 전세계 홀린 한국 영화 | 출연진 줄거리 제8일의 밤",
+      "url": "https://blog.naver.com/s2_yuna/224462922756"
+    },
+    {
+      "rank": 18,
+      "title": "당구여신 정수빈 긴장하겠는데?.. \"중계석에 등장한 조예은\", 인형이 말을 하네",
+      "url": "https://blog.naver.com/samsic2016/224462716649"
+    },
+    {
+      "rank": 19,
+      "title": "45세, 데뷔 25년 차인데 20대 아이돌 옆에 세워도 될까? 블랙 스트랩리스 드레스부터 변호사 수트까지 '굿파트너2' 배우 인스타 패션",
+      "url": "https://blog.naver.com/thatgirl_daily/224460865499"
+    },
+    {
+      "rank": 20,
+      "title": "2027년 공무원 봉급표 3.9% 인상 후 입금액은?",
+      "url": "https://blog.naver.com/eveningup/224466078049"
+    }
+  ],
+  "category_comparison": [
+    {
+      "group": "취미·여가·여행",
+      "category": "맛집",
+      "cv_index": 100,
+      "average_duration": "126.0초 (2분 6초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "패션·미용",
+      "cv_index": 78,
+      "average_duration": "108.1초 (1분 48초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "비즈니스·경제",
+      "cv_index": 62,
+      "average_duration": "193.0초 (3분 13초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "국내여행",
+      "cv_index": 50,
+      "average_duration": "155.3초 (2분 35초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "상품리뷰",
+      "cv_index": 49,
+      "average_duration": "129.3초 (2분 9초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "일상·생각",
+      "cv_index": 47,
+      "average_duration": "154.1초 (2분 34초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "세계여행",
+      "cv_index": 38,
+      "average_duration": "196.4초 (3분 16초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "육아·결혼",
+      "cv_index": 36,
+      "average_duration": "150.7초 (2분 31초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "스포츠",
+      "cv_index": 34,
+      "average_duration": "141.4초 (2분 21초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "건강·의학",
+      "cv_index": 30,
+      "average_duration": "166.9초 (2분 47초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "인테리어·DIY",
+      "cv_index": 26,
+      "average_duration": "144.1초 (2분 24초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "스타·연예인",
+      "cv_index": 25,
+      "average_duration": "130.7초 (2분 11초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "교육·학문",
+      "cv_index": 24,
+      "average_duration": "203.4초 (3분 23초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "자동차",
+      "cv_index": 21,
+      "average_duration": "143.2초 (2분 23초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "요리·레시피",
+      "cv_index": 20,
+      "average_duration": "212.2초 (3분 32초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "IT·컴퓨터",
+      "cv_index": 20,
+      "average_duration": "230.8초 (3분 51초 - 체류 2위)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "방송",
+      "cv_index": 13,
+      "average_duration": "161.1초 (2분 41초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "취미",
+      "cv_index": 12,
+      "average_duration": "154.6초 (2분 35초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "드라마",
+      "cv_index": 12,
+      "average_duration": "170.3초 (2분 50초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "게임",
+      "cv_index": 10,
+      "average_duration": "325.6초 (5분 26초 - 체류 1위)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "사회·정치",
+      "cv_index": 7,
+      "average_duration": "183.3초 (3분 3초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "문학·책",
+      "cv_index": 7,
+      "average_duration": "178.0초 (2분 58초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "영화",
+      "cv_index": 5,
+      "average_duration": "169.0초 (2분 49초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "공연·전시",
+      "cv_index": 5,
+      "average_duration": "157.3초 (2분 37초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "반려동물",
+      "cv_index": 5,
+      "average_duration": "138.6초 (2분 19초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "음악",
+      "cv_index": 4,
+      "average_duration": "210.8초 (3분 31초)"
+    },
+    {
+      "group": "지식·동향",
+      "category": "어학·외국어",
+      "cv_index": 4,
+      "average_duration": "219.9초 (3분 40초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "만화·애니",
+      "cv_index": 4,
+      "average_duration": "158.5초 (2분 39초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "좋은글·이미지",
+      "cv_index": 4,
+      "average_duration": "157.8초 (2분 38초)"
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "미술·디자인",
+      "cv_index": 3,
+      "average_duration": "196.8초 (3분 17초)"
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "원예·재배",
+      "cv_index": 2,
+      "average_duration": "167.1초 (2분 47초)"
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "사진",
+      "cv_index": 2,
+      "average_duration": "129.3초 (2분 9초)"
+    }
+  ]
+}

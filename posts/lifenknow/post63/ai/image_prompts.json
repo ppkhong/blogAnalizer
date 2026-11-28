@@ -1,0 +1,66 @@
+{
+  "images": [
+    {
+      "file": "01_인포_메인_나뭇잎오해vs책장어원비교.png",
+      "kind": "info",
+      "render": {
+        "layout": "compare",
+        "title": "'Turn over a new leaf'의 진짜 뜻은?",
+        "title_em": "흔한 나뭇잎 오해 vs 실제 인쇄술 어원",
+        "columns": [
+          {
+            "label": "흔한 직역 오해 (식물의 나뭇잎)",
+            "text": "숲속의 낙엽이나 푸른 나뭇잎을 뒤집으며 계절의 변화를 맞이한다는 뜻으로 오해해요"
+          },
+          {
+            "label": "실제 역사적 어원 (책의 낱장 페이지)",
+            "text": "낙서로 더러워진 공책 장(Leaf)을 넘겨 아무것도 안 적힌 깨끗한 새 종이를 편다는 뜻이에요"
+          }
+        ],
+        "takeaway": "16세기 출판 용어에서 종이 한 장을 '리프(Leaf)'라고 부른 데서 유래했어요"
+      }
+    },
+    {
+      "file": "02_인포_소제목2_식물에서유래한책단어3가지.png",
+      "kind": "info",
+      "render": {
+        "layout": "checklist",
+        "title": "책과 관련된 단어에 숨어 있는 숲의 흔적",
+        "title_em": "식물에서 탄생한 출판 어원 3가지",
+        "items": [
+          "Book (책): 고대 게르만족이 글자를 새기던 '너도밤나무(Beech)'에서 유래했어요",
+          "Library (도서관): 글씨를 적던 '나무의 안쪽 속껍질'을 뜻하는 라틴어 Liber에서 왔어요",
+          "Paper & Page (종이·페이지): 나일강변 식물 파피루스(Papyrus) 줄기 판에서 탄생했어요"
+        ],
+        "footer": "출처: 옥스퍼드 영어사전(OED) & 서양 서지학 어원 연구"
+      }
+    },
+    {
+      "file": "03_인포_소제목3_인쇄제본용어리프역사수치.png",
+      "kind": "info",
+      "render": {
+        "layout": "stats",
+        "title": "인쇄 공학으로 보는 책장과 페이지",
+        "title_em": "'새 책장을 넘기다' 핵심 기록 3가지",
+        "items": [
+          {
+            "big": "1546년",
+            "text": "영국 작가 존 헤이우드의 속담집에 'Turn over a new leaf'가 처음 기록된 해",
+            "src": "500년 역사의 영어 관용구"
+          },
+          {
+            "big": "1 Leaf",
+            "text": "제본된 책에서 앞면(Recto)과 뒷면(Verso)을 합친 물리적인 종이 낱장 1장",
+            "src": "바인더 노트 '루즈리프(Loose-leaf)'의 어원"
+          },
+          {
+            "big": "2 Pages",
+            "text": "종이 1장(1 Leaf)의 양면에 인쇄되는 텍스트 면의 수 (1 Leaf = 2 Pages)",
+            "src": "서지학·인쇄 공학 표준 규격"
+          }
+        ],
+        "footer": "출처: John Heywood (1546) & Mental Floss"
+      }
+    }
+  ]
+}

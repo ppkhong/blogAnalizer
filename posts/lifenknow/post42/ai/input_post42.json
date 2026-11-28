@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post42",
+  "topic": "지식교양",
+  "category": "우주/지구/자연",
+  "topic_sheet_id": 16,
+  "history_sheet_no": 90,
+  "keyword": "시체꽃 체온 발열 원리",
+  "title": "꽃이 사람처럼 36도까지 열을 낸다? 스스로 체온을 11도 올리는 시체꽃의 비밀",
+  "main_title": "꽃이 사람처럼 36도까지 열을 낸다? 스스로 체온을 11도 올리는 시체꽃의 비밀",
+  "sub_title": "\"꽃이 사람처럼 열을 낸다?\" — 체온을 36도까지 올려 냄새를 퍼뜨리는 시체꽃의 생존술",
+  "hero_headline": "\"꽃이 사람처럼 열을 낸다?\"",
+  "hero_sub": "체온을 36도까지 올려 냄새를 퍼뜨리는 시체꽃의 생존술",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-08",
+  "chars_no_space": 1426,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_시체꽃스스로발열원리.png",
+      "subhead": "7~10년에 단 이틀만 피어오르는 3m 거대 꽃기둥의 발열 현상"
+    },
+    {
+      "file": "02_인포_소제목2_일반식물vs시체꽃발열생존술비교.png",
+      "subhead": "썩은 고기 냄새 분자를 굴뚝처럼 밀어 올리는 열기류 과학"
+    },
+    {
+      "file": "03_인포_소제목3_시체꽃개화유인3단계전략.png",
+      "subhead": "온도와 냄새에 이어 붉은 고기 색깔까지 흉내 내는 완벽한 위장술"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post15",
+      "title": "피가 물처럼 투명한 유일한 척추동물, 남극빙어는 어떻게 숨 쉴까?",
+      "url": "https://blog.naver.com/lifenknow/224460007055"
+    },
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    },
+    {
+      "post_no": "post24",
+      "title": "강아지를 쓰다듬는 것만으로 다가올 스트레스까지 예방된다는 뇌과학 연구",
+      "url": "https://blog.naver.com/lifenknow/224460095106"
+    }
+  ],
+  "tags": [
+    "#시체꽃",
+    "#타이탄아룸",
+    "#식물발열",
+    "#시체꽃원리",
+    "#식물생리학",
+    "#대체산화효소",
+    "#희귀식물",
+    "#자연과학상식",
+    "#우주지구자연",
+    "#지식교양"
+  ],
+  "refs": "PNAS (2024, Dartmouth College) 'De novo transcriptome assembly and gene expression of thermogenesis in Titan arum' / Royal Botanic Gardens, Kew / IFLScience"
+}

@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post43",
+  "topic": "지식교양",
+  "category": "오해와 진실 (팩트체크)",
+  "topic_sheet_id": 62,
+  "history_sheet_no": 91,
+  "keyword": "아침 식사 중요 마케팅 유래",
+  "title": "\"아침 식사는 하루 중 가장 중요하다\"는 상식이 1944년 시리얼 광고였다고?",
+  "main_title": "\"아침 식사는 하루 중 가장 중요하다\"는 상식이 1944년 시리얼 광고였다고?",
+  "sub_title": "\"의학 상식이 아니라 광고였다?\" — 1944년 시리얼 회사가 만든 아침밥 캠페인의 진실",
+  "hero_headline": "\"의학 상식이 아니라 광고였다?\"",
+  "hero_sub": "1944년 시리얼 회사가 만든 아침밥 캠페인의 진실",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-08",
+  "chars_no_space": 1442,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_아침식사마케팅유래진실.png",
+      "subhead": "1917년 건강 잡지에서 출발해 1944년 시리얼 광고로 완성된 슬로건"
+    },
+    {
+      "file": "02_인포_소제목2_1944시리얼광고통념vs현대의학팩트비교.png",
+      "subhead": "도시 직장인의 바쁜 아침을 공략한 식품 산업의 패러다임 전환"
+    },
+    {
+      "file": "03_인포_소제목3_아침식사건강기준3가지원칙.png",
+      "subhead": "현대 영양학이 밝힌 아침 식사와 체중·대사의 진짜 과학적 관계"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    },
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post25",
+      "title": "5천만 개가 팔릴 때까지 아무도 몰랐던 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "url": "https://blog.naver.com/lifenknow/224460097354"
+    }
+  ],
+  "tags": [
+    "#아침식사유래",
+    "#시리얼광고역사",
+    "#아침식사팩트체크",
+    "#제너럴푸즈",
+    "#켈로그역사",
+    "#오해와진실",
+    "#음식역사상식",
+    "#마케팅비화",
+    "#영양학상식",
+    "#지식교양"
+  ],
+  "refs": "Abigail Carroll (2013) 'Three Squares: The Invention of the American Meal' (Basic Books) / BMJ (2019, Monash University Meta-analysis) / The Fact Site"
+}

@@ -1,0 +1,70 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post08",
+  "topic": "지식교양",
+  "category": "일상 속 과학",
+  "topic_sheet_id": 56,
+  "history_sheet_no": 52,
+  "keyword": "초음파 콜드브루 원리",
+  "title": "열과 압력 없이 '초음파'로 3분 만에 콜드브루 커피 뽑는 원리",
+  "main_title": "열과 압력 없이 '초음파'로 3분 만에 콜드브루 커피 뽑는 원리",
+  "sub_title": "\"안경 세척기 원리로 커피를 뽑는다?\" — 초음파 미세 기포가 3분 만에 깨우는 진한 콜드브루",
+  "hero_headline": "\"안경 세척기 원리로 커피를 뽑는다?\"",
+  "hero_sub": "초음파 미세 기포가 3분 만에 깨우는 진한 콜드브루",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-29",
+  "chars_no_space": 1336,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "B안 (00_메인_실사_B_비커커피추출클로즈업.png)",
+  "main_image_candidates": {
+    "A": "00_메인_실사_A_인물콜드브루관찰.png",
+    "B": "00_메인_실사_B_비커커피추출클로즈업.png",
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_초음파콜드브루원리.png",
+      "subhead": "12시간 걸리던 콜드브루를 단 3분으로 단축한 호주 연구진"
+    },
+    {
+      "file": "02_인포_소제목2_음향공동현상비교.png",
+      "subhead": "안경 세척기와 똑같은 '음향 공동현상'이 원두 세포벽을 여는 법"
+    },
+    {
+      "file": "03_인포_소제목3_초음파커피장점.png",
+      "subhead": "쓴맛은 줄이고 아로마는 살리는 미래형 카페 기술"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    },
+    {
+      "post_no": "post24",
+      "title": "강아지를 쓰다듬는 것만으로 다가올 스트레스까지 예방된다는 뇌과학 연구",
+      "url": "https://blog.naver.com/lifenknow/224460095106"
+    },
+    {
+      "post_no": "post25",
+      "title": "5천만 개가 팔릴 때까지 아무도 몰랐던 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "url": "https://blog.naver.com/lifenknow/224460097354"
+    }
+  ],
+  "tags": [
+    "#초음파콜드브루",
+    "#콜드브루원리",
+    "#일상속과학",
+    "#커피과학",
+    "#음향공동현상",
+    "#캐비테이션",
+    "#식품공학",
+    "#얼죽아",
+    "#최신과학뉴스",
+    "#오늘의지식"
+  ],
+  "refs": "Francisco J. Trujillo et al., Ultrasonics Sonochemistry (2024, UNSW Sydney Ultrasonic Cold Brew Coffee Extraction) / KISTI 과학향기"
+}

@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post28",
+  "topic": "지식교양",
+  "category": "최신 과학 뉴스",
+  "topic_sheet_id": 48,
+  "history_sheet_no": 76,
+  "keyword": "까마귀 지능 시각 판단 속도",
+  "title": "인간보다 2배 빠른 판단력을 가진 까마귀의 시각 반응 속도와 뇌 구조",
+  "main_title": "인간보다 2배 빠른 판단력을 가진 까마귀의 시각 반응 속도와 뇌 구조",
+  "sub_title": "\"사람보다 2배 빨리 판단한다?\" — 작은 뇌에 15억 개 신경세포를 압축한 까마귀의 비밀",
+  "hero_headline": "\"사람보다 2배 빨리 판단한다?\"",
+  "hero_sub": "작은 뇌에 15억 개 신경세포를 압축한 까마귀의 비밀",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-01",
+  "chars_no_space": 1262,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_까마귀시각판단속도.png",
+      "subhead": "인간보다 2배 빠르게 결정을 내리는 까마귀의 시각 실험"
+    },
+    {
+      "file": "02_인포_소제목2_인간뇌vs까마귀뇌비교.png",
+      "subhead": "호두만 한 뇌에 신경세포 15억 개를 압축한 비결"
+    },
+    {
+      "file": "03_인포_소제목3_까마귀의놀라운인지능력.png",
+      "subhead": "사람 얼굴을 5년간 기억하고 확률까지 계산하는 천재 새"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    },
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    }
+  ],
+  "tags": [
+    "#까마귀지능",
+    "#까마귀뇌구조",
+    "#최신과학뉴스",
+    "#조류뇌과학",
+    "#시각반응속도",
+    "#뉴런밀도",
+    "#동물행동학",
+    "#까마귀기억력",
+    "#지식교양",
+    "#뇌과학"
+  ],
+  "refs": "PNAS 'Birds have primate-like numbers of neurons in the forebrain' / Current Biology (University of Tübingen) / Live Science"
+}

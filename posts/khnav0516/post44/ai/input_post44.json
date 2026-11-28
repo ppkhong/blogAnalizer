@@ -1,0 +1,59 @@
+{
+  "blog_id": "khnav0516",
+  "post": "post44",
+  "topic": "건강",
+  "age_axis": "40·60대",
+  "keyword": "건강검진 결과지 보는 법",
+  "title": "\"이상 소견\"에 놀랐다면.. 건강검진 결과지 보는 법 (2026년 기준)",
+  "title_note": "1번 확정 · '이상 소견=등급명 아님' 보정 · '대부분 추적관찰' 프레이밍 폐기",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-27",
+  "chars_no_space": 1266,
+  "subheads": 5,
+  "main_image": "main_A.png",
+  "main_image_url": "https://www.genspark.ai/api/files/s/PwCIhlYH",
+  "info_images": [
+    {
+      "file": "info_1.png",
+      "url": "https://www.genspark.ai/api/files/s/eEpPctib",
+      "subhead": "이상 소견은 등급 이름이 아니에요"
+    },
+    {
+      "file": "info_2.png",
+      "url": "https://www.genspark.ai/api/files/s/mGzAZAQt",
+      "subhead": "경계와 질환의심은 다음 행동이 달라요"
+    },
+    {
+      "file": "info_3.png",
+      "url": "https://www.genspark.ai/api/files/s/IIddh8R4",
+      "subhead": "숫자로 보는 내 위치"
+    },
+    {
+      "file": "info_4.png",
+      "url": "https://www.genspark.ai/api/files/s/KCMDpJaG",
+      "subhead": "40·60대가 놓치기 쉬운 것"
+    },
+    {
+      "file": "info_5.png",
+      "url": "https://www.genspark.ai/api/files/s/jHd8Kzq7",
+      "subhead": "이럴 땐 병원 상담을"
+    }
+  ],
+  "tags": [
+    "#건강검진결과지보는법",
+    "#건강검진결과지",
+    "#이상소견",
+    "#정상B",
+    "#질환의심",
+    "#국가건강검진",
+    "#4060건강",
+    "#검진결과해석",
+    "#혈압공복혈당",
+    "#건강정보"
+  ],
+  "sources_count": 18,
+  "facts_count": 25,
+  "factcheck": "A PASS / B PASS",
+  "series": "검진 시즌 2편 (post38 → post44)"
+}

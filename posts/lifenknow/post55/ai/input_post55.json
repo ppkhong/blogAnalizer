@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post55",
+  "topic": "지식교양",
+  "category": "역사/어원 상식",
+  "topic_sheet_id": 25,
+  "history_sheet_no": 103,
+  "keyword": "슈퍼 마리오 콧수염 모자 픽셀 이유",
+  "title": "슈퍼 마리오가 모자를 쓰고 큰 콧수염을 기른 진짜 이유는 '16×16 픽셀' 때문이었다",
+  "main_title": "슈퍼 마리오가 모자를 쓰고 큰 콧수염을 기른 진짜 이유는 '16×16 픽셀' 때문이었다",
+  "sub_title": "\"패션이 아니라 메모리 절약 기술이었다?\" — 8비트 컴퓨터의 한계를 돌파한 천재적인 픽셀 디자인",
+  "hero_headline": "\"입을 그릴 칸이 없었다?\"",
+  "hero_sub": "16×16 픽셀 한계를 돌파한 슈퍼 마리오 콧수염과 모자의 비밀",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-16",
+  "chars_no_space": 1412,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_초기마리오픽셀한계수치.png",
+      "subhead": "가로세로 단 16칸의 점으로 사람 얼굴을 그려야 했던 한계"
+    },
+    {
+      "file": "02_인포_소제목2_일반인물묘사vs마리오픽셀설계비교.png",
+      "subhead": "입을 그릴 칸이 없자 '큰 코와 콧수염'으로 해결한 역발상"
+    },
+    {
+      "file": "03_인포_소제목3_마리오캐릭터디자인3대공학비결.png",
+      "subhead": "어두운 배경에서 팔의 움직임을 보여준 '멜빵바지'의 색채 과학"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    },
+    {
+      "post_no": "post14",
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "url": "https://blog.naver.com/lifenknow/224460001188"
+    },
+    {
+      "post_no": "post25",
+      "title": "5천만 개가 팔릴 때까지 아무도 몰랐던 크래프트 치즈의 '몰래 색소 교체' 작전",
+      "url": "https://blog.naver.com/lifenknow/224460097354"
+    }
+  ],
+  "tags": [
+    "#슈퍼마리오",
+    "#마리오콧수염",
+    "#미야모토시게루",
+    "#16x16픽셀",
+    "#8비트게임",
+    "#픽셀아트",
+    "#닌텐도역사",
+    "#컴퓨터그래픽스",
+    "#역사어원상식",
+    "#지식교양"
+  ],
+  "refs": "Nintendo 'Iwata Asks: New Super Mario Bros. Wii' (Shigeru Miyamoto Interview) / CNN / Smithsonian Magazine"
+}

@@ -1,0 +1,70 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post03",
+  "topic": "지식교양",
+  "category": "최신 과학 뉴스",
+  "topic_sheet_id": 59,
+  "history_sheet_no": 47,
+  "keyword": "인간 뇌 진화 스탠퍼드",
+  "title": "인간 뇌 진화의 반전 비밀, 스탠퍼드 뇌과학이 밝힌 두 개의 뇌 융합",
+  "main_title": "인간 뇌 진화의 반전 비밀, 스탠퍼드 뇌과학이 밝힌 두 개의 뇌 융합",
+  "sub_title": "\"야식 참기 힘든 진짜 이유?\" — 머릿속 두 개의 뇌가 매일 벌이는 신경 전쟁",
+  "hero_headline": "\"야식 참기 힘든 진짜 이유?\"",
+  "hero_sub": "머릿속 두 개의 뇌가 매일 벌이는 신경 전쟁",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-29",
+  "chars_no_space": 1144,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "A안 (00_메인_실사_A_인물야식갈등.png)",
+  "main_image_candidates": {
+    "A": "00_메인_실사_A_인물야식갈등.png",
+    "B": "00_메인_실사_B_뇌신경모형.png",
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_두개의뇌융합.png",
+      "subhead": "하나의 기관이 아니라 두 신경계의 합병이었다"
+    },
+    {
+      "file": "02_인포_소제목2_전뇌와후뇌역할.png",
+      "subhead": "5억 년 전 바다에서 일어난 신경계의 대융합"
+    },
+    {
+      "file": "03_인포_소제목3_이성과본능갈등.png",
+      "subhead": "이성과 본능이 매일 충돌하는 진화적 이유"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post14",
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "url": "https://blog.naver.com/lifenknow/224460001188"
+    },
+    {
+      "post_no": "post15",
+      "title": "피가 물처럼 투명한 유일한 척추동물, 남극빙어는 어떻게 숨 쉴까?",
+      "url": "https://blog.naver.com/lifenknow/224460007055"
+    },
+    {
+      "post_no": "post17",
+      "title": "고수에서 화장실 비누 맛이 나는 사람들에게만 있는 유전자 (OR6A2)",
+      "url": "https://blog.naver.com/lifenknow/224460067916"
+    }
+  ],
+  "tags": [
+    "#인간뇌진화",
+    "#뇌과학",
+    "#스탠퍼드연구",
+    "#최신과학뉴스",
+    "#이성과본능",
+    "#진화생물학",
+    "#신경과학",
+    "#뇌의비밀",
+    "#심리과학",
+    "#오늘의과학"
+  ],
+  "refs": "Stanford University Evolutionary Neurobiology Lab / Trends in Neurosciences (Dual Evolutionary Origin of the Vertebrate Brain)"
+}

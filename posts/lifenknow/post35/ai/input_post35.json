@@ -1,0 +1,68 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post35",
+  "topic": "지식교양",
+  "category": "오해와 진실 (팩트체크)",
+  "topic_sheet_id": 50,
+  "history_sheet_no": 83,
+  "keyword": "하마 붉은 땀 자외선 차단제",
+  "title": "하마가 흘리는 '붉은 피땀'의 정체는 천연 자외선 차단제 겸 항생제였다",
+  "main_title": "하마가 흘리는 '붉은 피땀'의 정체는 천연 자외선 차단제 겸 항생제였다",
+  "sub_title": "\"피땀이 아니라 선크림이다?\" — 땀샘 없는 하마가 피부에서 붉은 액체를 만드는 진짜 이유",
+  "hero_headline": "\"피땀이 아니라 선크림이다?\"",
+  "hero_sub": "땀샘 없는 하마가 피부에서 붉은 액체를 만드는 진짜 이유",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-11-01",
+  "chars_no_space": 1407,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "일괄모드 단일확정 (00_메인_실사_확정.png)",
+  "main_image_candidates": {
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_하마붉은땀선크림.png",
+      "subhead": "고대 그리스인들도 피를 흘린다고 착각했던 붉은 액체의 정체"
+    },
+    {
+      "file": "02_인포_소제목2_인간땀vs하마분비액비교.png",
+      "subhead": "투명하게 나왔다가 몇 분 만에 빨갛게 변하는 화학 마법"
+    },
+    {
+      "file": "03_인포_소제목3_하마점액의3중보호효과.png",
+      "subhead": "진흙탕에서 상처 입어도 곪지 않는 천연 항생제의 위력"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post13",
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "url": "https://blog.naver.com/lifenknow/224459994832"
+    },
+    {
+      "post_no": "post14",
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "url": "https://blog.naver.com/lifenknow/224460001188"
+    },
+    {
+      "post_no": "post15",
+      "title": "피가 물처럼 투명한 유일한 척추동물, 남극빙어는 어떻게 숨 쉴까?",
+      "url": "https://blog.naver.com/lifenknow/224460007055"
+    }
+  ],
+  "tags": [
+    "#하마붉은땀",
+    "#하마피땀",
+    "#히포수도르산",
+    "#천연선크림",
+    "#생체모방",
+    "#오해와진실",
+    "#팩트체크",
+    "#네이처논문",
+    "#동물상식",
+    "#지식교양"
+  ],
+  "refs": "Nature (2004) 'The red sweat of the hippopotamus' by Kimiko Hashimoto et al. / Live Science / AskScience"
+}

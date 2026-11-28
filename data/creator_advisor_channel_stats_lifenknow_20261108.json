@@ -1,0 +1,498 @@
+{
+  "channel_id": "lifenknow",
+  "service": "naver_blog",
+  "date": "2026-11-08",
+  "collected_at": "2026-11-15 22:04 KST",
+  "view_count_series": [
+    {
+      "date": "2026-10-25",
+      "metricValue": 0
+    },
+    {
+      "date": "2026-10-26",
+      "metricValue": 5
+    },
+    {
+      "date": "2026-10-27",
+      "metricValue": 10
+    },
+    {
+      "date": "2026-10-28",
+      "metricValue": 0
+    },
+    {
+      "date": "2026-10-29",
+      "metricValue": 0
+    },
+    {
+      "date": "2026-10-30",
+      "metricValue": 2
+    },
+    {
+      "date": "2026-10-31",
+      "metricValue": 19
+    },
+    {
+      "date": "2026-11-01",
+      "metricValue": 191
+    },
+    {
+      "date": "2026-11-02",
+      "metricValue": 76
+    },
+    {
+      "date": "2026-11-03",
+      "metricValue": 48
+    },
+    {
+      "date": "2026-11-04",
+      "metricValue": 48
+    },
+    {
+      "date": "2026-11-05",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-06",
+      "metricValue": 41
+    },
+    {
+      "date": "2026-11-07",
+      "metricValue": 51
+    },
+    {
+      "date": "2026-11-08",
+      "metricValue": 25
+    }
+  ],
+  "cv_ranks": [
+    {
+      "rank": 1,
+      "title": "\"4년만에 깨어났다?\" 달팽이의 부활 기적",
+      "metricValue": 4,
+      "contentId": "http://blog.naver.com/lifenknow/224460086766",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460086766",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460086766/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460086766/cv",
+      "createdAt": 1793498400000
+    },
+    {
+      "rank": 2,
+      "title": "\"왜 모든 광고에서 시간은 항상 '9시 41분'에 멈춰 있을까?\"",
+      "metricValue": 3,
+      "contentId": "http://blog.naver.com/lifenknow/224459988596",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459988596",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459988596/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459988596/cv",
+      "createdAt": 1793415543358
+    },
+    {
+      "rank": 2,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "metricValue": 3,
+      "contentId": "http://blog.naver.com/lifenknow/224460001188",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460001188",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460001188/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460001188/cv",
+      "createdAt": 1793503200000
+    },
+    {
+      "rank": 2,
+      "title": "\"원래 화투 가게였다?\" 닌텐도 가게 역사 이야기",
+      "metricValue": 3,
+      "contentId": "http://blog.naver.com/lifenknow/224460089115",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460089115",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460089115/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460089115/cv",
+      "createdAt": 1793517000000
+    },
+    {
+      "rank": 2,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "metricValue": 3,
+      "contentId": "http://blog.naver.com/lifenknow/224464055018",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464055018",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464055018/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464055018/cv",
+      "createdAt": 1793835000000
+    },
+    {
+      "rank": 6,
+      "title": "\"원래는 하얀 공이었다?\" 테니스공 색깔의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224464058449",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464058449",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464058449/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464058449/cv",
+      "createdAt": 1793929200000
+    },
+    {
+      "rank": 7,
+      "title": "입동은 왜 7일과 8일 사이일까, 2026년 입동 날짜와 뜻 정리",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224450324864",
+      "metaUrl": "http://blog.naver.com/lifenknow/224450324864",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224450324864/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224450324864/cv",
+      "createdAt": 1792656268584
+    },
+    {
+      "rank": 7,
+      "title": "쉬는줄 알았는데 뇌는 야근중? '팝콘 브레인'과 별세포의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459976239",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459976239",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459976239/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459976239/cv",
+      "createdAt": 1793414603851
+    },
+    {
+      "rank": 7,
+      "title": "매운 음식을 먹을 때 땀이 나고 콧물이 쏟아지는 뇌의 착각 (TRPV1)",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459991176",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459991176",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459991176/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459991176/cv",
+      "createdAt": 1793502600000
+    },
+    {
+      "rank": 7,
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460007055",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460007055",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460007055/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460007055/cv",
+      "createdAt": 1793504400000
+    },
+    {
+      "rank": 7,
+      "title": "\"노예가 지은게 아니었다?\" 피라미드 노예의 진실",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460082542",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460082542",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460082542/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460082542/cv",
+      "createdAt": 1793512800000
+    },
+    {
+      "rank": 7,
+      "title": "\"딸기의 빨간 살은 열매가 아니다?\" 열매가 아닌 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464054258",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464054258",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464054258/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464054258/cv",
+      "createdAt": 1793831400000
+    },
+    {
+      "rank": 7,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464057776",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464057776",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464057776/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464057776/cv",
+      "createdAt": 1793925600000
+    }
+  ],
+  "referrer_domains": [
+    {
+      "referrerDomain": "네이버 통합검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.8
+    },
+    {
+      "referrerDomain": "네이버 블로그_PC",
+      "isSearchEngine": false,
+      "ratio": 0.12
+    },
+    {
+      "referrerDomain": "네이버 통합검색_PC",
+      "isSearchEngine": true,
+      "ratio": 0.08
+    }
+  ],
+  "referrer_queries": [
+    {
+      "date": "2026-11-08",
+      "totalMetric": 25,
+      "searchRatio": 0.84,
+      "topN": [
+        {
+          "searchQuery": "체커 규칙",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%BB%A4+%EA%B7%9C%EC%B9%99",
+          "ratio": 0.08
+        },
+        {
+          "searchQuery": "26년 입동",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=26%EB%85%84+%EC%9E%85%EB%8F%99",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "5대륙",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=5%EB%8C%80%EB%A5%99",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "9-41",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=9-41",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "9시41분",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=9%EC%8B%9C41%EB%B6%84",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "trpv1",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=trpv1",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "닌텐도뜻",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%8B%8C%ED%85%90%EB%8F%84%EB%9C%BB",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "달팽이 산소 소모량 적어",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%8B%AC%ED%8C%BD%EC%9D%B4+%EC%82%B0%EC%86%8C+%EC%86%8C%EB%AA%A8%EB%9F%89+%EC%A0%81%EC%96%B4",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "달팽이박물관",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%8B%AC%ED%8C%BD%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "딸기 채소인 이유",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%94%B8%EA%B8%B0+%EC%B1%84%EC%86%8C%EC%9D%B8+%EC%9D%B4%EC%9C%A0",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "박물관 달팽이 동면",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B0%95%EB%AC%BC%EA%B4%80+%EB%8B%AC%ED%8C%BD%EC%9D%B4+%EB%8F%99%EB%A9%B4",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "사람 얼굴",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%82%AC%EB%9E%8C+%EC%96%BC%EA%B5%B4",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "아이폰광고 시간",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%95%84%EC%9D%B4%ED%8F%B0%EA%B4%91%EA%B3%A0+%EC%8B%9C%EA%B0%84",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "오륜기 대륙",
+          "referrer": "https://search.naver.com/search.naver?query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EB%8C%80%EB%A5%99",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "올림픽 5대륙",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%AC%EB%A6%BC%ED%94%BD+5%EB%8C%80%EB%A5%99",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "우사인볼트 기록",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%EA%B8%B0%EB%A1%9D",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "체커 게임",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%BB%A4+%EA%B2%8C%EC%9E%84",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "팝콘 브레인",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%ED%8C%9D%EC%BD%98+%EB%B8%8C%EB%A0%88%EC%9D%B8",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "피라미드 왜 일어났어",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%ED%94%BC%EB%9D%BC%EB%AF%B8%EB%93%9C+%EC%99%9C+%EC%9D%BC%EC%96%B4%EB%82%AC%EC%96%B4",
+          "ratio": 0.04
+        },
+        {
+          "searchQuery": "화투 유래 역사",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%ED%99%94%ED%88%AC+%EC%9C%A0%EB%9E%98+%EC%97%AD%EC%82%AC",
+          "ratio": 0.04
+        }
+      ]
+    }
+  ],
+  "article_details": [
+    {
+      "rank": 1,
+      "title": "\"4년만에 깨어났다?\" 달팽이의 부활 기적",
+      "content_id": "http://blog.naver.com/lifenknow/224460086766",
+      "cv": 4,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 4
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%8B%AC%ED%8C%BD%EC%9D%B4+%EC%82%B0%EC%86%8C+%EC%86%8C%EB%AA%A8%EB%9F%89+%EC%A0%81%EC%96%B4",
+          "searchQuery": "달팽이 산소 소모량 적어",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%8B%AC%ED%8C%BD%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80",
+          "searchQuery": "달팽이박물관",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B0%95%EB%AC%BC%EA%B4%80+%EB%8B%AC%ED%8C%BD%EC%9D%B4+%EB%8F%99%EB%A9%B4",
+          "searchQuery": "박물관 달팽이 동면",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "\"왜 모든 광고에서 시간은 항상 '9시 41분'에 멈춰 있을까?\"",
+      "content_id": "http://blog.naver.com/lifenknow/224459988596",
+      "cv": 3,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 3
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=9-41",
+          "searchQuery": "9-41",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=9%EC%8B%9C41%EB%B6%84",
+          "searchQuery": "9시41분",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%95%84%EC%9D%B4%ED%8F%B0%EA%B4%91%EA%B3%A0+%EC%8B%9C%EA%B0%84",
+          "searchQuery": "아이폰광고 시간",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "content_id": "http://blog.naver.com/lifenknow/224460001188",
+      "cv": 3,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.6666666666666666,
+          "metricValue": 2
+        },
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=5%EB%8C%80%EB%A5%99",
+          "searchQuery": "5대륙",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://search.naver.com/search.naver?query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EB%8C%80%EB%A5%99",
+          "searchQuery": "오륜기 대륙",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%AC%EB%A6%BC%ED%94%BD+5%EB%8C%80%EB%A5%99",
+          "searchQuery": "올림픽 5대륙",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "\"원래 화투 가게였다?\" 닌텐도 가게 역사 이야기",
+      "content_id": "http://blog.naver.com/lifenknow/224460089115",
+      "cv": 3,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.6666666666666666,
+          "metricValue": 2
+        },
+        {
+          "referrerDomain": "네이버 블로그_PC",
+          "isSearchEngine": false,
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%8B%8C%ED%85%90%EB%8F%84%EB%9C%BB",
+          "searchQuery": "닌텐도뜻",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%ED%99%94%ED%88%AC+%EC%9C%A0%EB%9E%98+%EC%97%AD%EC%82%AC",
+          "searchQuery": "화투 유래 역사",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "content_id": "http://blog.naver.com/lifenknow/224464055018",
+      "cv": 3,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 3
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%BB%A4+%EA%B7%9C%EC%B9%99",
+          "searchQuery": "체커 규칙",
+          "ratio": 0.6666666666666666,
+          "metricValue": 2
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%BB%A4+%EA%B2%8C%EC%9E%84",
+          "searchQuery": "체커 게임",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "blog_id": "lifenknow",
+  "post": "post06",
+  "topic": "지식교양",
+  "category": "인체/뇌과학/심리",
+  "topic_sheet_id": 58,
+  "history_sheet_no": 50,
+  "keyword": "팝콘 브레인 별세포",
+  "title": "숏폼 영상 1시간만 봐도 뇌가 피곤해지는 '팝콘 브레인'과 별세포의 비밀",
+  "main_title": "숏폼 영상 1시간만 봐도 뇌가 피곤해지는 '팝콘 브레인'과 별세포의 비밀",
+  "sub_title": "\"쉬는 줄 알았는데 뇌는 야근 중?\" — 짧은 영상이 뇌 수용체와 별세포를 지치게 만드는 과정",
+  "hero_headline": "\"쉬는 줄 알았는데 뇌는 야근 중?\"",
+  "hero_sub": "짧은 영상이 뇌 수용체와 별세포를 지치게 만드는 과정",
+  "url": "",
+  "status": "예약발행 대기",
+  "date": "2026-10-29",
+  "chars_no_space": 1361,
+  "subheads": 3,
+  "main_image": "00_메인_실사_확정.png",
+  "main_image_selected_option": "B안 (00_메인_실사_B_침대협탁스마트폰정물.png)",
+  "main_image_candidates": {
+    "A": "00_메인_실사_A_인물스마트폰피로.png",
+    "B": "00_메인_실사_B_침대협탁스마트폰정물.png",
+    "confirmed": "00_메인_실사_확정.png"
+  },
+  "info_images": [
+    {
+      "file": "01_인포_메인_팝콘브레인원리.png",
+      "subhead": "가만히 누워 영상만 봤는데 퇴근 후 진이 빠지는 이유"
+    },
+    {
+      "file": "02_인포_소제목2_도파민과별세포피로.png",
+      "subhead": "도파민 롤러코스터 뒤에서 과로하는 뇌 청소부 '별세포'"
+    },
+    {
+      "file": "03_인포_소제목3_뇌피로회복습관.png",
+      "subhead": "지친 전두엽과 별세포를 쉬게 하는 3가지 뇌 리셋 습관"
+    }
+  ],
+  "related_posts": [
+    {
+      "post_no": "post19",
+      "title": "이집트 피라미드는 채찍 맞는 노예가 아니라 월급 받는 기술자가 지었다",
+      "url": "https://blog.naver.com/lifenknow/224460080667"
+    },
+    {
+      "post_no": "post21",
+      "title": "박물관 표본 카드에 풀로 붙어 4년간 죽은 줄 알았던 달팽이의 부활",
+      "url": "https://blog.naver.com/lifenknow/224460084626"
+    },
+    {
+      "post_no": "post23",
+      "title": "안경 깨진 소년의 주먹다짐 사고에서 현대 라식 수술이 탄생한 사연",
+      "url": "https://blog.naver.com/lifenknow/224460089115"
+    }
+  ],
+  "tags": [
+    "#팝콘브레인",
+    "#뇌과학",
+    "#숏폼중독",
+    "#도파민디톡스",
+    "#별세포",
+    "#뇌피로",
+    "#브레인롯",
+    "#인지심리학",
+    "#디지털디톡스",
+    "#오늘의과학"
+  ],
+  "refs": "David M. Levy (University of Washington) / 동아사이언스 뇌과학 (성상교세포·글루탐산 시냅스 피로 메커니즘)"
+}

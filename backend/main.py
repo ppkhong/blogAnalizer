@@ -992,10 +992,13 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
     files: List[Dict[str, Any]] = []
     channel_stats_by_channel: Dict[str, Any] = {}
     channel_stats_list: List[Dict[str, Any]] = []
+    blog_stats_list: List[Dict[str, Any]] = []
     trends_list: List[Dict[str, Any]] = []
     collected_channel_dates: Dict[str, List[str]] = {}
+    collected_blog_stat_dates: Dict[str, List[str]] = {}
     collected_trend_dates: List[str] = []
     latest_channel_stats = None
+    latest_blog_stats = None
     latest_trends = None
     latest_serp = None
     latest_mate = None
@@ -1018,6 +1021,8 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
             category = "other"
             if p.name.startswith("creator_advisor_channel_stats_"):
                 category = "channel_stats"
+            elif p.name.startswith("naver_blog_stats_"):
+                category = "blog_stats"
             elif p.name.startswith("creator_advisor_trends_"):
                 category = "trends"
             elif p.name.startswith("serp_analysis_"):
@@ -1055,6 +1060,25 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
                 except Exception:
                     pass
 
+            elif category == "blog_stats" and p.name.endswith(".json"):
+                try:
+                    bs_obj = json.loads(p.read_text(encoding="utf-8"))
+                    bs_obj["_file_name"] = p.name
+                    bid = bs_obj.get("blog_id") or "lifenknow"
+                    d_str = bs_obj.get("target_date") or ""
+                    if d_str:
+                        collected_blog_stat_dates.setdefault(bid, []).append(d_str)
+                    blog_stats_list.append({
+                        "file_name": p.name,
+                        "blog_id": bid,
+                        "target_date": d_str,
+                        "data": bs_obj,
+                    })
+                    if latest_blog_stats is None:
+                        latest_blog_stats = bs_obj
+                except Exception:
+                    pass
+
             elif category == "trends" and p.name.endswith(".json"):
                 try:
                     raw_t = json.loads(p.read_text(encoding="utf-8"))
@@ -1089,11 +1113,29 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
 
     coverage = _compute_date_coverage(collected_channel_dates, collected_trend_dates, lookback_days=30)
 
+    today_str = date.today().strftime("%Y-%m-%d")
+    recent_with_today = [
+        (date.today() - timedelta(days=offset)).strftime("%Y-%m-%d")
+        for offset in range(0, 30)
+    ]
+    missing_blog_stats_by_blog: Dict[str, List[str]] = {}
+    for ch in coverage["available_channels"]:
+        b_set = set(collected_blog_stat_dates.get(ch, []))
+        missing_blog_stats_by_blog[ch] = [d for d in recent_with_today if d not in b_set]
+    coverage["collected_blog_stat_dates"] = {
+        ch: sorted(set(dts), reverse=True)
+        for ch, dts in collected_blog_stat_dates.items()
+    }
+    coverage["missing_blog_stat_dates"] = missing_blog_stats_by_blog
+    coverage["today_date"] = today_str
+
     return {
         "files": files,
         "latest_channel_stats": latest_channel_stats,
         "channel_stats_by_channel": channel_stats_by_channel,
         "channel_stats_snapshots": channel_stats_list,
+        "latest_blog_stats": latest_blog_stats,
+        "blog_stats_snapshots": blog_stats_list,
         "latest_trends": latest_trends,
         "trends_snapshots": trends_list,
         "latest_serp": latest_serp,
@@ -1107,7 +1149,20 @@ def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str,
     global _COLLECTION_STATE
     date_arg = ",".join(clean_dates)
     scripts_to_run = []
-    if target in ("channel_stats", "both"):
+    if target in ("blog_stats", "all"):
+        cmd = [
+            sys.executable,
+            str(PROJECT_ROOT_DIR / "scripts" / "collect_naver_blog_stats.py"),
+            "--blog-id",
+            channel_id,
+            "--date",
+            date_arg,
+        ]
+        if fast:
+            cmd.append("--fast")
+        scripts_to_run.append(("네이버 블로그 공식 통계 (stat/today)", cmd))
+
+    if target in ("channel_stats", "both", "all"):
         cmd = [
             sys.executable,
             str(PROJECT_ROOT_DIR / "scripts" / "collect_creator_advisor_channel_stats.py"),
@@ -1120,7 +1175,7 @@ def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str,
             cmd.append("--fast")
         scripts_to_run.append(("내 채널 유입·조회 성과", cmd))
 
-    if target in ("trends", "both"):
+    if target in ("trends", "both", "all"):
         cmd = [
             sys.executable,
             str(PROJECT_ROOT_DIR / "scripts" / "collect_creator_advisor_trends.py"),
@@ -1189,7 +1244,7 @@ async def api_trigger_analytics_collect(req: AnalyticsCollectRequest):
     if not clean_dates:
         raise HTTPException(status_code=400, detail="재수집할 날짜(YYYY-MM-DD)를 1개 이상 선택해 주세요.")
 
-    target = req.target if req.target in ("channel_stats", "trends", "both") else "both"
+    target = req.target if req.target in ("blog_stats", "channel_stats", "trends", "both", "all") else "both"
     channel_id = (req.channel_id or "lifenknow").strip() or "lifenknow"
 
     with _COLLECTION_LOCK:

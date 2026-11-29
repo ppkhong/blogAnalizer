@@ -380,7 +380,7 @@ async function apiPost<T = any>(
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('ca-channel-stats');
+  const [activeTab, setActiveTab] = useState<string>('blog-official-stats');
 
 
   // 2. 개별 포스팅 정밀 분석 상태
@@ -847,6 +847,14 @@ export default function App() {
 
           <div className="sidebar-group">
             <div className="sidebar-cat-title">1. 수집 데이터 &amp; 콘텐츠 포털</div>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'blog-official-stats' ? 'active' : ''}`}
+              onClick={() => setActiveTab('blog-official-stats')}
+            >
+              <span>네이버 블로그 공식 통계</span>
+              <span className="sidebar-menu-tag">실시간·통계</span>
+            </button>
             <button
               type="button"
               className={`sidebar-menu-btn ${activeTab === 'ca-channel-stats' ? 'active' : ''}`}

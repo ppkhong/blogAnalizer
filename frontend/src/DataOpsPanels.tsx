@@ -24,6 +24,9 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
+  // 1-0. 네이버 블로그 공식 통계 상태
+  const [selectedBlogStatIdx, setSelectedBlogStatIdx] = useState(0);
+
   // 1-1. 내 채널 성과 상태
   const [selectedSnapshotIdx, setSelectedSnapshotIdx] = useState(0);
 
@@ -35,7 +38,7 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
   // 날짜별 미수집 선택 & 재수집 상태
   const [selectedDates, setSelectedDates] = useState<string[]>([]);
   const [customDateInput, setCustomDateInput] = useState<string>('');
-  const [collectTargetMode, setCollectTargetMode] = useState<'both' | 'channel_stats' | 'trends'>('both');
+  const [collectTargetMode, setCollectTargetMode] = useState<'all' | 'blog_stats' | 'both' | 'channel_stats' | 'trends'>('blog_stats');
   const [collectChannelId, setCollectChannelId] = useState<string>('lifenknow');
   const [collectFastMode, setCollectFastMode] = useState<boolean>(true);
   const [collectJobState, setCollectJobState] = useState<any>(null);
@@ -197,7 +200,15 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
   };
 
   useEffect(() => {
+    if (activeMenu === 'blog-official-stats') {
+      setCollectTargetMode('blog_stats');
+    } else if (activeMenu === 'ca-channel-stats') {
+      setCollectTargetMode('channel_stats');
+    } else if (activeMenu === 'ca-trends') {
+      setCollectTargetMode('trends');
+    }
     if (
+      activeMenu === 'blog-official-stats' ||
       activeMenu === 'ca-channel-stats' ||
       activeMenu === 'ca-trends' ||
       activeMenu === 'raw-data-viewer'
@@ -214,6 +225,7 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
   }, [activeMenu]);
 
   if (
+    activeMenu !== 'blog-official-stats' &&
     activeMenu !== 'ca-channel-stats' &&
     activeMenu !== 'ca-trends' &&
     activeMenu !== 'raw-data-viewer' &&
@@ -223,20 +235,30 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
   }
 
   // 공통: 크리에이터 어드바이저 날짜별 수집 현황 & 미수집 날짜 선택 재수집 패널
-  const renderDateRecollectPanel = (modeContext: 'channel_stats' | 'trends') => {
+  const renderDateRecollectPanel = (modeContext: 'blog_stats' | 'channel_stats' | 'trends') => {
     const cov = analyticsData?.date_coverage;
     if (!cov) return null;
 
     const availChannels: string[] = cov.available_channels || ['lifenknow'];
+    const missingForBlogStats: string[] = cov.missing_blog_stat_dates?.[collectChannelId] || [];
     const missingForChannel: string[] = cov.missing_channel_dates?.[collectChannelId] || [];
     const missingForTrends: string[] = cov.missing_trend_dates || [];
+    const collectedForBlogStats: string[] = cov.collected_blog_stat_dates?.[collectChannelId] || [];
     const collectedForChannel: string[] = cov.collected_channel_dates?.[collectChannelId] || [];
     const collectedForTrends: string[] = cov.collected_trend_dates || [];
 
     const activeMissingList =
-      modeContext === 'channel_stats' ? missingForChannel : missingForTrends;
+      modeContext === 'blog_stats'
+        ? missingForBlogStats
+        : modeContext === 'channel_stats'
+          ? missingForChannel
+          : missingForTrends;
     const activeCollectedList =
-      modeContext === 'channel_stats' ? collectedForChannel : collectedForTrends;
+      modeContext === 'blog_stats'
+        ? collectedForBlogStats
+        : modeContext === 'channel_stats'
+          ? collectedForChannel
+          : collectedForTrends;
 
     const displayedMissing = showAllMissingDates
       ? activeMissingList
@@ -410,9 +432,11 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
               onChange={(e) => setCollectTargetMode(e.target.value as any)}
               style={{ fontSize: '0.84rem', padding: '0.35rem 0.55rem' }}
             >
-              <option value="both">내 채널 성과 + 전체 트렌드 동시 수집</option>
-              <option value="channel_stats">내 채널 유입·조회 성과만 수집</option>
-              <option value="trends">네이버 전체 유입 트렌드만 수집</option>
+              <option value="blog_stats">네이버 블로그 공식 통계 (stat/today) 수집</option>
+              <option value="all">블로그 공식 통계 + 어드바이저 전체 통합 수집</option>
+              <option value="both">어드바이저 (내 채널 성과 + 전체 트렌드) 수집</option>
+              <option value="channel_stats">어드바이저 내 채널 성과만 수집</option>
+              <option value="trends">어드바이저 전체 트렌드만 수집</option>
             </select>
 
             {availChannels.length > 0 && (
@@ -514,6 +538,382 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
       </div>
     );
   };
+
+  // =====================================================================
+  // 1-0. 네이버 블로그 공식 통계 대시보드 (blog-official-stats)
+  //      (https://admin.blog.naver.com/<blog_id>/stat/today)
+  // =====================================================================
+  if (activeMenu === 'blog-official-stats') {
+    const snapshots: any[] = analyticsData?.blog_stats_snapshots || [];
+    const currentSnap = snapshots[selectedBlogStatIdx]?.data || analyticsData?.latest_blog_stats;
+    const todaySum = currentSnap?.today_summary || {};
+    const prevSum = currentSnap?.prev_day_summary || null;
+    const period15d = currentSnap?.period_15d_summary || {};
+    const devSum = currentSnap?.device_summary || {};
+    const genSum = currentSnap?.gender_summary || {};
+    const demos: any[] = currentSnap?.demographics || [];
+    const dailySeries: any[] = currentSnap?.daily_series || [];
+    const hourlySeries: any[] = currentSnap?.hourly_series || [];
+    const postRanks: any[] = currentSnap?.post_ranks || [];
+    const refDomains: any[] = currentSnap?.referrer_domains || [];
+    const searchQueries: any[] = currentSnap?.search_queries || [];
+    const bench = currentSnap?.benchmark_upper_group || {};
+    const todayDateStr = analyticsData?.date_coverage?.today_date || '';
+
+    const fmtDur = (secVal: any) => {
+      const s = Math.round(Number(secVal || 0));
+      if (s <= 0) return '0초';
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return m > 0 ? `${m}분 ${rem}초 (${s}초)` : `${rem}초`;
+    };
+
+    const fmtDelta = (curr: number, prev: number | undefined | null, unit = '') => {
+      if (prev === undefined || prev === null) return '전일 비교 없음';
+      const diff = curr - prev;
+      if (diff > 0) return `전일 대비 ▲${diff.toLocaleString()}${unit} (전일 ${prev.toLocaleString()}${unit})`;
+      if (diff < 0) return `전일 대비 ▼${Math.abs(diff).toLocaleString()}${unit} (전일 ${prev.toLocaleString()}${unit})`;
+      return `전일과 동일 (${prev.toLocaleString()}${unit})`;
+    };
+
+    const maxDailyCv = Math.max(...dailySeries.map((d) => Number(d.cv || 0)), 1);
+    const maxHourlyCv = Math.max(...hourlySeries.map((h) => Math.max(Number(h.cv || 0), Number(h.cv_yesterday || 0))), 1);
+
+    return (
+      <section className="panel-card">
+        <div className="section-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div>
+            <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <BarChart3 size={20} /> 네이버 블로그 공식 통계 대시보드 (admin.blog.naver.com/stat/today)
+            </h2>
+            <p className="text-muted">
+              네이버 블로그 관리 · 통계(<code>blog.stat.naver.com</code>)의 실시간/일간 조회수(CV), 순방문자수(UV), 방문횟수, 평균 체류시간, 시간대별(0~23시) 추이, 성별·연령·기기 분포 및 게시물 순위를 통합 시각화합니다.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            {snapshots.length > 0 && (
+              <select
+                className="select-input"
+                aria-label="블로그 공식 통계 스냅샷 선택"
+                value={selectedBlogStatIdx}
+                onChange={(e) => setSelectedBlogStatIdx(Number(e.target.value))}
+              >
+                {snapshots.map((s, idx) => (
+                  <option key={s.file_name} value={idx}>
+                    {s.blog_id} · {s.target_date} ({s.file_name})
+                  </option>
+                ))}
+              </select>
+            )}
+            {todayDateStr && (
+              <button
+                type="button"
+                className="primary-btn"
+                disabled={Boolean(collectJobState?.running)}
+                onClick={() => {
+                  setCollectTargetMode('blog_stats');
+                  setSelectedDates([todayDateStr]);
+                  handleStartRecollect([todayDateStr]);
+                }}
+                style={{ padding: '0.42rem 0.85rem', fontSize: '0.84rem' }}
+              >
+                <Play size={14} /> 오늘 실시간({todayDateStr}) 통계 즉시 수집
+              </button>
+            )}
+            <button type="button" className="secondary-btn" onClick={loadAnalytics} disabled={loading}>
+              <RefreshCw size={15} /> {loading ? '불러오는 중...' : '새로고침'}
+            </button>
+          </div>
+        </div>
+
+        {renderDateRecollectPanel('blog_stats')}
+
+        {errorMsg && (
+          <div className="alert-banner danger" style={{ marginTop: '1rem' }}>
+            {errorMsg}
+          </div>
+        )}
+
+        {currentSnap ? (
+          <>
+            {/* 핵심 요약 KPI 카드 4종 */}
+            <div className="kpi-grid" style={{ marginTop: '1.25rem' }}>
+              <div className="kpi-card highlight">
+                <span className="kpi-label">기준일 조회수 (CV · {currentSnap.target_date})</span>
+                <strong className="kpi-value">{Number(todaySum.cv || 0).toLocaleString()}회</strong>
+                <span className="kpi-sub">
+                  {fmtDelta(Number(todaySum.cv || 0), prevSum ? Number(prevSum.cv || 0) : null, '회')} · 15일 누적 {Number(period15d.total_cv || 0).toLocaleString()}회
+                </span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">순방문자수 (UV) &amp; 방문횟수</span>
+                <strong className="kpi-value">
+                  UV {Number(todaySum.uv || 0).toLocaleString()}명 · 방문 {Number(todaySum.visit || 0).toLocaleString()}회
+                </strong>
+                <span className="kpi-sub">
+                  15일 누적 UV {Number(period15d.total_uv || 0).toLocaleString()}명 · 방문 {Number(period15d.total_visit || 0).toLocaleString()}회
+                </span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">평균 체류시간 (사용시간)</span>
+                <strong className="kpi-value">{fmtDur(todaySum.avg_duration_sec)}</strong>
+                <span className="kpi-sub">
+                  최근 15일 일평균 체류: {fmtDur(period15d.avg_duration_sec)}
+                </span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">기기별 &amp; 성별 유입 비중</span>
+                <strong className="kpi-value">
+                  모바일 {devSum.mobile_pct ?? 0}% · PC {devSum.pc_pct ?? 0}%
+                </strong>
+                <span className="kpi-sub">
+                  여성 {genSum.female_pct ?? 0}% ({genSum.female_cv ?? 0}회) · 남성 {genSum.male_pct ?? 0}% ({genSum.male_cv ?? 0}회)
+                </span>
+              </div>
+            </div>
+
+            {/* 최근 15일 일별 CV/UV/체류시간 추이 & 시간대별(0~23시) 조회수 분포 */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '1.25rem', marginTop: '1.25rem' }}>
+              <div className="card-box">
+                <h3 className="subsection-title">📅 최근 15일 일별 조회수(CV) · 순방문자(UV) · 평균 체류시간</h3>
+                <div className="table-scroll-container" tabIndex={0} style={{ maxHeight: '380px', overflowY: 'auto' }}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>날짜</th>
+                        <th className="num-col">조회수 (CV)</th>
+                        <th className="num-col">순방문자 (UV)</th>
+                        <th className="num-col">방문횟수</th>
+                        <th className="num-col">평균 체류시간</th>
+                        <th>일별 추이 바</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {dailySeries.map((d: any) => {
+                        const pct = Math.round((Number(d.cv || 0) / maxDailyCv) * 100);
+                        return (
+                          <tr key={d.date}>
+                            <td><strong>{d.date}</strong></td>
+                            <td className="num-col"><strong>{Number(d.cv || 0).toLocaleString()}</strong></td>
+                            <td className="num-col">{Number(d.uv || 0).toLocaleString()}</td>
+                            <td className="num-col">{Number(d.visit || 0).toLocaleString()}</td>
+                            <td className="num-col">{fmtDur(d.avg_duration_sec)}</td>
+                            <td style={{ minWidth: '110px' }}>
+                              <div style={{ background: '#e2e8f0', borderRadius: '999px', height: '10px', overflow: 'hidden' }}>
+                                <div style={{ width: `${pct}%`, background: '#2563eb', height: '100%' }} />
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="card-box">
+                <h3 className="subsection-title">⏰ 시간대별(00시~23시) 조회수 분포 (당일 vs 전일)</h3>
+                <div className="table-scroll-container" tabIndex={0} style={{ maxHeight: '380px', overflowY: 'auto' }}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>시간대</th>
+                        <th className="num-col">당일 조회수</th>
+                        <th className="num-col">전일 조회수</th>
+                        <th>시간대 비중 그래프</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {hourlySeries.map((h: any) => {
+                        const wCurr = Math.round((Number(h.cv || 0) / maxHourlyCv) * 100);
+                        const wYest = Math.round((Number(h.cv_yesterday || 0) / maxHourlyCv) * 100);
+                        return (
+                          <tr key={h.hour}>
+                            <td><strong>{h.hour}</strong></td>
+                            <td className="num-col"><strong>{h.cv}회</strong></td>
+                            <td className="num-col">{h.cv_yesterday}회</td>
+                            <td style={{ minWidth: '140px' }}>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                                <div style={{ background: '#e2e8f0', borderRadius: '999px', height: '7px', overflow: 'hidden' }} title={`당일 ${h.cv}회`}>
+                                  <div style={{ width: `${wCurr}%`, background: '#2563eb', height: '100%' }} />
+                                </div>
+                                <div style={{ background: '#f1f5f9', borderRadius: '999px', height: '5px', overflow: 'hidden' }} title={`전일 ${h.cv_yesterday}회`}>
+                                  <div style={{ width: `${wYest}%`, background: '#94a3b8', height: '100%' }} />
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            {/* 게시물 조회수 순위 & 유입 검색어 / 유입 도메인 */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '1.25rem', marginTop: '1.25rem' }}>
+              <div className="card-box">
+                <h3 className="subsection-title">🏆 당일 게시물 조회수 순위 (rankCv · {postRanks.length}건)</h3>
+                <div className="table-scroll-container" tabIndex={0}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th className="num-col">순위</th>
+                        <th>게시물 제목</th>
+                        <th className="num-col">조회수</th>
+                        <th className="num-col">작성일</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {postRanks.length > 0 ? (
+                        postRanks.map((p: any, i: number) => (
+                          <tr key={i}>
+                            <td className="num-col"><strong>{p.rank}위</strong></td>
+                            <td>
+                              {p.uri ? (
+                                <a href={p.uri} target="_blank" rel="noreferrer" className="table-link">
+                                  {p.title} <ExternalLink size={12} />
+                                </a>
+                              ) : (
+                                <span>{p.title}</span>
+                              )}
+                            </td>
+                            <td className="num-col"><strong>{p.cv}회</strong></td>
+                            <td className="num-col">{p.created_at || '-'}</td>
+                          </tr>
+                        ))
+                      ) : (
+                        <tr>
+                          <td colSpan={4} className="text-muted">해당 일자에 집계된 게시물 조회 순위가 없습니다.</td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="card-box">
+                <h3 className="subsection-title">🔎 상세 유입 검색어 &amp; 유입 경로 (blog.stat.naver.com)</h3>
+                <div style={{ marginBottom: '1rem' }}>
+                  <h4 style={{ fontSize: '0.9rem', marginBottom: '0.5rem' }}>유입 검색어 ({searchQueries.length}개)</h4>
+                  {searchQueries.length > 0 ? (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                      {searchQueries.map((sq: any, idx: number) => (
+                        <span key={idx} className="pill-badge pass" style={{ fontSize: '0.84rem' }}>
+                          {sq.query} ({sq.cv}회 · {sq.ratio_pct}%)
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-muted">집계된 상세 유입 검색어가 없습니다.</p>
+                  )}
+                </div>
+
+                <div>
+                  <h4 style={{ fontSize: '0.9rem', marginBottom: '0.5rem' }}>유입 도메인(경로) 상세</h4>
+                  <div className="table-scroll-container" tabIndex={0}>
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>유입 경로 (Referrer)</th>
+                          <th className="num-col">조회수</th>
+                          <th className="num-col">비중 (%)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {refDomains.map((rd: any, idx: number) => (
+                          <tr key={idx}>
+                            <td><strong>{rd.domain}</strong></td>
+                            <td className="num-col">{rd.cv}회</td>
+                            <td className="num-col">{rd.ratio_pct}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 성별·연령별 분포 & 네이버 블로그 전체 평균 비교 */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '1.25rem', marginTop: '1.25rem' }}>
+              <div className="card-box">
+                <h3 className="subsection-title">👥 성별 · 연령대별 조회수 분포</h3>
+                <div className="table-scroll-container" tabIndex={0}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>연령대</th>
+                        <th className="num-col">여성 조회 (비중)</th>
+                        <th className="num-col">남성 조회 (비중)</th>
+                        <th className="num-col">합계 (비중)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {demos.map((dm: any) => (
+                        <tr key={dm.age_code}>
+                          <td><strong>{dm.age_group}</strong></td>
+                          <td className="num-col">{dm.female_cv}회 ({dm.female_pct}%)</td>
+                          <td className="num-col">{dm.male_cv}회 ({dm.male_pct}%)</td>
+                          <td className="num-col"><strong>{dm.total_cv}회 ({dm.total_pct}%)</strong></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="card-box">
+                <h3 className="subsection-title">📊 네이버 블로그 전체 평균 vs 상위 그룹 벤치마크</h3>
+                <p className="text-muted" style={{ fontSize: '0.84rem', marginBottom: '0.75rem' }}>
+                  네이버 블로그 통계에서 제공하는 전체 블로그 평균 및 상위 그룹(TOP) 비교 지표입니다.
+                </p>
+                <div className="table-scroll-container" tabIndex={0}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>비교 지표</th>
+                        <th className="num-col">내 블로그 ({currentSnap.target_date})</th>
+                        <th className="num-col">네이버 블로그 전체 평균</th>
+                        <th className="num-col">상위 그룹 평균</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>일간 조회수 (CV)</strong></td>
+                        <td className="num-col"><strong>{Number(todaySum.cv || 0).toLocaleString()}회</strong></td>
+                        <td className="num-col">{Math.round(Number(bench?.cv?.service_avg || 0)).toLocaleString()}회</td>
+                        <td className="num-col">{Math.round(Number(bench?.cv?.top_avg || 0)).toLocaleString()}회</td>
+                      </tr>
+                      <tr>
+                        <td><strong>일간 순방문자수 (UV)</strong></td>
+                        <td className="num-col"><strong>{Number(todaySum.uv || 0).toLocaleString()}명</strong></td>
+                        <td className="num-col">{Math.round(Number(bench?.uv?.service_avg || 0)).toLocaleString()}명</td>
+                        <td className="num-col">{Math.round(Number(bench?.uv?.top_avg || 0)).toLocaleString()}명</td>
+                      </tr>
+                      <tr>
+                        <td><strong>일간 방문횟수 (Visit)</strong></td>
+                        <td className="num-col"><strong>{Number(todaySum.visit || 0).toLocaleString()}회</strong></td>
+                        <td className="num-col">{Math.round(Number(bench?.visit?.service_avg || 0)).toLocaleString()}회</td>
+                        <td className="num-col">{Math.round(Number(bench?.visit?.top_avg || 0)).toLocaleString()}회</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="card-box" style={{ marginTop: '1.25rem' }}>
+            <p className="text-muted" style={{ marginBottom: '0.75rem' }}>
+              아직 수집된 네이버 블로그 공식 통계(<code>naver_blog_stats_*.json</code>) 파일이 없습니다. 위의 <strong>오늘 실시간 통계 즉시 수집</strong> 또는 <strong>선택한 날짜 재수집 실행</strong> 버튼을 클릭하면 즉시 데이터를 가져와 대시보드를 생성합니다.
+            </p>
+          </div>
+        )}
+      </section>
+    );
+  }
 
   // =====================================================================
   // 1-1. 크리에이터 어드바이저 내 채널 성과 (ca-channel-stats)
@@ -1014,6 +1414,7 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
               }}
             >
               <option value="all">전체 수집 파일 ({allFiles.length})</option>
+              <option value="blog_stats">네이버 블로그 공식 통계 (naver_blog_stats_*)</option>
               <option value="channel_stats">내 채널 성과 (creator_advisor_channel_stats_*)</option>
               <option value="trends">네이버 전체 트렌드 (creator_advisor_trends_*)</option>
               <option value="serp">통합검색 SERP 분석 (serp_analysis_*)</option>

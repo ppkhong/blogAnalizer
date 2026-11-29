@@ -289,7 +289,13 @@ async def fetch_real_searchad_volumes(hint_keyword: str) -> Dict[str, Dict[str, 
         cfg["NAVER_AD_SECRET_KEY"],
         cfg["NAVER_AD_CUSTOMER_ID"],
     )
-    clean_hint = re.sub(r"\s+", "", hint_keyword)
+    if isinstance(hint_keyword, (list, tuple)):
+        cleaned_items = [re.sub(r"\s+", "", str(k)) for k in hint_keyword if str(k).strip()]
+        clean_hint = ",".join(cleaned_items[:5])
+    else:
+        clean_hint = re.sub(r"\s+", "", str(hint_keyword or ""))
+    if not clean_hint:
+        return {}
     url = f"https://api.searchad.naver.com{uri}?hintKeywords={quote(clean_hint)}&showDetail=1"
     try:
         async with httpx.AsyncClient(timeout=8.0) as client:

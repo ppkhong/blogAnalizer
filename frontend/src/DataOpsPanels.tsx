@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  Activity,
   BarChart3,
   BookOpen,
+  Calendar,
+  CheckCircle2,
   ExternalLink,
   FileCode,
   FileText,
-  FolderOpen,
+  Play,
+  Plus,
   RefreshCw,
-  Search,
   TrendingUp,
 } from 'lucide-react';
 
@@ -27,8 +28,19 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
   const [selectedSnapshotIdx, setSelectedSnapshotIdx] = useState(0);
 
   // 1-2. 전체 트렌드 상태
+  const [selectedTrendSnapshotIdx, setSelectedTrendSnapshotIdx] = useState(0);
   const [selectedTrendCat, setSelectedTrendCat] = useState<string>('');
   const [selectedDemoGroup, setSelectedDemoGroup] = useState<string>('');
+
+  // 날짜별 미수집 선택 & 재수집 상태
+  const [selectedDates, setSelectedDates] = useState<string[]>([]);
+  const [customDateInput, setCustomDateInput] = useState<string>('');
+  const [collectTargetMode, setCollectTargetMode] = useState<'both' | 'channel_stats' | 'trends'>('both');
+  const [collectChannelId, setCollectChannelId] = useState<string>('lifenknow');
+  const [collectFastMode, setCollectFastMode] = useState<boolean>(true);
+  const [collectJobState, setCollectJobState] = useState<any>(null);
+  const [showAllMissingDates, setShowAllMissingDates] = useState<boolean>(false);
+  const pollTimerRef = useRef<number | null>(null);
 
   // 1-3. 원본 파일 뷰어 상태
   const [fileCatFilter, setFileCatFilter] = useState<string>('all');
@@ -50,11 +62,15 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
     try {
       const res = await apiPost<any>('/api/analytics', {}, '수집 데이터 조회에 실패했습니다.');
       setAnalyticsData(res);
-      const tCats = Object.keys(res?.latest_trends?.category_queries || {});
+      if (res?.collection_state) {
+        setCollectJobState(res.collection_state);
+      }
+      const firstTrend = res?.trends_snapshots?.[0]?.data || res?.latest_trends;
+      const tCats = Object.keys(firstTrend?.category_queries || {});
       if (tCats.length > 0 && !selectedTrendCat) {
         setSelectedTrendCat(tCats[0]);
       }
-      const dGroups = Object.keys(res?.latest_trends?.demographic_queries || {});
+      const dGroups = Object.keys(firstTrend?.demographic_queries || {});
       if (dGroups.length > 0 && !selectedDemoGroup) {
         setSelectedDemoGroup(dGroups[0]);
       }
@@ -62,10 +78,89 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
       if (files.length > 0 && !selectedFileName) {
         loadFileContent(files[0].name);
       }
+      // 기본으로 가장 최근 미수집 날짜 1개를 자동 선택해 둠 (아직 선택된 날짜가 없을 때)
+      const cov = res?.date_coverage;
+      if (cov && selectedDates.length === 0) {
+        const missingCh: string[] = cov.missing_channel_dates?.[collectChannelId] || [];
+        const missingTr: string[] = cov.missing_trend_dates || [];
+        const firstMissing = missingCh[0] || missingTr[0];
+        if (firstMissing) {
+          setSelectedDates([firstMissing]);
+          setCustomDateInput(firstMissing);
+        } else if (cov.latest_target_date) {
+          setCustomDateInput(cov.latest_target_date);
+        }
+      }
     } catch (e: any) {
       setErrorMsg(e.message || '수집 데이터 로드 오류');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const stopPolling = () => {
+    if (pollTimerRef.current !== null) {
+      window.clearInterval(pollTimerRef.current);
+      pollTimerRef.current = null;
+    }
+  };
+
+  const startPollingCollectStatus = () => {
+    stopPolling();
+    pollTimerRef.current = window.setInterval(async () => {
+      try {
+        const st = await apiPost<any>('/api/analytics/collect/status', {}, '수집 상태 확인 실패');
+        setCollectJobState(st);
+        if (!st?.running) {
+          stopPolling();
+          await loadAnalytics();
+        }
+      } catch {
+        stopPolling();
+      }
+    }, 1500);
+  };
+
+  useEffect(() => {
+    return () => stopPolling();
+  }, []);
+
+  const toggleDateSelection = (dateStr: string) => {
+    setSelectedDates((prev) =>
+      prev.includes(dateStr) ? prev.filter((d) => d !== dateStr) : [...prev, dateStr].sort().reverse()
+    );
+  };
+
+  const handleAddCustomDate = () => {
+    const d = customDateInput.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+    setSelectedDates((prev) => (prev.includes(d) ? prev : [...prev, d].sort().reverse()));
+  };
+
+  const handleStartRecollect = async (overrideDates?: string[]) => {
+    const targetDates = overrideDates && overrideDates.length > 0 ? overrideDates : selectedDates;
+    if (targetDates.length === 0) {
+      setErrorMsg('재수집할 날짜를 1개 이상 선택하거나 입력해 주세요.');
+      return;
+    }
+    setErrorMsg('');
+    try {
+      const res = await apiPost<any>(
+        '/api/analytics/collect',
+        {
+          target: collectTargetMode,
+          dates: targetDates,
+          channel_id: collectChannelId,
+          fast: collectFastMode,
+        },
+        '크리에이터 어드바이저 재수집 요청에 실패했습니다.'
+      );
+      if (res?.collection_state) {
+        setCollectJobState(res.collection_state);
+      }
+      startPollingCollectStatus();
+    } catch (e: any) {
+      setErrorMsg(e.message || '재수집 실행 오류');
     }
   };
 
@@ -126,6 +221,299 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
   ) {
     return null;
   }
+
+  // 공통: 크리에이터 어드바이저 날짜별 수집 현황 & 미수집 날짜 선택 재수집 패널
+  const renderDateRecollectPanel = (modeContext: 'channel_stats' | 'trends') => {
+    const cov = analyticsData?.date_coverage;
+    if (!cov) return null;
+
+    const availChannels: string[] = cov.available_channels || ['lifenknow'];
+    const missingForChannel: string[] = cov.missing_channel_dates?.[collectChannelId] || [];
+    const missingForTrends: string[] = cov.missing_trend_dates || [];
+    const collectedForChannel: string[] = cov.collected_channel_dates?.[collectChannelId] || [];
+    const collectedForTrends: string[] = cov.collected_trend_dates || [];
+
+    const activeMissingList =
+      modeContext === 'channel_stats' ? missingForChannel : missingForTrends;
+    const activeCollectedList =
+      modeContext === 'channel_stats' ? collectedForChannel : collectedForTrends;
+
+    const displayedMissing = showAllMissingDates
+      ? activeMissingList
+      : activeMissingList.slice(0, 14);
+
+    const isJobRunning = Boolean(collectJobState?.running);
+
+    return (
+      <div
+        className="card-box"
+        style={{
+          marginTop: '1.1rem',
+          border: '1px solid rgba(37, 99, 235, 0.25)',
+          background: 'linear-gradient(180deg, rgba(239, 246, 255, 0.55) 0%, rgba(255, 255, 255, 0.95) 100%)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
+            marginBottom: '0.75rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <Calendar size={18} style={{ color: '#2563eb' }} />
+            <h3 className="subsection-title" style={{ margin: 0 }}>
+              날짜별 미수집 현황 &amp; 선택 날짜 즉시 재수집
+            </h3>
+            <span className="pill-badge pass">
+              수집 완료 {activeCollectedList.length}일
+            </span>
+            <span className="pill-badge warn">
+              최근 30일 중 미수집 {activeMissingList.length}일
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="secondary-btn"
+              style={{ fontSize: '0.8rem', padding: '0.3rem 0.6rem' }}
+              disabled={isJobRunning || activeMissingList.length === 0}
+              onClick={() => setSelectedDates(activeMissingList.slice(0, 1))}
+            >
+              최근 미수집 1일 선택 ({activeMissingList[0] || '-'})
+            </button>
+            <button
+              type="button"
+              className="secondary-btn"
+              style={{ fontSize: '0.8rem', padding: '0.3rem 0.6rem' }}
+              disabled={isJobRunning || activeMissingList.length === 0}
+              onClick={() => setSelectedDates(activeMissingList.slice(0, 3))}
+            >
+              최근 미수집 3일 선택
+            </button>
+            <button
+              type="button"
+              className="secondary-btn"
+              style={{ fontSize: '0.8rem', padding: '0.3rem 0.6rem' }}
+              disabled={isJobRunning || activeMissingList.length === 0}
+              onClick={() => setSelectedDates(activeMissingList.slice(0, 7))}
+            >
+              최근 미수집 7일 선택
+            </button>
+            {selectedDates.length > 0 && (
+              <button
+                type="button"
+                className="secondary-btn"
+                style={{ fontSize: '0.8rem', padding: '0.3rem 0.6rem' }}
+                disabled={isJobRunning}
+                onClick={() => setSelectedDates([])}
+              >
+                선택 해제
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* 미수집 날짜 뱃지 선택 영역 */}
+        <div style={{ marginBottom: '0.85rem' }}>
+          <div style={{ fontSize: '0.83rem', color: '#475569', marginBottom: '0.45rem' }}>
+            <strong>클릭하여 재수집할 미수집 날짜를 선택하세요</strong> (여러 날짜 다중 선택 가능):
+          </div>
+          {activeMissingList.length > 0 ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
+              {displayedMissing.map((dStr) => {
+                const isSelected = selectedDates.includes(dStr);
+                return (
+                  <button
+                    key={dStr}
+                    type="button"
+                    disabled={isJobRunning}
+                    onClick={() => toggleDateSelection(dStr)}
+                    style={{
+                      cursor: isJobRunning ? 'not-allowed' : 'pointer',
+                      padding: '0.32rem 0.65rem',
+                      borderRadius: '999px',
+                      fontSize: '0.82rem',
+                      fontWeight: isSelected ? 700 : 500,
+                      border: isSelected ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
+                      background: isSelected ? '#2563eb' : '#ffffff',
+                      color: isSelected ? '#ffffff' : '#334155',
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    {isSelected ? `✓ ${dStr}` : `+ ${dStr}`}
+                  </button>
+                );
+              })}
+              {activeMissingList.length > 14 && (
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  style={{ fontSize: '0.78rem', padding: '0.25rem 0.55rem' }}
+                  onClick={() => setShowAllMissingDates((prev) => !prev)}
+                >
+                  {showAllMissingDates ? '접기' : `+${activeMissingList.length - 14}일 더보기`}
+                </button>
+              )}
+            </div>
+          ) : (
+            <div style={{ fontSize: '0.85rem', color: '#16a34a', fontWeight: 600 }}>
+              <CheckCircle2 size={15} style={{ verticalAlign: 'middle', marginRight: '4px' }} />
+              최근 30일 모든 날짜가 빠짐없이 수집되어 있습니다! 아래 달력에서 특정 날짜를 지정해 강제 재수집할 수도 있습니다.
+            </div>
+          )}
+        </div>
+
+        {/* 직접 날짜 선택(달력) + 수집 옵션 + 재수집 실행 바 */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '0.6rem',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingTop: '0.75rem',
+            borderTop: '1px dashed #cbd5e1',
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+            <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#334155' }}>
+              특정 날짜 직접 추가:
+            </label>
+            <input
+              type="date"
+              className="text-input"
+              aria-label="재수집할 특정 날짜 선택"
+              value={customDateInput}
+              max={cov.latest_target_date || undefined}
+              onChange={(e) => setCustomDateInput(e.target.value)}
+              style={{ width: '150px', padding: '0.35rem 0.5rem', fontSize: '0.84rem' }}
+            />
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={handleAddCustomDate}
+              disabled={isJobRunning || !customDateInput}
+              style={{ padding: '0.35rem 0.65rem', fontSize: '0.82rem' }}
+            >
+              <Plus size={14} /> 날짜 추가
+            </button>
+
+            <select
+              className="select-input"
+              aria-label="재수집 대상 범위"
+              value={collectTargetMode}
+              onChange={(e) => setCollectTargetMode(e.target.value as any)}
+              style={{ fontSize: '0.84rem', padding: '0.35rem 0.55rem' }}
+            >
+              <option value="both">내 채널 성과 + 전체 트렌드 동시 수집</option>
+              <option value="channel_stats">내 채널 유입·조회 성과만 수집</option>
+              <option value="trends">네이버 전체 유입 트렌드만 수집</option>
+            </select>
+
+            {availChannels.length > 0 && (
+              <select
+                className="select-input"
+                aria-label="수집 대상 채널 ID"
+                value={collectChannelId}
+                onChange={(e) => setCollectChannelId(e.target.value)}
+                style={{ fontSize: '0.84rem', padding: '0.35rem 0.55rem' }}
+              >
+                {availChannels.map((ch) => (
+                  <option key={ch} value={ch}>
+                    채널: {ch}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.3rem',
+                fontSize: '0.82rem',
+                color: '#334155',
+                cursor: 'pointer',
+              }}
+              title="체크 시 대기 시간을 최소화하여 빠르게 수집하고, 해제 시 사람 속도의 랜덤 대기(Human Pacing)로 수집합니다."
+            >
+              <input
+                type="checkbox"
+                checked={collectFastMode}
+                onChange={(e) => setCollectFastMode(e.target.checked)}
+              />
+              빠른 수집 (--fast)
+            </label>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            {selectedDates.length > 0 && (
+              <span style={{ fontSize: '0.82rem', color: '#1e40af', fontWeight: 600 }}>
+                선택됨({selectedDates.length}일): {selectedDates.slice(0, 4).join(', ')}
+                {selectedDates.length > 4 ? ` 외 ${selectedDates.length - 4}일` : ''}
+              </span>
+            )}
+            <button
+              type="button"
+              className="primary-btn"
+              disabled={isJobRunning || selectedDates.length === 0}
+              onClick={() => handleStartRecollect()}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                padding: '0.45rem 0.95rem',
+                fontSize: '0.86rem',
+              }}
+            >
+              <Play size={14} />
+              {isJobRunning
+                ? `재수집 진행 중... (${(collectJobState?.dates || []).join(', ')})`
+                : `선택한 ${selectedDates.length}개 날짜 재수집 실행`}
+            </button>
+          </div>
+        </div>
+
+        {/* 수집 진행 상태 및 결과 로그 표시 */}
+        {collectJobState && collectJobState.status !== 'idle' && (
+          <div
+            style={{
+              marginTop: '0.8rem',
+              padding: '0.7rem 0.85rem',
+              borderRadius: '8px',
+              background: '#0f172a',
+              color: '#e2e8f0',
+              fontSize: '0.8rem',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
+              <strong>
+                {collectJobState.running
+                  ? '⏳ 크리에이터 어드바이저 재수집 진행 중...'
+                  : collectJobState.status === 'completed'
+                    ? '✅ 선택한 날짜 재수집 완료!'
+                    : '⚠️ 재수집 중 일부 오류 발생'}
+              </strong>
+              <span style={{ color: '#94a3b8', fontSize: '0.76rem' }}>
+                대상일: {(collectJobState.dates || []).join(', ')}
+                {collectJobState.finished_at ? ` · 완료: ${collectJobState.finished_at}` : ''}
+              </span>
+            </div>
+            <div style={{ maxHeight: '110px', overflowY: 'auto', fontFamily: 'monospace', lineHeight: 1.45 }}>
+              {(collectJobState.logs || []).slice(-6).map((ln: string, i: number) => (
+                <div key={i}>{ln}</div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   // =====================================================================
   // 1-1. 크리에이터 어드바이저 내 채널 성과 (ca-channel-stats)
@@ -192,6 +580,8 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
             </button>
           </div>
         </div>
+
+        {renderDateRecollectPanel('channel_stats')}
 
         {errorMsg && (
           <div className="alert-banner danger" style={{ marginTop: '1rem' }}>
@@ -361,7 +751,8 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
   // 1-2. 크리에이터 어드바이저 전체 트렌드 (ca-trends)
   // =====================================================================
   if (activeMenu === 'ca-trends') {
-    const tr = analyticsData?.latest_trends;
+    const trendSnapshots: any[] = analyticsData?.trends_snapshots || [];
+    const tr = trendSnapshots[selectedTrendSnapshotIdx]?.data || analyticsData?.latest_trends;
     const catRanks: string[] = tr?.category_inflow_ranks || [];
     const catQueriesMap: Record<string, any[]> = tr?.category_queries || {};
     const catKeys = Object.keys(catQueriesMap);
@@ -386,10 +777,34 @@ export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
               네이버 크리에이터 어드바이저 트렌드에서 수집된 32개 공식 주제별 유입 검색어 순위, 성별·연령별 인기 검색어, 네이버 메인 유입 인기글을 한눈에 확인합니다.
             </p>
           </div>
-          <button type="button" className="secondary-btn" onClick={loadAnalytics} disabled={loading}>
-            <RefreshCw size={15} /> {loading ? '불러오는 중...' : '새로고침'}
-          </button>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            {trendSnapshots.length > 0 && (
+              <select
+                className="select-input"
+                aria-label="전체 트렌드 수집 스냅샷 선택"
+                value={selectedTrendSnapshotIdx}
+                onChange={(e) => setSelectedTrendSnapshotIdx(Number(e.target.value))}
+              >
+                {trendSnapshots.map((s, idx) => (
+                  <option key={s.file_name} value={idx}>
+                    기준일: {s.target_date} ({s.file_name})
+                  </option>
+                ))}
+              </select>
+            )}
+            <button type="button" className="secondary-btn" onClick={loadAnalytics} disabled={loading}>
+              <RefreshCw size={15} /> {loading ? '불러오는 중...' : '새로고침'}
+            </button>
+          </div>
         </div>
+
+        {renderDateRecollectPanel('trends')}
+
+        {errorMsg && (
+          <div className="alert-banner danger" style={{ marginTop: '1rem' }}>
+            {errorMsg}
+          </div>
+        )}
 
         {tr ? (
           <>

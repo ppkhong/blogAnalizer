@@ -1,0 +1,371 @@
+{
+  "channel_id": "lifenknow",
+  "service": "naver_blog",
+  "date": "2026-11-28",
+  "collected_at": "2026-11-29 14:17 KST",
+  "view_count_series": [
+    {
+      "date": "2026-11-14",
+      "metricValue": 29
+    },
+    {
+      "date": "2026-11-15",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-16",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-17",
+      "metricValue": 21
+    },
+    {
+      "date": "2026-11-18",
+      "metricValue": 23
+    },
+    {
+      "date": "2026-11-19",
+      "metricValue": 19
+    },
+    {
+      "date": "2026-11-20",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-21",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-22",
+      "metricValue": 13
+    },
+    {
+      "date": "2026-11-23",
+      "metricValue": 9
+    },
+    {
+      "date": "2026-11-24",
+      "metricValue": 18
+    },
+    {
+      "date": "2026-11-25",
+      "metricValue": 18
+    },
+    {
+      "date": "2026-11-26",
+      "metricValue": 20
+    },
+    {
+      "date": "2026-11-27",
+      "metricValue": 11
+    },
+    {
+      "date": "2026-11-28",
+      "metricValue": 15
+    }
+  ],
+  "cv_ranks": [
+    {
+      "rank": 1,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460001188",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460001188",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460001188/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460001188/cv",
+      "createdAt": 1793503200000
+    },
+    {
+      "rank": 1,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460070155",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460070155",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460070155/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460070155/cv",
+      "createdAt": 1793508600000
+    },
+    {
+      "rank": 1,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224464057776",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464057776",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464057776/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464057776/cv",
+      "createdAt": 1793925600000
+    },
+    {
+      "rank": 4,
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224451824363",
+      "metaUrl": "http://blog.naver.com/lifenknow/224451824363",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224451824363/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224451824363/cv",
+      "createdAt": 1792770956518
+    },
+    {
+      "rank": 4,
+      "title": "인간과 침팬지의 운명을 가른 400만 년 전 고대 바이러스 'PTERV1'",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459994832",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459994832",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459994832/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459994832/cv",
+      "createdAt": 1793502600000
+    },
+    {
+      "rank": 4,
+      "title": "위스키 2병 주고 샀다고? 아디다스 3줄의 유래",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460067916",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460067916",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460067916/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460067916/cv",
+      "createdAt": 1793508000000
+    },
+    {
+      "rank": 4,
+      "title": "\"딸기의 빨간 살은 열매가 아니다?\" 열매가 아닌 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464054258",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464054258",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464054258/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464054258/cv",
+      "createdAt": 1793831400000
+    },
+    {
+      "rank": 4,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464055018",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464055018",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464055018/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464055018/cv",
+      "createdAt": 1793835000000
+    },
+    {
+      "rank": 4,
+      "title": "블랙홀 근처에 가면 정말 시간이 느리게 흐를까? (인터스텔라 속 상대성이론)",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469303007",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469303007",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469303007/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469303007/cv",
+      "createdAt": 1794177000000
+    },
+    {
+      "rank": 4,
+      "title": "꽃이 사람처럼 36도까지 열을 낸다? 스스로 체온을 11도 올리는 시체꽃의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469649938",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469649938",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469649938/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469649938/cv",
+      "createdAt": 1794348000000
+    },
+    {
+      "rank": 4,
+      "title": "\"동전 주머니가 아니었다?\" 청바지 앞주머니의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469653819",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469653819",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469653819/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469653819/cv",
+      "createdAt": 1794363000000
+    }
+  ],
+  "referrer_domains": [
+    {
+      "referrerDomain": "네이버 통합검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.7857142857142857
+    },
+    {
+      "referrerDomain": "네이버 블로그_PC",
+      "isSearchEngine": false,
+      "ratio": 0.14285714285714285
+    },
+    {
+      "referrerDomain": "네이버 통합검색_PC",
+      "isSearchEngine": true,
+      "ratio": 0.07142857142857142
+    }
+  ],
+  "referrer_queries": [
+    {
+      "date": "2026-11-28",
+      "totalMetric": 15,
+      "searchRatio": 0.8571428571428571,
+      "topN": [
+        {
+          "searchQuery": "고수 dna",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+dna",
+          "ratio": 0.14285714285714285
+        },
+        {
+          "searchQuery": "꽃가루 미토콘드리아",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EA%BD%83%EA%B0%80%EB%A3%A8+%EB%AF%B8%ED%86%A0%EC%BD%98%EB%93%9C%EB%A6%AC%EC%95%84",
+          "ratio": 0.07142857142857142
+        },
+        {
+          "searchQuery": "딸기는 열매가 아님!",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%94%B8%EA%B8%B0%EB%8A%94+%EC%97%B4%EB%A7%A4%EA%B0%80+%EC%95%84%EB%8B%98%21",
+          "ratio": 0.07142857142857142
+        },
+        {
+          "searchQuery": "아디다스로고",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%95%84%EB%94%94%EB%8B%A4%EC%8A%A4%EB%A1%9C%EA%B3%A0",
+          "ratio": 0.07142857142857142
+        },
+        {
+          "searchQuery": "올림픽 오륜기 국가",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%AC%EB%A6%BC%ED%94%BD+%EC%98%A4%EB%A5%9C%EA%B8%B0+%EA%B5%AD%EA%B0%80",
+          "ratio": 0.07142857142857142
+        },
+        {
+          "searchQuery": "올림픽 오륜기 색깔",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%AC%EB%A6%BC%ED%94%BD+%EC%98%A4%EB%A5%9C%EA%B8%B0+%EC%83%89%EA%B9%94",
+          "ratio": 0.07142857142857142
+        },
+        {
+          "searchQuery": "우사인 볼트 다리길이 비대칭",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8+%EB%B3%BC%ED%8A%B8+%EB%8B%A4%EB%A6%AC%EA%B8%B8%EC%9D%B4+%EB%B9%84%EB%8C%80%EC%B9%AD",
+          "ratio": 0.07142857142857142
+        },
+        {
+          "searchQuery": "우사인볼트 시속",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%EC%8B%9C%EC%86%8D",
+          "ratio": 0.07142857142857142
+        },
+        {
+          "searchQuery": "인터스텔라 특수 상대성 이론",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9D%B8%ED%84%B0%EC%8A%A4%ED%85%94%EB%9D%BC+%ED%8A%B9%EC%88%98+%EC%83%81%EB%8C%80%EC%84%B1+%EC%9D%B4%EB%A1%A0",
+          "ratio": 0.07142857142857142
+        },
+        {
+          "searchQuery": "자이로스코프효과",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9E%90%EC%9D%B4%EB%A1%9C%EC%8A%A4%EC%BD%94%ED%94%84%ED%9A%A8%EA%B3%BC",
+          "ratio": 0.07142857142857142
+        },
+        {
+          "searchQuery": "체커 룰",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%B2%B4%EC%BB%A4+%EB%A3%B0",
+          "ratio": 0.07142857142857142
+        }
+      ]
+    }
+  ],
+  "article_details": [
+    {
+      "rank": 1,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "content_id": "http://blog.naver.com/lifenknow/224460001188",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%AC%EB%A6%BC%ED%94%BD+%EC%98%A4%EB%A5%9C%EA%B8%B0+%EA%B5%AD%EA%B0%80",
+          "searchQuery": "올림픽 오륜기 국가",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%AC%EB%A6%BC%ED%94%BD+%EC%98%A4%EB%A5%9C%EA%B8%B0+%EC%83%89%EA%B9%94",
+          "searchQuery": "올림픽 오륜기 색깔",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224460070155",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+dna",
+          "searchQuery": "고수 dna",
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224464057776",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8+%EB%B3%BC%ED%8A%B8+%EB%8B%A4%EB%A6%AC%EA%B8%B8%EC%9D%B4+%EB%B9%84%EB%8C%80%EC%B9%AD",
+          "searchQuery": "우사인 볼트 다리길이 비대칭",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%EC%8B%9C%EC%86%8D",
+          "searchQuery": "우사인볼트 시속",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "content_id": "http://blog.naver.com/lifenknow/224451824363",
+      "cv": 1,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9E%90%EC%9D%B4%EB%A1%9C%EC%8A%A4%EC%BD%94%ED%94%84%ED%9A%A8%EA%B3%BC",
+          "searchQuery": "자이로스코프효과",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "인간과 침팬지의 운명을 가른 400만 년 전 고대 바이러스 'PTERV1'",
+      "content_id": "http://blog.naver.com/lifenknow/224459994832",
+      "cv": 1,
+      "domains": [],
+      "queries": []
+    }
+  ]
+}

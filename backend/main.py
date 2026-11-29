@@ -881,15 +881,111 @@ async def api_mate_trend(req: MateTrendRequest):
 # 통합 데이터 수집 & 발행 콘텐츠 포털 API (구 8001번 web-dashboard 통합)
 # =====================================================================
 from pathlib import Path
+from datetime import date, datetime, timedelta
 import json
+import re
+import subprocess
+import sys
+import threading
 
 PROJECT_ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_REPO_DIR = PROJECT_ROOT_DIR / "data"
 POSTS_DASHBOARD_JSON = DATA_REPO_DIR / "posts_dashboard.json"
 
+_COLLECTION_LOCK = threading.Lock()
+_COLLECTION_STATE: Dict[str, Any] = {
+    "running": False,
+    "target": "",
+    "dates": [],
+    "channel_id": "",
+    "started_at": None,
+    "finished_at": None,
+    "status": "idle",
+    "logs": [],
+    "saved_files": [],
+    "error": None,
+}
+
 
 class AnalyticsFileRequest(BaseModel):
     name: str
+
+
+class AnalyticsCollectRequest(BaseModel):
+    target: str = "both"  # "channel_stats" | "trends" | "both"
+    dates: List[str] = Field(default_factory=list)  # ["2026-11-28", "2026-11-26"]
+    channel_id: str = "lifenknow"
+    fast: bool = True  # 웹 UI에서 선택한 날짜 즉시 재수집 시 빠른 응답을 위해 기본 True (사람 속도 옵션 선택 가능)
+
+
+def _normalize_trends_obj(raw_t: Dict[str, Any], file_name: str) -> Dict[str, Any]:
+    raw_demo = raw_t.get("demo_queries") or raw_t.get("demographic_queries") or {}
+    norm_demo = {}
+    for dk, dv in raw_demo.items():
+        if isinstance(dv, dict):
+            lbl = dv.get("label") or dk
+            norm_demo[f"{lbl} ({dk})"] = dv.get("queries") or []
+        elif isinstance(dv, list):
+            norm_demo[dk] = dv
+    return {
+        "file_name": file_name,
+        "target_date": raw_t.get("target_date"),
+        "channel_id": raw_t.get("channel_id"),
+        "collected_at": raw_t.get("collected_at"),
+        "interest_categories": raw_t.get("interest_categories", []),
+        "category_inflow_ranks": raw_t.get("category_inflow_ranks") or [],
+        "main_inflow_referrer_domains": raw_t.get("main_inflow_referrer_domains") or [],
+        "main_inflow_contents": (raw_t.get("main_inflow_contents") or [])[:20],
+        "category_queries": raw_t.get("category_queries") or {},
+        "demographic_queries": norm_demo,
+    }
+
+
+def _compute_date_coverage(
+    collected_channel_dates: Dict[str, List[str]],
+    collected_trend_dates: List[str],
+    lookback_days: int = 30,
+) -> Dict[str, Any]:
+    today_d = date.today()
+    recent_dates: List[str] = [
+        (today_d - timedelta(days=offset)).strftime("%Y-%m-%d")
+        for offset in range(1, lookback_days + 1)
+    ]
+    trend_set = set(collected_trend_dates)
+    missing_trends = [d for d in recent_dates if d not in trend_set]
+
+    missing_by_channel: Dict[str, List[str]] = {}
+    all_channels = sorted(set(list(collected_channel_dates.keys()) + ["lifenknow"]))
+    for ch in all_channels:
+        c_set = set(collected_channel_dates.get(ch, []))
+        missing_by_channel[ch] = [d for d in recent_dates if d not in c_set]
+
+    calendar_rows: List[Dict[str, Any]] = []
+    for d in recent_dates:
+        ch_status = {
+            ch: (d in set(collected_channel_dates.get(ch, [])))
+            for ch in all_channels
+        }
+        calendar_rows.append({
+            "date": d,
+            "trends_collected": d in trend_set,
+            "channels_collected": ch_status,
+        })
+
+    return {
+        "lookback_days": lookback_days,
+        "latest_target_date": recent_dates[0] if recent_dates else "",
+        "recent_dates": recent_dates,
+        "available_channels": all_channels,
+        "collected_trend_dates": sorted(trend_set, reverse=True),
+        "missing_trend_dates": missing_trends,
+        "collected_channel_dates": {
+            ch: sorted(set(dts), reverse=True)
+            for ch, dts in collected_channel_dates.items()
+        },
+        "missing_channel_dates": missing_by_channel,
+        "calendar_rows": calendar_rows,
+    }
 
 
 def _build_unified_analytics_payload() -> Dict[str, Any]:
@@ -897,12 +993,20 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
     channel_stats_by_channel: Dict[str, Any] = {}
     channel_stats_list: List[Dict[str, Any]] = []
     trends_list: List[Dict[str, Any]] = []
+    collected_channel_dates: Dict[str, List[str]] = {}
+    collected_trend_dates: List[str] = []
     latest_channel_stats = None
     latest_trends = None
     latest_serp = None
     latest_mate = None
 
     if DATA_REPO_DIR.is_dir():
+        # Detect cached cookie channels as well
+        for cp in DATA_REPO_DIR.glob(".ca_cookies_*.json"):
+            ch_name = cp.stem.replace(".ca_cookies_", "").strip()
+            if ch_name:
+                collected_channel_dates.setdefault(ch_name, [])
+
         for p in sorted(DATA_REPO_DIR.iterdir(), reverse=True):
             if (
                 not p.is_file()
@@ -934,13 +1038,16 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
                 try:
                     cs_obj = json.loads(p.read_text(encoding="utf-8"))
                     cs_obj["_file_name"] = p.name
+                    cid = cs_obj.get("channel_id") or "lifenknow"
+                    d_str = cs_obj.get("date") or ""
+                    if d_str:
+                        collected_channel_dates.setdefault(cid, []).append(d_str)
                     channel_stats_list.append({
                         "file_name": p.name,
-                        "channel_id": cs_obj.get("channel_id", ""),
-                        "date": cs_obj.get("date", ""),
+                        "channel_id": cid,
+                        "date": d_str,
                         "data": cs_obj,
                     })
-                    cid = cs_obj.get("channel_id") or "default"
                     if cid not in channel_stats_by_channel:
                         channel_stats_by_channel[cid] = cs_obj
                     if latest_channel_stats is None:
@@ -951,29 +1058,15 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
             elif category == "trends" and p.name.endswith(".json"):
                 try:
                     raw_t = json.loads(p.read_text(encoding="utf-8"))
-                    raw_demo = raw_t.get("demo_queries") or raw_t.get("demographic_queries") or {}
-                    norm_demo = {}
-                    for dk, dv in raw_demo.items():
-                        if isinstance(dv, dict):
-                            lbl = dv.get("label") or dk
-                            norm_demo[f"{lbl} ({dk})"] = dv.get("queries") or []
-                        elif isinstance(dv, list):
-                            norm_demo[dk] = dv
-                    t_summary = {
-                        "file_name": p.name,
-                        "target_date": raw_t.get("target_date"),
-                        "channel_id": raw_t.get("channel_id"),
-                        "interest_categories": raw_t.get("interest_categories", []),
-                        "category_inflow_ranks": raw_t.get("category_inflow_ranks") or [],
-                        "main_inflow_referrer_domains": raw_t.get("main_inflow_referrer_domains") or [],
-                        "main_inflow_contents": (raw_t.get("main_inflow_contents") or [])[:20],
-                        "category_queries": raw_t.get("category_queries") or {},
-                        "demographic_queries": norm_demo,
-                    }
+                    t_summary = _normalize_trends_obj(raw_t, p.name)
+                    t_date = raw_t.get("target_date") or ""
+                    if t_date:
+                        collected_trend_dates.append(t_date)
                     trends_list.append({
                         "file_name": p.name,
-                        "target_date": raw_t.get("target_date"),
+                        "target_date": t_date,
                         "channel_id": raw_t.get("channel_id"),
+                        "data": t_summary,
                     })
                     if latest_trends is None:
                         latest_trends = t_summary
@@ -994,6 +1087,8 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
                 except Exception:
                     pass
 
+    coverage = _compute_date_coverage(collected_channel_dates, collected_trend_dates, lookback_days=30)
+
     return {
         "files": files,
         "latest_channel_stats": latest_channel_stats,
@@ -1003,7 +1098,138 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
         "trends_snapshots": trends_list,
         "latest_serp": latest_serp,
         "latest_mate": latest_mate,
+        "date_coverage": coverage,
+        "collection_state": _COLLECTION_STATE,
     }
+
+
+def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str, fast: bool) -> None:
+    global _COLLECTION_STATE
+    date_arg = ",".join(clean_dates)
+    scripts_to_run = []
+    if target in ("channel_stats", "both"):
+        cmd = [
+            sys.executable,
+            str(PROJECT_ROOT_DIR / "scripts" / "collect_creator_advisor_channel_stats.py"),
+            "--channel-id",
+            channel_id,
+            "--date",
+            date_arg,
+        ]
+        if fast:
+            cmd.append("--fast")
+        scripts_to_run.append(("내 채널 유입·조회 성과", cmd))
+
+    if target in ("trends", "both"):
+        cmd = [
+            sys.executable,
+            str(PROJECT_ROOT_DIR / "scripts" / "collect_creator_advisor_trends.py"),
+            "--date",
+            date_arg,
+        ]
+        if fast:
+            cmd.append("--fast")
+        scripts_to_run.append(("네이버 전체 유입 트렌드", cmd))
+
+    saved_files: List[str] = []
+    logs: List[str] = []
+    has_error = False
+    err_msg = None
+
+    for label, cmd in scripts_to_run:
+        logs.append(f"▶ [{label}] 수집 시작 (기준일: {date_arg})...")
+        _COLLECTION_STATE["logs"] = list(logs)
+        try:
+            proc = subprocess.run(
+                cmd,
+                cwd=str(PROJECT_ROOT_DIR),
+                capture_output=True,
+                text=True,
+                timeout=300,
+            )
+            combined_out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+            for line in combined_out.splitlines():
+                line_s = line.strip()
+                if not line_s:
+                    continue
+                if "[SAVED JSON]" in line_s or "[SAVED MARKDOWN]" in line_s:
+                    saved_files.append(line_s)
+                    logs.append(line_s)
+                elif any(tag in line_s for tag in ("[INFO]", "[WARN]", "[ERROR]", "[PACE]")):
+                    logs.append(line_s)
+            if proc.returncode != 0:
+                has_error = True
+                err_msg = f"{label} 스크립트가 코드 {proc.returncode}로 종료되었습니다."
+                logs.append(f"❌ {err_msg}")
+            else:
+                logs.append(f"✅ [{label}] 수집 완료 ({date_arg})")
+        except Exception as e:
+            has_error = True
+            err_msg = str(e)
+            logs.append(f"❌ [{label}] 실행 오류: {e}")
+        _COLLECTION_STATE["logs"] = list(logs)
+        _COLLECTION_STATE["saved_files"] = list(saved_files)
+
+    _COLLECTION_STATE["running"] = False
+    _COLLECTION_STATE["finished_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    _COLLECTION_STATE["status"] = "error" if has_error else "completed"
+    _COLLECTION_STATE["error"] = err_msg
+
+
+@app.post("/api/analytics/collect")
+async def api_trigger_analytics_collect(req: AnalyticsCollectRequest):
+    global _COLLECTION_STATE
+    clean_dates = []
+    for d in req.dates:
+        ds = (d or "").strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", ds):
+            clean_dates.append(ds)
+        elif re.fullmatch(r"\d{8}", ds):
+            clean_dates.append(f"{ds[:4]}-{ds[4:6]}-{ds[6:8]}")
+    if not clean_dates:
+        raise HTTPException(status_code=400, detail="재수집할 날짜(YYYY-MM-DD)를 1개 이상 선택해 주세요.")
+
+    target = req.target if req.target in ("channel_stats", "trends", "both") else "both"
+    channel_id = (req.channel_id or "lifenknow").strip() or "lifenknow"
+
+    with _COLLECTION_LOCK:
+        if _COLLECTION_STATE.get("running"):
+            return {
+                "started": False,
+                "message": "이미 크리에이터 어드바이저 데이터 수집이 진행 중입니다.",
+                "collection_state": _COLLECTION_STATE,
+            }
+        _COLLECTION_STATE = {
+            "running": True,
+            "target": target,
+            "dates": clean_dates,
+            "channel_id": channel_id,
+            "started_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "finished_at": None,
+            "status": "running",
+            "logs": [f"⏳ 크리에이터 어드바이저 재수집 준비 중 ({', '.join(clean_dates)})..."],
+            "saved_files": [],
+            "error": None,
+        }
+
+    # 날짜가 1~2개이고 fast 모드일 때는 즉시 실행 후 결과를 바로 반환하거나, 백그라운드 스레드로 실행
+    worker = threading.Thread(
+        target=_run_collection_worker,
+        args=(target, clean_dates, channel_id, req.fast),
+        daemon=True,
+    )
+    worker.start()
+    return {
+        "started": True,
+        "message": f"선택한 {len(clean_dates)}개 날짜({', '.join(clean_dates)}) 재수집을 시작했습니다.",
+        "collection_state": _COLLECTION_STATE,
+    }
+
+
+@app.get("/api/analytics/collect/status")
+@app.post("/api/analytics/collect/status")
+async def api_get_analytics_collect_status():
+    return _COLLECTION_STATE
 
 
 @app.get("/api/analytics")
@@ -1048,7 +1274,6 @@ def _read_analytics_file(fname: str) -> Dict[str, Any]:
 def _load_or_generate_posts() -> List[Dict[str, Any]]:
     if not POSTS_DASHBOARD_JSON.is_file():
         try:
-            import subprocess, sys
             gen_script = PROJECT_ROOT_DIR / "scripts" / "generate_posts.py"
             if gen_script.is_file():
                 subprocess.run([sys.executable, str(gen_script)], check=False, timeout=15)
@@ -1073,7 +1298,6 @@ async def api_get_posts():
 
 @app.post("/api/posts/refresh")
 async def api_refresh_posts():
-    import subprocess, sys
     gen_script = PROJECT_ROOT_DIR / "scripts" / "generate_posts.py"
     if gen_script.is_file():
         subprocess.run([sys.executable, str(gen_script)], check=False, timeout=20)

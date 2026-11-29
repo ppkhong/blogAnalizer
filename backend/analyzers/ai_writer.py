@@ -10,7 +10,8 @@ import re
 import httpx
 from google import genai
 
-from analyzers.naver_blog_scraper import fetch_post_content, fetch_blog_overview
+from analyzers.post_suite_analyzer import fetch_post_content
+from analyzers.naver_api_client import fetch_live_blog_rss_info
 from analyzers.morpheme_analyzer import analyze_text_morphemes
 from analyzers.forbidden_words import analyze_forbidden_words
 
@@ -100,16 +101,16 @@ async def extract_blog_writing_style(
         except Exception:
             # 블로그 아이디만 입력된 경우 RSS 최근 포스트 요약에서 문체 추출 시도
             try:
-                overview = await fetch_blog_overview(raw)
+                rss_info = await fetch_live_blog_rss_info(raw)
                 combined = "\n\n".join(
-                    p.get("summary", "") for p in overview.get("recent_posts", [])[:5]
+                    p.get("description", "") for p in rss_info.get("posts", [])[:5]
                 )
                 if combined.strip():
                     analyzed = _analyze_korean_style_from_text(combined)
                     return {
                         "source": "blog_rss",
-                        "source_url": overview.get("blog_url"),
-                        "source_title": overview.get("blog_title"),
+                        "source_url": f"https://blog.naver.com/{rss_info.get('blog_id', raw)}",
+                        "source_title": rss_info.get("blog_title", raw),
                         **analyzed,
                     }
             except Exception:

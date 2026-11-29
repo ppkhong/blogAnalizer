@@ -14,11 +14,267 @@ from bs4 import BeautifulSoup
 
 from analyzers.morpheme_analyzer import analyze_text_morphemes
 from analyzers.forbidden_words import analyze_forbidden_words
-from analyzers.naver_blog_scraper import (
-    DEFAULT_HEADERS,
-    fetch_post_content,
-    parse_naver_blog_input,
-)
+from typing import Tuple
+from urllib.parse import urlparse, parse_qs
+
+DEFAULT_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/125.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+}
+
+
+
+def clean_naver_link_title(raw_text: str) -> str:
+    if not raw_text:
+        return ""
+    txt = re.sub(r"새\s*창\s*열림|Keep에\s*저장|Keep에\s*바로가기|문서\s*저장하기", " ", raw_text)
+    txt = re.sub(r"^(?:\d+\s*(?:초|분|시간|일|주|개월|달|년)\s*전|\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\.?|어제|방금\s*전?)\s*", "", txt.strip())
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if re.fullmatch(r"(?:\d+\s*(?:초|분|시간|일|주|개월|달|년)\s*전|\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\.?|어제|방금\s*전?|이미지|썸네일|동영상|클립)+", txt):
+        return ""
+    return txt
+
+
+def parse_naver_blog_input(raw_input: str) -> Tuple[str, Optional[str]]:
+    """
+    블로그 ID 또는 URL에서 (blog_id, log_no)를 추출합니다.
+    """
+    s = raw_input.strip()
+    if not s:
+        raise ValueError("블로그 아이디 또는 URL을 입력해 주세요.")
+
+    # URL 형태가 아닌 순수 ID인 경우
+    if "://" not in s and "/" not in s and "." not in s:
+        return s, None
+
+    if not s.startswith("http"):
+        s = "https://" + s
+
+    parsed = urlparse(s)
+    qs = parse_qs(parsed.query)
+
+    blog_id = qs.get("blogId", [None])[0]
+    log_no = qs.get("logNo", [None])[0]
+
+    path_parts = [p for p in parsed.path.split("/") if p]
+    if not blog_id and path_parts:
+        if path_parts[0] not in ("PostView.naver", "PostView.nhn", "PostList.naver", "PostList.nhn"):
+            blog_id = path_parts[0]
+        if len(path_parts) >= 2 and path_parts[1].isdigit():
+            log_no = path_parts[1]
+
+    if not blog_id:
+        raise ValueError("올바른 네이버 블로그 ID 또는 포스팅 URL을 인식할 수 없습니다.")
+
+    return blog_id, log_no
+
+
+
+async def check_post_exposure(
+    title: str,
+    blog_id: Optional[str] = None,
+    log_no: Optional[str] = None,
+    keyword: Optional[str] = None,
+    client: Optional[httpx.AsyncClient] = None,
+) -> Dict[str, Any]:
+    """
+    포스팅 제목 또는 타겟 키워드로 네이버 검색 시 해당 블로그/포스팅이 정상 노출(색인)되는지 확인합니다.
+    """
+    clean_title = re.sub(r"\s+", " ", title).strip()
+    search_query = keyword.strip() if keyword and keyword.strip() else clean_title
+    if not search_query:
+        return {
+            "checked": False,
+            "query": "",
+            "is_indexed": False,
+            "rank_in_blog_tab": None,
+            "status_label": "검색어 없음",
+        }
+
+    own_client = False
+    if client is None:
+        client = httpx.AsyncClient(headers=DEFAULT_HEADERS, follow_redirects=True)
+        own_client = True
+
+    try:
+        encoded = quote(search_query)
+        search_url = f"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_jum&query={encoded}"
+        resp = await client.get(search_url, timeout=8.0)
+        html = resp.text
+        soup = BeautifulSoup(html, "html.parser")
+
+        # 블로그 탭 내 포스트 링크 추출
+        blog_links: List[Dict[str, Any]] = []
+        seen_urls = set()
+
+        for a_tag in soup.find_all("a", href=True):
+            href = a_tag["href"]
+            m = re.match(r"https?://(?:m\.)?blog\.naver\.com/([A-Za-z0-9_-]+)/(\d{10,15})", href)
+            if m:
+                b_id, l_no = m.group(1), m.group(2)
+                key = f"{b_id}/{l_no}"
+                if key not in seen_urls:
+                    seen_urls.add(key)
+                    link_text = clean_naver_link_title(a_tag.get_text(" ", strip=True))
+                    blog_links.append({
+                        "rank": len(blog_links) + 1,
+                        "blog_id": b_id,
+                        "log_no": l_no,
+                        "url": f"https://blog.naver.com/{b_id}/{l_no}",
+                        "title_snippet": link_text[:80] if link_text else "",
+                    })
+
+        matched_rank = None
+        matched_url = None
+        exact_log_matched = False
+
+        for item in blog_links[:30]:
+            if blog_id and item["blog_id"].lower() == blog_id.lower():
+                if log_no and item["log_no"] == str(log_no):
+                    matched_rank = item["rank"]
+                    matched_url = item["url"]
+                    exact_log_matched = True
+                    break
+                elif matched_rank is None:
+                    matched_rank = item["rank"]
+                    matched_url = item["url"]
+
+        is_indexed = matched_rank is not None
+        if exact_log_matched:
+            status_label = f"정상 노출 (검색 {matched_rank}위)"
+        elif is_indexed:
+            status_label = f"블로그 노출 확인 (검색 {matched_rank}위)"
+        else:
+            status_label = "미노출 / 색인 누락 의심 (30위 내 없음)"
+
+        return {
+            "checked": True,
+            "query": search_query,
+            "is_indexed": is_indexed,
+            "exact_post_matched": exact_log_matched,
+            "rank_in_blog_tab": matched_rank,
+            "matched_url": matched_url,
+            "status_label": status_label,
+            "top_competitors": blog_links[:5],
+        }
+    except Exception as e:
+        return {
+            "checked": False,
+            "query": search_query,
+            "is_indexed": False,
+            "rank_in_blog_tab": None,
+            "status_label": f"조회 실패 ({type(e).__name__})",
+            "top_competitors": [],
+        }
+    finally:
+        if own_client:
+            await client.aclose()
+
+
+
+
+async def fetch_post_content(post_url: str) -> Dict[str, Any]:
+    """
+    네이버 블로그 개별 포스팅 URL에서 제목, 본문 텍스트, 이미지/스티커/동영상/링크/인용구 개수를 정밀 추출합니다.
+    """
+    blog_id, log_no = parse_naver_blog_input(post_url)
+    if not log_no:
+        raise ValueError("개별 포스팅 URL(글 번호 logNo 포함)을 입력해 주세요. 예: https://blog.naver.com/아이디/223...")
+
+    mobile_url = f"https://m.blog.naver.com/{blog_id}/{log_no}"
+    async with httpx.AsyncClient(headers=DEFAULT_HEADERS, follow_redirects=True) as client:
+        resp = await client.get(mobile_url, timeout=10.0)
+        if resp.status_code != 200:
+            raise ValueError(f"포스팅 페이지를 불러올 수 없습니다 (HTTP {resp.status_code}).")
+
+        soup = BeautifulSoup(resp.text, "html.parser")
+
+        # 제목 추출
+        title_el = (
+            soup.select_one(".se-title-text")
+            or soup.select_one(".tit_h3")
+            or soup.find("meta", property="og:title")
+        )
+        if title_el:
+            title = (
+                title_el.get("content", "").strip()
+                if title_el.name == "meta"
+                else title_el.get_text(" ", strip=True)
+            )
+        else:
+            title = ""
+
+        # 카테고리 및 작성일 추출
+        cat_el = soup.select_one(".blog_author .ell") or soup.select_one(".se_category")
+        category = cat_el.get_text(" ", strip=True) if cat_el else ""
+        date_el = soup.select_one(".se_publishDate") or soup.select_one(".blog_date")
+        published_at = date_el.get_text(" ", strip=True) if date_el else ""
+
+        # 본문 컨테이너 탐색 (SmartEditor ONE .se-main-container 또는 구 에디터 #viewTypeSelector / #postViewArea)
+        container = (
+            soup.select_one(".se-main-container")
+            or soup.select_one("#viewTypeSelector")
+            or soup.select_one("#postViewArea")
+            or soup.select_one(".post_ct")
+        )
+
+        if not container:
+            raise ValueError("포스팅 본문 영역을 찾을 수 없습니다 (비공개 글이거나 삭제된 글일 수 있습니다).")
+
+        # 미디어 및 구성요소 카운트
+        content_images = container.select("img.se-image-resource, .se-module-image img")
+        sticker_images = container.select("img.se-sticker-image, .se-module-sticker img")
+        if not content_images and not sticker_images:
+            all_imgs = container.find_all("img")
+            content_images = [img for img in all_imgs if "sticker" not in (img.get("src") or "").lower()]
+
+        video_count = len(container.select(".se-module-video, .se-video, iframe[src*=' video'], video"))
+        map_count = len(container.select(".se-module-map, .se-map, .se-placesMap"))
+        quote_count = len(container.select(".se-quotation, blockquote"))
+        subheading_count = len(container.select(".se-sectionTitle, h2, h3, h4"))
+
+        links = []
+        for a in container.find_all("a", href=True):
+            href = a["href"].strip()
+            if href and not href.startswith("#") and not href.startswith("javascript"):
+                links.append(href)
+        unique_links = list(dict.fromkeys(links))
+
+        # 문단별 텍스트 추출
+        text_modules = container.select(".se-text-paragraph")
+        if text_modules:
+            paragraphs = [
+                p.get_text(" ", strip=True)
+                for p in text_modules
+                if p.get_text(" ", strip=True)
+            ]
+            body_text = "\n\n".join(paragraphs)
+        else:
+            body_text = container.get_text("\n", strip=True)
+
+        return {
+            "blog_id": blog_id,
+            "log_no": log_no,
+            "post_url": f"https://blog.naver.com/{blog_id}/{log_no}",
+            "title": title,
+            "category": category,
+            "published_at": published_at,
+            "body_text": body_text,
+            "structure": {
+                "image_count": len(content_images),
+                "sticker_count": len(sticker_images),
+                "video_count": video_count,
+                "map_count": map_count,
+                "quote_count": quote_count,
+                "subheading_count": subheading_count,
+                "link_count": len(unique_links),
+                "links": unique_links[:10],
+            },
+        }
 from analyzers.keyword_analyzer import fetch_naver_autocomplete
 
 

@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "posts"
-OUTPUT = Path(__file__).resolve().parent / "data" / "posts.json"
+OUTPUT = ROOT / "data" / "posts_dashboard.json"
 POST_ID = re.compile(r"^post\d+$")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 SHEET_HEADERS = {

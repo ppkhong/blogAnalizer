@@ -16,7 +16,7 @@ import time
 import httpx
 from bs4 import BeautifulSoup
 
-from analyzers.naver_blog_scraper import clean_naver_link_title, DEFAULT_HEADERS, parse_naver_blog_input
+from analyzers.post_suite_analyzer import clean_naver_link_title, DEFAULT_HEADERS, parse_naver_blog_input
 
 
 def _generate_searchad_headers(

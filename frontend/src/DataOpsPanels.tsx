@@ -1,0 +1,868 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Activity,
+  BarChart3,
+  BookOpen,
+  ExternalLink,
+  FileCode,
+  FileText,
+  FolderOpen,
+  RefreshCw,
+  Search,
+  TrendingUp,
+} from 'lucide-react';
+
+interface DataOpsPanelsProps {
+  activeMenu: string;
+  apiPost: <T>(endpoint: string, payload: unknown, fallbackError: string) => Promise<T>;
+  onNavigate?: (menuId: string) => void;
+}
+
+export function DataOpsPanels({ activeMenu, apiPost }: DataOpsPanelsProps) {
+  const [analyticsData, setAnalyticsData] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  // 1-1. 내 채널 성과 상태
+  const [selectedSnapshotIdx, setSelectedSnapshotIdx] = useState(0);
+
+  // 1-2. 전체 트렌드 상태
+  const [selectedTrendCat, setSelectedTrendCat] = useState<string>('');
+  const [selectedDemoGroup, setSelectedDemoGroup] = useState<string>('');
+
+  // 1-3. 원본 파일 뷰어 상태
+  const [fileCatFilter, setFileCatFilter] = useState<string>('all');
+  const [selectedFileName, setSelectedFileName] = useState<string>('');
+  const [fileContent, setFileContent] = useState<string>('');
+  const [fileLoading, setFileLoading] = useState<boolean>(false);
+
+  // 1-4. 발행 콘텐츠(포스트) 관리 대시보드 상태
+  const [posts, setPosts] = useState<any[]>([]);
+  const [postsLoading, setPostsLoading] = useState<boolean>(false);
+  const [postBlogFilter, setPostBlogFilter] = useState<string>('all');
+  const [postStatusFilter, setPostStatusFilter] = useState<string>('all');
+  const [postSearchQuery, setPostSearchQuery] = useState<string>('');
+  const [selectedPost, setSelectedPost] = useState<any>(null);
+
+  const loadAnalytics = async () => {
+    setLoading(true);
+    setErrorMsg('');
+    try {
+      const res = await apiPost<any>('/api/analytics', {}, '수집 데이터 조회에 실패했습니다.');
+      setAnalyticsData(res);
+      const tCats = Object.keys(res?.latest_trends?.category_queries || {});
+      if (tCats.length > 0 && !selectedTrendCat) {
+        setSelectedTrendCat(tCats[0]);
+      }
+      const dGroups = Object.keys(res?.latest_trends?.demographic_queries || {});
+      if (dGroups.length > 0 && !selectedDemoGroup) {
+        setSelectedDemoGroup(dGroups[0]);
+      }
+      const files = res?.files || [];
+      if (files.length > 0 && !selectedFileName) {
+        loadFileContent(files[0].name);
+      }
+    } catch (e: any) {
+      setErrorMsg(e.message || '수집 데이터 로드 오류');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadFileContent = async (fname: string) => {
+    if (!fname) return;
+    setSelectedFileName(fname);
+    setFileLoading(true);
+    try {
+      const res = await apiPost<any>('/api/analytics/file', { name: fname }, '파일 로드 실패');
+      setFileContent(res?.content || '');
+    } catch (e: any) {
+      setFileContent(`파일 로드 실패: ${e.message}`);
+    } finally {
+      setFileLoading(false);
+    }
+  };
+
+  const loadPosts = async (refresh = false) => {
+    setPostsLoading(true);
+    setErrorMsg('');
+    try {
+      const endpoint = refresh ? '/api/posts/refresh' : '/api/posts';
+      const res = await apiPost<any>(endpoint, {}, '포스트 목록을 불러오지 못했습니다.');
+      const list = Array.isArray(res?.posts) ? res.posts : [];
+      setPosts(list);
+      if (list.length > 0 && !selectedPost) {
+        setSelectedPost(list[0]);
+      }
+    } catch (e: any) {
+      setErrorMsg(e.message || '포스트 목록 로드 오류');
+    } finally {
+      setPostsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (
+      activeMenu === 'ca-channel-stats' ||
+      activeMenu === 'ca-trends' ||
+      activeMenu === 'raw-data-viewer'
+    ) {
+      if (!analyticsData) {
+        loadAnalytics();
+      }
+    } else if (activeMenu === 'posts-ops') {
+      if (posts.length === 0) {
+        loadPosts(false);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeMenu]);
+
+  if (
+    activeMenu !== 'ca-channel-stats' &&
+    activeMenu !== 'ca-trends' &&
+    activeMenu !== 'raw-data-viewer' &&
+    activeMenu !== 'posts-ops'
+  ) {
+    return null;
+  }
+
+  // =====================================================================
+  // 1-1. 크리에이터 어드바이저 내 채널 성과 (ca-channel-stats)
+  // =====================================================================
+  if (activeMenu === 'ca-channel-stats') {
+    const snapshots: any[] = analyticsData?.channel_stats_snapshots || [];
+    const currentSnap = snapshots[selectedSnapshotIdx]?.data || analyticsData?.latest_channel_stats;
+    const inflowSeries: any[] =
+      currentSnap?.view_count_series || currentSnap?.inflow_rate?.[0]?.data || [];
+    const referrers: any[] = currentSnap?.referrer_domains || [];
+    const queries: any[] =
+      currentSnap?.inflow_search_queries ||
+      currentSnap?.referrer_queries?.[0]?.topN ||
+      [];
+    const popularContents: any[] =
+      currentSnap?.cv_ranks || currentSnap?.popular_contents || [];
+    const topContentDetails: any[] =
+      currentSnap?.article_details || currentSnap?.top_contents_detail || [];
+
+    const fmtPct = (ratioVal: any) => {
+      const n = Number(ratioVal);
+      if (Number.isNaN(n)) return '-';
+      const pct = n <= 1 && n > 0 ? n * 100 : n;
+      return `${pct.toFixed(1)}%`;
+    };
+    const fmtCreated = (val: any) => {
+      if (!val) return '-';
+      if (typeof val === 'number') {
+        return new Date(val).toISOString().slice(0, 10);
+      }
+      return String(val);
+    };
+
+    const total15dViews = inflowSeries.reduce((acc, cur) => acc + (Number(cur.metricValue) || 0), 0);
+
+    return (
+      <section className="panel-card">
+        <div className="section-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div>
+            <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <BarChart3 size={20} /> 크리에이터 어드바이저 — 내 채널 유입·조회 성과
+            </h2>
+            <p className="text-muted">
+              네이버 크리에이터 어드바이저에서 수집된 내 블로그의 일별 조회수(CV), 유입 도메인, 유입 검색어, 인기글 TOP 20 및 상위글 상세 유입 경로를 통합 제공합니다.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            {snapshots.length > 0 && (
+              <select
+                className="select-input"
+                aria-label="채널 성과 수집 스냅샷 선택"
+                value={selectedSnapshotIdx}
+                onChange={(e) => setSelectedSnapshotIdx(Number(e.target.value))}
+              >
+                {snapshots.map((s, idx) => (
+                  <option key={s.file_name} value={idx}>
+                    {s.channel_id} · {s.date} ({s.file_name})
+                  </option>
+                ))}
+              </select>
+            )}
+            <button type="button" className="secondary-btn" onClick={loadAnalytics} disabled={loading}>
+              <RefreshCw size={15} /> {loading ? '불러오는 중...' : '새로고침'}
+            </button>
+          </div>
+        </div>
+
+        {errorMsg && (
+          <div className="alert-banner danger" style={{ marginTop: '1rem' }}>
+            {errorMsg}
+          </div>
+        )}
+
+        {currentSnap ? (
+          <>
+            <div className="kpi-grid" style={{ marginTop: '1.25rem' }}>
+              <div className="kpi-card highlight">
+                <span className="kpi-label">수집 대상 채널 ID</span>
+                <strong className="kpi-value">{currentSnap.channel_id}</strong>
+                <span className="kpi-sub">기준일: {currentSnap.date}</span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">최근 15일 누적 조회수(CV)</span>
+                <strong className="kpi-value">{total15dViews.toLocaleString()}회</strong>
+                <span className="kpi-sub">측정 구간: {inflowSeries.length}일</span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">인기글 TOP 20 수집</span>
+                <strong className="kpi-value">{popularContents.length}건</strong>
+                <span className="kpi-sub">상세 경로 분석: {topContentDetails.length}건</span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">유입 검색어 &amp; 도메인</span>
+                <strong className="kpi-value">{queries.length}개 검색어</strong>
+                <span className="kpi-sub">유입 도메인 {referrers.length}개</span>
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.25rem', marginTop: '1.25rem' }}>
+              <div className="card-box">
+                <h3 className="subsection-title">🔥 인기 콘텐츠 TOP 20 (조회수 순)</h3>
+                <div className="table-scroll-container" tabIndex={0}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th className="num-col">순위</th>
+                        <th>포스팅 제목</th>
+                        <th className="num-col">조회수</th>
+                        <th className="num-col">발행일</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {popularContents.map((item: any, idx: number) => (
+                        <tr key={idx}>
+                          <td className="num-col"><strong>{item.rank}위</strong></td>
+                          <td>
+                            {item.contentId ? (
+                              <a href={item.contentId} target="_blank" rel="noreferrer" className="table-link">
+                                {item.title} <ExternalLink size={12} />
+                              </a>
+                            ) : (
+                              <span>{item.title}</span>
+                            )}
+                          </td>
+                          <td className="num-col"><strong>{Number(item.metricValue || 0).toLocaleString()}</strong></td>
+                          <td className="num-col">{fmtCreated(item.createdAt)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="card-box">
+                <h3 className="subsection-title">🔎 유입 검색어 &amp; 유입 도메인 비중</h3>
+                <div style={{ marginBottom: '1rem' }}>
+                  <h4 style={{ fontSize: '0.9rem', marginBottom: '0.5rem' }}>상위 유입 검색어</h4>
+                  {queries.length > 0 ? (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                      {queries.map((q: any, i: number) => (
+                        <span key={i} className="pill-badge pass" style={{ fontSize: '0.85rem' }}>
+                          {q.searchQuery} ({fmtPct(q.ratio)})
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-muted">해당 일자 유입 검색어 데이터가 없습니다.</p>
+                  )}
+                </div>
+
+                <div>
+                  <h4 style={{ fontSize: '0.9rem', marginBottom: '0.5rem' }}>유입 도메인(경로) 분포</h4>
+                  <div className="table-scroll-container" tabIndex={0}>
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>유입 경로 (Referrer)</th>
+                          <th className="num-col">비중 (%)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {referrers.map((r: any, idx: number) => (
+                          <tr key={idx}>
+                            <td><strong>{r.referrerDomain}</strong></td>
+                            <td className="num-col">{fmtPct(r.ratio)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {topContentDetails.length > 0 && (
+              <div className="card-box" style={{ marginTop: '1.25rem' }}>
+                <h3 className="subsection-title">📌 상위 인기글(TOP 5) 개별 유입 경로 &amp; 유입 검색어 상세</h3>
+                <div className="table-scroll-container" tabIndex={0}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th className="num-col">순위</th>
+                        <th>포스팅 제목</th>
+                        <th className="num-col">조회수</th>
+                        <th>주요 유입 경로</th>
+                        <th>글별 유입 검색어</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {topContentDetails.map((d: any, idx: number) => (
+                        <tr key={idx}>
+                          <td className="num-col"><strong>{d.rank}위</strong></td>
+                          <td>
+                            <a href={d.content_id} target="_blank" rel="noreferrer" className="table-link">
+                              {d.title} <ExternalLink size={12} />
+                            </a>
+                          </td>
+                          <td className="num-col"><strong>{Number(d.cv ?? d.views ?? 0).toLocaleString()}</strong></td>
+                          <td>
+                            {(d.domains || d.referrers || []).map((rf: any, rIdx: number) => (
+                              <span key={rIdx} className="pill-badge" style={{ marginRight: '0.35rem', marginBottom: '0.2rem', display: 'inline-block' }}>
+                                {rf.referrerDomain || rf.referrerType}: {rf.metricValue}회 ({fmtPct(rf.ratio)})
+                              </span>
+                            ))}
+                          </td>
+                          <td>
+                            {(d.queries || []).length > 0
+                              ? (d.queries || []).map((q: any, qIdx: number) => (
+                                  <span key={qIdx} className="pill-badge pass" style={{ marginRight: '0.35rem' }}>
+                                    {q.searchQuery} ({q.metricValue}회 · {fmtPct(q.ratio)})
+                                  </span>
+                                ))
+                              : <span className="text-muted">-</span>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          <p className="text-muted" style={{ marginTop: '1.25rem' }}>
+            {loading ? '채널 성과 데이터를 불러오는 중입니다...' : '수집된 크리에이터 어드바이저 채널 성과 데이터가 없습니다.'}
+          </p>
+        )}
+      </section>
+    );
+  }
+
+  // =====================================================================
+  // 1-2. 크리에이터 어드바이저 전체 트렌드 (ca-trends)
+  // =====================================================================
+  if (activeMenu === 'ca-trends') {
+    const tr = analyticsData?.latest_trends;
+    const catRanks: string[] = tr?.category_inflow_ranks || [];
+    const catQueriesMap: Record<string, any[]> = tr?.category_queries || {};
+    const catKeys = Object.keys(catQueriesMap);
+    const activeCat = selectedTrendCat && catQueriesMap[selectedTrendCat] ? selectedTrendCat : (catKeys[0] || '');
+    const activeCatQueries: any[] = catQueriesMap[activeCat] || [];
+
+    const demoMap: Record<string, any[]> = tr?.demographic_queries || {};
+    const demoKeys = Object.keys(demoMap);
+    const activeDemo = selectedDemoGroup && demoMap[selectedDemoGroup] ? selectedDemoGroup : (demoKeys[0] || '');
+    const activeDemoQueries: any[] = demoMap[activeDemo] || [];
+
+    const mainContents: any[] = tr?.main_inflow_contents || [];
+
+    return (
+      <section className="panel-card">
+        <div className="section-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div>
+            <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <TrendingUp size={20} /> 크리에이터 어드바이저 — 네이버 전체 유입 트렌드 (32개 주제 · 성별/연령)
+            </h2>
+            <p className="text-muted">
+              네이버 크리에이터 어드바이저 트렌드에서 수집된 32개 공식 주제별 유입 검색어 순위, 성별·연령별 인기 검색어, 네이버 메인 유입 인기글을 한눈에 확인합니다.
+            </p>
+          </div>
+          <button type="button" className="secondary-btn" onClick={loadAnalytics} disabled={loading}>
+            <RefreshCw size={15} /> {loading ? '불러오는 중...' : '새로고침'}
+          </button>
+        </div>
+
+        {tr ? (
+          <>
+            <div className="kpi-grid" style={{ marginTop: '1.25rem' }}>
+              <div className="kpi-card highlight">
+                <span className="kpi-label">트렌드 수집 기준일</span>
+                <strong className="kpi-value">{tr.target_date}</strong>
+                <span className="kpi-sub">파일: {tr.file_name}</span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">유입 1~3위 카테고리</span>
+                <strong className="kpi-value">{catRanks.slice(0, 3).join(' · ') || '-'}</strong>
+                <span className="kpi-sub">총 {catRanks.length}개 주제 순위 수집</span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">주제별 검색어 수집</span>
+                <strong className="kpi-value">{catKeys.length}개 주제</strong>
+                <span className="kpi-sub">주제당 TOP 20 급상승 검색어</span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">성별·연령 세그먼트</span>
+                <strong className="kpi-value">{demoKeys.length}개 그룹</strong>
+                <span className="kpi-sub">네이버 메인 인기글 {mainContents.length}건</span>
+              </div>
+            </div>
+
+            <div className="card-box" style={{ marginTop: '1.25rem' }}>
+              <h3 className="subsection-title">🏆 네이버 블로그 전체 32개 카테고리 유입량 순위</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                {catRanks.map((cName: string, i: number) => (
+                  <button
+                    key={cName}
+                    type="button"
+                    className={`pill-badge ${activeCat === cName ? 'pass' : ''}`}
+                    style={{ cursor: 'pointer', border: '1px solid var(--border-subtle)', padding: '0.35rem 0.65rem' }}
+                    onClick={() => setSelectedTrendCat(cName)}
+                  >
+                    <strong>{i + 1}위.</strong> {cName}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.25rem', marginTop: '1.25rem' }}>
+              <div className="card-box">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <h3 className="subsection-title" style={{ margin: 0 }}>📊 주제별 유입 검색어 TOP 20</h3>
+                  <select
+                    className="select-input"
+                    aria-label="트렌드 주제 선택"
+                    value={activeCat}
+                    onChange={(e) => setSelectedTrendCat(e.target.value)}
+                  >
+                    {catKeys.map((ck) => (
+                      <option key={ck} value={ck}>{ck}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="table-scroll-container" tabIndex={0}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th className="num-col">순위</th>
+                        <th>유입 검색어 ({activeCat})</th>
+                        <th className="num-col">순위 변동</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {activeCatQueries.map((q: any, idx: number) => (
+                        <tr key={idx}>
+                          <td className="num-col"><strong>{q.rank}위</strong></td>
+                          <td><strong>{q.query}</strong></td>
+                          <td className="num-col">
+                            {q.rankChange === null || q.rankChange === undefined
+                              ? <span className="pill-badge pass">NEW</span>
+                              : q.rankChange > 0
+                                ? <span style={{ color: '#16a34a', fontWeight: 600 }}>▲{q.rankChange}</span>
+                                : q.rankChange < 0
+                                  ? <span style={{ color: '#dc2626', fontWeight: 600 }}>▼{Math.abs(q.rankChange)}</span>
+                                  : <span className="text-muted">-</span>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="card-box">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <h3 className="subsection-title" style={{ margin: 0 }}>👥 성별·연령별 인기 검색어 TOP 20</h3>
+                  <select
+                    className="select-input"
+                    aria-label="성별 연령 그룹 선택"
+                    value={activeDemo}
+                    onChange={(e) => setSelectedDemoGroup(e.target.value)}
+                  >
+                    {demoKeys.map((dk) => (
+                      <option key={dk} value={dk}>{dk}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="table-scroll-container" tabIndex={0}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th className="num-col">순위</th>
+                        <th>인기 검색어 ({activeDemo})</th>
+                        <th className="num-col">순위 변동</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {activeDemoQueries.map((q: any, idx: number) => (
+                        <tr key={idx}>
+                          <td className="num-col"><strong>{q.rank}위</strong></td>
+                          <td><strong>{q.query}</strong></td>
+                          <td className="num-col">
+                            {q.rankChange === null || q.rankChange === undefined
+                              ? <span className="pill-badge pass">NEW</span>
+                              : q.rankChange > 0
+                                ? <span style={{ color: '#16a34a', fontWeight: 600 }}>▲{q.rankChange}</span>
+                                : q.rankChange < 0
+                                  ? <span style={{ color: '#dc2626', fontWeight: 600 }}>▼{Math.abs(q.rankChange)}</span>
+                                  : <span className="text-muted">-</span>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            {mainContents.length > 0 && (
+              <div className="card-box" style={{ marginTop: '1.25rem' }}>
+                <h3 className="subsection-title">🌟 네이버 메인 유입 인기 블로그 콘텐츠</h3>
+                <div className="table-scroll-container" tabIndex={0}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th className="num-col">순위</th>
+                        <th>콘텐츠 제목</th>
+                        <th>블로그명</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {mainContents.map((mc: any, idx: number) => (
+                        <tr key={idx}>
+                          <td className="num-col"><strong>{mc.rank}위</strong></td>
+                          <td>
+                            {mc.url ? (
+                              <a href={mc.url} target="_blank" rel="noreferrer" className="table-link">
+                                {mc.title} <ExternalLink size={12} />
+                              </a>
+                            ) : (
+                              <span>{mc.title}</span>
+                            )}
+                          </td>
+                          <td>{mc.channelName || '-'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          <p className="text-muted" style={{ marginTop: '1.25rem' }}>
+            {loading ? '트렌드 데이터를 불러오는 중입니다...' : '수집된 크리에이터 어드바이저 트렌드 데이터가 없습니다.'}
+          </p>
+        )}
+      </section>
+    );
+  }
+
+  // =====================================================================
+  // 1-3. 수집 원본 데이터 뷰어 (raw-data-viewer)
+  // =====================================================================
+  if (activeMenu === 'raw-data-viewer') {
+    const allFiles: any[] = analyticsData?.files || [];
+    const filteredFiles = allFiles.filter((f) => fileCatFilter === 'all' || f.category === fileCatFilter);
+
+    return (
+      <section className="panel-card">
+        <div className="section-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div>
+            <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <FileCode size={20} /> 수집 데이터 원본 뷰어 (data/*.json · *.md 통합 탐색기)
+            </h2>
+            <p className="text-muted">
+              <code>data/</code> 폴더에 저장된 총 {allFiles.length}개의 수집 파일(내 채널 성과, 크리에이터 어드바이저 트렌드, 통합검색 SERP, 네이버 메이트, 데이터 스키마 가이드)을 조회합니다.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <select
+              className="select-input"
+              aria-label="수집 데이터 카테고리 필터"
+              value={fileCatFilter}
+              onChange={(e) => {
+                const nextCat = e.target.value;
+                setFileCatFilter(nextCat);
+                const nextList = allFiles.filter((f) => nextCat === 'all' || f.category === nextCat);
+                if (nextList.length > 0) {
+                  loadFileContent(nextList[0].name);
+                }
+              }}
+            >
+              <option value="all">전체 수집 파일 ({allFiles.length})</option>
+              <option value="channel_stats">내 채널 성과 (creator_advisor_channel_stats_*)</option>
+              <option value="trends">네이버 전체 트렌드 (creator_advisor_trends_*)</option>
+              <option value="serp">통합검색 SERP 분석 (serp_analysis_*)</option>
+              <option value="mate">네이버 메이트 &amp; 키챌 (naver_mate_*)</option>
+              <option value="guide">데이터 가이드 (DATA_GUIDE_AND_SCHEMA.md)</option>
+            </select>
+
+            <select
+              className="select-input"
+              aria-label="수집 데이터 파일 선택"
+              value={selectedFileName}
+              onChange={(e) => loadFileContent(e.target.value)}
+            >
+              {filteredFiles.map((f) => (
+                <option key={f.name} value={f.name}>
+                  {f.name} ({(f.size / 1024).toFixed(1)} KB)
+                </option>
+              ))}
+            </select>
+
+            <button type="button" className="secondary-btn" onClick={loadAnalytics} disabled={loading}>
+              <RefreshCw size={15} /> 새로고침
+            </button>
+          </div>
+        </div>
+
+        <div className="card-box" style={{ marginTop: '1.25rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+            <h3 className="subsection-title" style={{ margin: 0 }}>
+              📄 원본 파일 미리보기: <code>data/{selectedFileName || '-'}</code>
+            </h3>
+            <span className="pill-badge">{filteredFiles.length}개 파일</span>
+          </div>
+          <pre
+            style={{
+              maxHeight: '560px',
+              overflow: 'auto',
+              background: '#0f172a',
+              color: '#e2e8f0',
+              padding: '1rem',
+              borderRadius: '10px',
+              fontSize: '0.82rem',
+              lineHeight: 1.55,
+              whiteSpace: 'pre-wrap',
+              wordBreak: 'break-word',
+            }}
+          >
+            {fileLoading ? '파일 내용을 불러오는 중...' : (fileContent || '파일을 선택하면 원본 JSON/Markdown 데이터가 표시됩니다.')}
+          </pre>
+        </div>
+      </section>
+    );
+  }
+
+  // =====================================================================
+  // 1-4. 발행 콘텐츠(포스트) 관리 대시보드 (posts-ops)
+  // =====================================================================
+  const totalPosts = posts.length;
+  const publishedCnt = posts.filter((p) => p.status === 'published').length;
+  const reservedCnt = posts.filter((p) => p.status === 'reserved').length;
+  const draftCnt = posts.filter((p) => p.status === 'draft').length;
+  const blogIds = Array.from(new Set(posts.map((p) => p.blogId).filter(Boolean)));
+
+  const filteredPosts = posts.filter((p) => {
+    const matchBlog = postBlogFilter === 'all' || p.blogId === postBlogFilter;
+    const matchStatus = postStatusFilter === 'all' || p.status === postStatusFilter;
+    const q = postSearchQuery.trim().toLowerCase();
+    const matchQuery =
+      !q ||
+      (p.title || '').toLowerCase().includes(q) ||
+      (p.keyword || '').toLowerCase().includes(q) ||
+      (p.postNo || '').toLowerCase().includes(q);
+    return matchBlog && matchStatus && matchQuery;
+  });
+
+  return (
+    <section className="panel-card">
+      <div className="section-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <div>
+          <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <BookOpen size={20} /> 발행 콘텐츠 &amp; 원고 관리 대시보드 (posts/ 레지스트리 통합)
+          </h2>
+          <p className="text-muted">
+            기존 8001번 대시보드의 블로그별 발행 포스트·예약·초안 현황과 원고 상세 프리뷰를 단일 웹에서 통합 관리합니다.
+          </p>
+        </div>
+        <button type="button" className="secondary-btn" onClick={() => loadPosts(true)} disabled={postsLoading}>
+          <RefreshCw size={15} /> {postsLoading ? '동기화 중...' : 'posts/ 폴더 다시 스캔'}
+        </button>
+      </div>
+
+      <div className="kpi-grid" style={{ marginTop: '1.25rem' }}>
+        <div className="kpi-card highlight">
+          <span className="kpi-label">총 관리 포스트</span>
+          <strong className="kpi-value">{totalPosts}건</strong>
+          <span className="kpi-sub">블로그: {blogIds.join(' · ') || '-'}</span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-label">발행 완료 (Published)</span>
+          <strong className="kpi-value">{publishedCnt}건</strong>
+          <span className="kpi-sub">실제 URL 등록 완료</span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-label">예약 발행 (Reserved)</span>
+          <strong className="kpi-value">{reservedCnt}건</strong>
+          <span className="kpi-sub">발행 대기 큐</span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-label">작성 중 (Draft)</span>
+          <strong className="kpi-value">{draftCnt}건</strong>
+          <span className="kpi-sub">원고/이미지 작업 중</span>
+        </div>
+      </div>
+
+      <div className="card-box" style={{ marginTop: '1.25rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
+          <h3 className="subsection-title" style={{ margin: 0 }}>📋 전체 포스트 목록 ({filteredPosts.length}건)</h3>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <select
+              className="select-input"
+              aria-label="블로그 필터"
+              value={postBlogFilter}
+              onChange={(e) => setPostBlogFilter(e.target.value)}
+            >
+              <option value="all">전체 블로그 ({totalPosts})</option>
+              {blogIds.map((bid) => (
+                <option key={bid} value={bid}>
+                  {bid} ({posts.filter((p) => p.blogId === bid).length}건)
+                </option>
+              ))}
+            </select>
+
+            <select
+              className="select-input"
+              aria-label="발행 상태 필터"
+              value={postStatusFilter}
+              onChange={(e) => setPostStatusFilter(e.target.value)}
+            >
+              <option value="all">전체 상태</option>
+              <option value="published">발행 완료 (published)</option>
+              <option value="reserved">예약 발행 (reserved)</option>
+              <option value="draft">작성 중 (draft)</option>
+            </select>
+
+            <input
+              type="search"
+              className="text-input"
+              placeholder="제목 · 키워드 · 포스트 번호 검색"
+              value={postSearchQuery}
+              onChange={(e) => setPostSearchQuery(e.target.value)}
+              style={{ minWidth: '220px' }}
+            />
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: selectedPost ? '1.35fr 1fr' : '1fr', gap: '1.25rem', alignItems: 'start' }}>
+          <div className="table-scroll-container" tabIndex={0} style={{ maxHeight: '560px', overflowY: 'auto' }}>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>블로그 / 번호</th>
+                  <th>제목 &amp; 타겟 키워드</th>
+                  <th>상태</th>
+                  <th className="num-col">발행일</th>
+                  <th>원문 링크</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredPosts.map((post) => {
+                  const isSelected = selectedPost?.id === post.id;
+                  return (
+                    <tr
+                      key={post.id}
+                      onClick={() => setSelectedPost(post)}
+                      style={{
+                        cursor: 'pointer',
+                        background: isSelected ? 'rgba(37, 99, 235, 0.08)' : undefined,
+                      }}
+                    >
+                      <td>
+                        <strong>{post.blogName}</strong>
+                        <div className="text-muted">{post.postNo}</div>
+                      </td>
+                      <td>
+                        <strong>{post.title}</strong>
+                        <div className="text-muted">키워드: {post.keyword || '-'}</div>
+                      </td>
+                      <td>
+                        <span
+                          className={`pill-badge ${
+                            post.status === 'published'
+                              ? 'pass'
+                              : post.status === 'reserved'
+                                ? 'warn'
+                                : ''
+                          }`}
+                        >
+                          {post.status}
+                        </span>
+                      </td>
+                      <td className="num-col">{post.publishedDate || '-'}</td>
+                      <td onClick={(e) => e.stopPropagation()}>
+                        {post.url ? (
+                          <a href={post.url} target="_blank" rel="noreferrer" className="table-link">
+                            열기 <ExternalLink size={12} />
+                          </a>
+                        ) : (
+                          <span className="text-muted">미발행</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {selectedPost && (
+            <div className="card-box" style={{ position: 'sticky', top: '1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                <div>
+                  <span className="pill-badge pass" style={{ marginBottom: '0.35rem', display: 'inline-block' }}>
+                    {selectedPost.blogName} · {selectedPost.postNo}
+                  </span>
+                  <h4 style={{ margin: '0.25rem 0', fontSize: '1.05rem' }}>{selectedPost.title}</h4>
+                </div>
+                {selectedPost.url && (
+                  <a href={selectedPost.url} target="_blank" rel="noreferrer" className="secondary-btn" style={{ textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                    블로그 글 열기 <ExternalLink size={13} />
+                  </a>
+                )}
+              </div>
+
+              <div style={{ fontSize: '0.88rem', display: 'grid', gap: '0.4rem', marginBottom: '0.9rem', padding: '0.75rem', background: 'var(--bg-subtle, #f8fafc)', borderRadius: '8px' }}>
+                <div><strong>타겟 키워드:</strong> {selectedPost.keyword || '-'}</div>
+                <div><strong>상태:</strong> {selectedPost.status}</div>
+                <div><strong>발행/업데이트일:</strong> {selectedPost.publishedDate || selectedPost.updatedAt || '-'}</div>
+                <div><strong>포함 파일 수:</strong> {(selectedPost.files || []).length}개</div>
+              </div>
+
+              <div style={{ marginBottom: '0.9rem' }}>
+                <h5 style={{ margin: '0 0 0.4rem 0', fontSize: '0.9rem' }}>원고 요약 (Manuscript Summary)</h5>
+                <p style={{ fontSize: '0.86rem', lineHeight: 1.6, margin: 0, whiteSpace: 'pre-wrap' }}>
+                  {selectedPost.summary || '요약 정보가 없습니다.'}
+                </p>
+              </div>
+
+              {(selectedPost.files || []).length > 0 && (
+                <div>
+                  <h5 style={{ margin: '0 0 0.4rem 0', fontSize: '0.9rem' }}>포스트 폴더 산출물 파일</h5>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                    {(selectedPost.files || []).map((f: string, idx: number) => (
+                      <span key={idx} className="pill-badge" style={{ fontSize: '0.78rem' }}>
+                        <FileText size={11} style={{ marginRight: '3px', verticalAlign: 'middle' }} />
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

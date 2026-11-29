@@ -1,4 +1,5 @@
 import { SuitePanels } from './SuitePanels';
+import { DataOpsPanels } from './DataOpsPanels';
 import React, { useState } from 'react';
 import {
   Activity,
@@ -379,13 +380,8 @@ async function apiPost<T = any>(
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('blog-ranking');
+  const [activeTab, setActiveTab] = useState<string>('ca-channel-stats');
 
-  // 1. 블로그 기본 지표 진단 상태
-  const [blogInput, setBlogInput] = useState('lifenknow');
-  const [blogFieldError, setBlogFieldError] = useState('');
-  const [blogLoading, setBlogLoading] = useState(false);
-  const [blogResult, setBlogResult] = useState<BlogDiagnosisResponse | null>(null);
 
   // 2. 개별 포스팅 정밀 분석 상태
   const [postMode, setPostMode] = useState<'url' | 'text'>('text');
@@ -514,32 +510,6 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
-  const runBlogDiagnosis = async (targetIdOrUrl: string) => {
-    const trimmed = targetIdOrUrl.trim();
-    if (!trimmed) {
-      setBlogFieldError('네이버 블로그 아이디 또는 블로그 주소를 입력해 주세요.');
-      return;
-    }
-    setBlogFieldError('');
-    setBlogLoading(true);
-    try {
-      const data = await apiPost<BlogDiagnosisResponse>(
-        '/api/blog/diagnose',
-        { blog_input: trimmed },
-        '블로그 진단 요청에 실패했습니다.',
-      );
-      setBlogResult(data);
-    } catch (err: any) {
-      setBlogFieldError(err.message || '오류가 발생했습니다.');
-    } finally {
-      setBlogLoading(false);
-    }
-  };
-
-  const handleBlogSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    await runBlogDiagnosis(blogInput);
-  };
 
   const runPostAnalysisFromUrl = async (urlToAnalyze: string, keywordOpt?: string) => {
     const trimmed = urlToAnalyze.trim();
@@ -827,9 +797,6 @@ export default function App() {
     }
   };
 
-  const maxVisitor = blogResult?.visitor_trend?.length
-    ? Math.max(...blogResult.visitor_trend.map((v) => v.count), 1)
-    : 1;
 
   return (
     <div className="app-shell">
@@ -879,30 +846,38 @@ export default function App() {
           </div>
 
           <div className="sidebar-group">
-            <div className="sidebar-cat-title">1. 블로그 분석</div>
+            <div className="sidebar-cat-title">1. 수집 데이터 &amp; 콘텐츠 포털</div>
             <button
               type="button"
-              className={`sidebar-menu-btn ${activeTab === 'blog-ranking' ? 'active' : ''}`}
-              onClick={() => setActiveTab('blog-ranking')}
+              className={`sidebar-menu-btn ${activeTab === 'ca-channel-stats' ? 'active' : ''}`}
+              onClick={() => setActiveTab('ca-channel-stats')}
             >
-              <span>블로그 랭킹</span>
-              <span className="sidebar-menu-tag">주간순위</span>
+              <span>내 채널 유입·조회 성과</span>
+              <span className="sidebar-menu-tag">어드바이저</span>
             </button>
             <button
               type="button"
-              className={`sidebar-menu-btn ${activeTab === 'blog-exposure' ? 'active' : ''}`}
-              onClick={() => setActiveTab('blog-exposure')}
+              className={`sidebar-menu-btn ${activeTab === 'ca-trends' ? 'active' : ''}`}
+              onClick={() => setActiveTab('ca-trends')}
             >
-              <span>블로그 노출 성과</span>
-              <span className="sidebar-menu-tag">회차기록</span>
+              <span>네이버 전체 유입 트렌드</span>
+              <span className="sidebar-menu-tag">32개주제</span>
             </button>
             <button
               type="button"
-              className={`sidebar-menu-btn ${activeTab === 'blog' ? 'active' : ''}`}
-              onClick={() => setActiveTab('blog')}
+              className={`sidebar-menu-btn ${activeTab === 'posts-ops' ? 'active' : ''}`}
+              onClick={() => setActiveTab('posts-ops')}
             >
-              <span>블로그 기본 진단</span>
-              <span className="sidebar-menu-tag">방문자</span>
+              <span>발행 콘텐츠·원고 관리</span>
+              <span className="sidebar-menu-tag">포스트102</span>
+            </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'raw-data-viewer' ? 'active' : ''}`}
+              onClick={() => setActiveTab('raw-data-viewer')}
+            >
+              <span>수집 원본 파일 뷰어</span>
+              <span className="sidebar-menu-tag">JSON·MD</span>
             </button>
           </div>
 
@@ -1104,351 +1079,8 @@ export default function App() {
         </aside>
 
         <div className="workspace-content">
+          <DataOpsPanels activeMenu={activeTab} apiPost={apiPost} onNavigate={setActiveTab} />
           <SuitePanels activeMenu={activeTab} apiPost={apiPost} onNavigate={setActiveTab} />
-
-      {/* =========================================================
-          TAB 1-1: 블로그 기본 지표 및 지수 진단
-      ========================================================= */}
-      {activeTab === 'blog' && (
-        <main>
-          <section className="panel-card">
-            <form onSubmit={handleBlogSubmit} action="/api/blog/diagnose" method="POST" noValidate>
-              <fieldset>
-                <legend>블로그 기본 지표 및 활동성 진단</legend>
-                <div className="form-row">
-                  <div className="form-field-grow">
-                    <label htmlFor="blog-id-input" className="field-label">
-                      네이버 블로그 ID 또는 블로그 주소 (필수)
-                    </label>
-                    <input
-                      id="blog-id-input"
-                      name="blog_input"
-                      type="text"
-                      required
-                      value={blogInput}
-                      onChange={(e) => {
-                        setBlogInput(e.target.value);
-                        if (blogFieldError) setBlogFieldError('');
-                      }}
-                      onBlur={() => {
-                        if (!blogInput.trim()) {
-                          setBlogFieldError('진단할 블로그 ID 또는 URL을 입력해 주세요.');
-                        }
-                      }}
-                      placeholder="예: naver_diary 또는 https://blog.naver.com/아이디"
-                      autoCorrect="off"
-                      autoCapitalize="off"
-                      spellCheck={false}
-                      enterKeyHint="search"
-                      aria-describedby="blog-id-hint"
-                    />
-                    <span id="blog-id-hint" className="field-hint">
-                      실제 운영 중인 네이버 블로그 ID를 입력하거나 우측 샘플 버튼으로 즉시 테스트해 보세요.
-                    </span>
-                    {blogFieldError && (
-                      <span className="field-error" role="alert" aria-live="polite">
-                        {blogFieldError}
-                      </span>
-                    )}
-                  </div>
-
-                  <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap' }}>
-                    <button type="submit" className="btn-primary" disabled={blogLoading}>
-                      <Search size={18} />
-                      {blogLoading ? '블로그 진단 중...' : '블로그 진단 시작'}
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-secondary"
-                      onClick={() => {
-                        setBlogInput('demo');
-                        runBlogDiagnosis('demo');
-                      }}
-                    >
-                      <Sparkles size={16} />
-                      데모 블로그로 보기
-                    </button>
-                  </div>
-                </div>
-              </fieldset>
-            </form>
-          </section>
-
-          {blogResult && (
-            <>
-              <section className="panel-card">
-                <div className="panel-header">
-                  <div>
-                    <h2 className="panel-title">
-                      <Activity size={20} color="#03c75a" />
-                      {blogResult.blog_title}{' '}
-                      <span style={{ fontWeight: 500, fontSize: '0.95rem', color: '#64748b' }}>
-                        ({blogResult.blog_id})
-                      </span>
-                    </h2>
-                    {blogResult.description && (
-                      <p style={{ margin: '0.25rem 0 0', color: '#475569', fontSize: '0.9rem' }}>
-                        {blogResult.description}
-                      </p>
-                    )}
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <span className="badge badge-pass" style={{ fontSize: '0.9rem', padding: '0.4rem 0.85rem' }}>
-                      추정 등급: {blogResult.diagnosis.estimated_tier}
-                    </span>
-                    <span className="badge badge-warn" style={{ fontSize: '0.9rem', padding: '0.4rem 0.85rem' }}>
-                      종합 점수: {blogResult.diagnosis.health_score} / 100점
-                    </span>
-                  </div>
-                </div>
-
-                {blogResult.fallback_reason && (
-                  <p
-                    style={{
-                      padding: '0.75rem 1rem',
-                      background: '#fef3c7',
-                      color: '#92400e',
-                      borderRadius: '8px',
-                      fontSize: '0.875rem',
-                      marginBlockEnd: '1rem',
-                    }}
-                  >
-                    안내: {blogResult.fallback_reason}
-                  </p>
-                )}
-
-                <div className="metric-grid">
-                  <div className="metric-card">
-                    <div className="metric-label">
-                      <span>일평균 방문자 (최근 5일)</span>
-                      <TrendingUp size={16} color="#03c75a" />
-                    </div>
-                    <div className="metric-value-box">
-                      <div className="metric-value">
-                        {blogResult.metrics.avg_daily_visitors.toLocaleString()}명
-                      </div>
-                      <div className="metric-sub">
-                        최고 {blogResult.metrics.max_daily_visitors.toLocaleString()}명 / 최저{' '}
-                        {blogResult.metrics.min_daily_visitors.toLocaleString()}명
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="metric-card">
-                    <div className="metric-label">
-                      <span>오늘(최근일) 방문자</span>
-                      <Activity size={16} color="#0b57d0" />
-                    </div>
-                    <div className="metric-value-box">
-                      <div className="metric-value">
-                        {blogResult.metrics.today_visitors.toLocaleString()}명
-                      </div>
-                      <div className="metric-sub">
-                        누적 방문자:{' '}
-                        {blogResult.metrics.total_visitors
-                          ? `${blogResult.metrics.total_visitors.toLocaleString()}명`
-                          : '집계됨'}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="metric-card">
-                    <div className="metric-label">
-                      <span>전체 공개 게시글 수</span>
-                      <FileText size={16} color="#475569" />
-                    </div>
-                    <div className="metric-value-box">
-                      <div className="metric-value">
-                        {blogResult.metrics.total_posts.toLocaleString()}개
-                      </div>
-                      <div className="metric-sub">주력 분야: {blogResult.category_topic}</div>
-                    </div>
-                  </div>
-
-                  <div className="metric-card">
-                    <div className="metric-label">
-                      <span>평균 포스팅 발행 주기</span>
-                      <BarChart3 size={16} color="#03c75a" />
-                    </div>
-                    <div className="metric-value-box">
-                      <div className="metric-value">
-                        {blogResult.metrics.avg_posting_interval_days > 0
-                          ? `${blogResult.metrics.avg_posting_interval_days}일`
-                          : '-'}
-                      </div>
-                      <div className="metric-sub">
-                        최근 7일 {blogResult.metrics.recent_7d_posts}건 / 30일{' '}
-                        {blogResult.metrics.recent_30d_posts}건
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="metric-card">
-                    <div className="metric-label">
-                      <span>최근 포스트 검색 색인율</span>
-                      <CheckCircle2 size={16} color="#166534" />
-                    </div>
-                    <div className="metric-value-box">
-                      <div className="metric-value">{blogResult.diagnosis.index_health}</div>
-                      <div className="metric-sub">제목 검색 기준 노출 정상 여부</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                    gap: '1.25rem',
-                  }}
-                >
-                  <div>
-                    <h3 style={{ margin: '0 0 0.625rem', fontSize: '0.95rem' }}>
-                      최근 5일 방문자 추이 (NVisitorgp4Ajax 기준)
-                    </h3>
-                    <div className="visitor-bars">
-                      {blogResult.visitor_trend.map((v) => {
-                        const heightPct = Math.max(12, Math.round((v.count / maxVisitor) * 100));
-                        return (
-                          <div key={v.date} className="visitor-bar-col">
-                            <span style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                              {v.count.toLocaleString()}
-                            </span>
-                            <div
-                              className="visitor-bar-fill"
-                              style={{ blockSize: `${heightPct}%` }}
-                              title={`${v.date}: ${v.count.toLocaleString()}명`}
-                            />
-                            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                              {v.date.slice(5)}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 style={{ margin: '0 0 0.625rem', fontSize: '0.95rem' }}>
-                      맞춤형 블로그 성장 진단 코멘트
-                    </h3>
-                    <ul
-                      style={{
-                        margin: 0,
-                        paddingInlineStart: '1.25rem',
-                        background: '#f8fafc',
-                        border: '1px solid #e2e8f0',
-                        borderRadius: '10px',
-                        paddingBlock: '0.875rem',
-                        paddingInlineEnd: '1rem',
-                      }}
-                    >
-                      {blogResult.diagnosis.recommendations.map((rec, i) => (
-                        <li
-                          key={i}
-                          style={{ marginBlockEnd: '0.5rem', fontSize: '0.9rem', color: '#334155' }}
-                        >
-                          {rec}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </section>
-
-              <section className="panel-card">
-                <div className="panel-header">
-                  <h2 className="panel-title">최근 발행 포스팅 &amp; 네이버 검색 노출(색인) 점검</h2>
-                </div>
-                <div
-                  tabIndex={0}
-                  role="region"
-                  aria-labelledby="recent-posts-caption"
-                  className="table-wrapper"
-                >
-                  <table
-                    style={
-                      {
-                        '--label-2': '"카테고리"',
-                        '--label-3': '"발행일시"',
-                        '--label-4': '"검색 색인 상태"',
-                        '--label-5': '"정밀 분석"',
-                      } as React.CSSProperties
-                    }
-                  >
-                    <caption id="recent-posts-caption">
-                      최근 발행된 블로그 포스팅 목록 및 제목 검색 시 노출 여부 (상위 5개 자동 점검)
-                    </caption>
-                    <thead>
-                      <tr>
-                        <th>포스팅 제목</th>
-                        <th>카테고리</th>
-                        <th>발행일시</th>
-                        <th>검색 색인 상태</th>
-                        <th>정밀 분석</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {blogResult.recent_posts.map((post, idx) => (
-                        <tr key={post.log_no || idx}>
-                          <th>
-                            <a
-                              href={post.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              style={{
-                                color: '#0f172a',
-                                textDecoration: 'none',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.35rem',
-                              }}
-                            >
-                              {post.title} <ExternalLink size={14} color="#64748b" />
-                            </a>
-                          </th>
-                          <td>{post.category}</td>
-                          <td>{post.published_at}</td>
-                          <td>
-                            {post.is_indexed === true && (
-                              <span className="badge badge-pass">
-                                <CheckCircle2 size={13} /> {post.exposure_status}
-                              </span>
-                            )}
-                            {post.is_indexed === false && (
-                              <span className="badge badge-fail">
-                                <AlertTriangle size={13} /> {post.exposure_status}
-                              </span>
-                            )}
-                            {post.is_indexed === null && (
-                              <span className="badge badge-warn">{post.exposure_status}</span>
-                            )}
-                          </td>
-                          <td>
-                            <button
-                              type="button"
-                              className="btn-secondary"
-                              style={{ minBlockSize: '36px', padding: '0.35rem 0.75rem', fontSize: '0.825rem' }}
-                              onClick={() => {
-                                setActiveTab('post');
-                                setPostMode('url');
-                                setPostUrl(post.link);
-                                runPostAnalysisFromUrl(post.link);
-                              }}
-                            >
-                              이 글 분석하기
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            </>
-          )}
-        </main>
-      )}
 
       {/* =========================================================
           TAB 1-2: 개별 포스팅 정밀 분석 & 금칙어/형태소 필터링

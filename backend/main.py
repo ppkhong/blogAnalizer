@@ -14,13 +14,12 @@ Blai Clone - Step 1, Step 2 & Step 3 Backend API (FastAPI)
 7. 내 블로그 말투(문체) 추출 (/api/ai/extract-style)
 8. 내 사진·말투·정보 기반 AI 원고 작성 및 자동 검수 (/api/ai/generate)
 """
-from typing import Optional, List, Dict
+from typing import Any, Optional, List, Dict
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from analyzers.naver_blog_scraper import (
-    fetch_blog_overview,
+from analyzers.post_suite_analyzer import (
     fetch_post_content,
     check_post_exposure,
     parse_naver_blog_input,
@@ -239,17 +238,6 @@ def _compute_post_seo_score(
 @app.get("/api/health")
 async def health():
     return {"status": "ok", "step": 3, "service": "Blai Clone Backend"}
-
-
-@app.post("/api/blog/diagnose")
-async def api_diagnose_blog(req: BlogDiagnoseRequest):
-    try:
-        data = await fetch_blog_overview(req.blog_input)
-        return data
-    except ValueError as ve:
-        raise HTTPException(status_code=400, detail=str(ve))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"블로그 진단 중 오류가 발생했습니다: {e}")
 
 
 @app.post("/api/post/analyze-url")
@@ -495,9 +483,7 @@ from analyzers.keyword_suite_analyzer import (
     analyze_high_value_keywords,
     analyze_keyword_exposure_history,
 )
-from analyzers.blog_suite_analyzer import (
-    analyze_blog_ranking,
-    analyze_blog_exposure_performance,
+from analyzers.influencer_mate_analyzer import (
     analyze_keyword_challenge,
     analyze_influencer_ranking,
     analyze_challenge_keyword_extract,
@@ -598,15 +584,6 @@ async def api_config_clear(req: ApiConfigClearRequest):
     return clear_env_config(req.group)
 
 
-class BlogRankingRequest(BaseModel):
-    category: str = "전체"
-    my_blog_input: Optional[str] = None
-
-
-class BlogExposurePerfRequest(BaseModel):
-    blog_input: str = "lifenknow"
-
-
 class KeywordConnectionRequest(BaseModel):
     keyword: str
 
@@ -699,22 +676,6 @@ class MateRankingRequest(BaseModel):
 
 class MateTrendRequest(BaseModel):
     blog_search: Optional[str] = None
-
-
-@app.post("/api/blog/ranking")
-async def api_blog_ranking(req: BlogRankingRequest):
-    try:
-        return await analyze_blog_ranking(req.category, req.my_blog_input)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-
-@app.post("/api/blog/exposure-performance")
-async def api_blog_exposure_perf(req: BlogExposurePerfRequest):
-    try:
-        return await analyze_blog_exposure_performance(req.blog_input)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
 
 
 @app.post("/api/keyword/connection")
@@ -914,3 +875,207 @@ async def api_mate_trend(req: MateTrendRequest):
         return await analyze_mate_monthly_trend(req.blog_search)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# =====================================================================
+# 통합 데이터 수집 & 발행 콘텐츠 포털 API (구 8001번 web-dashboard 통합)
+# =====================================================================
+from pathlib import Path
+import json
+
+PROJECT_ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_REPO_DIR = PROJECT_ROOT_DIR / "data"
+POSTS_DASHBOARD_JSON = DATA_REPO_DIR / "posts_dashboard.json"
+
+
+class AnalyticsFileRequest(BaseModel):
+    name: str
+
+
+def _build_unified_analytics_payload() -> Dict[str, Any]:
+    files: List[Dict[str, Any]] = []
+    channel_stats_by_channel: Dict[str, Any] = {}
+    channel_stats_list: List[Dict[str, Any]] = []
+    trends_list: List[Dict[str, Any]] = []
+    latest_channel_stats = None
+    latest_trends = None
+    latest_serp = None
+    latest_mate = None
+
+    if DATA_REPO_DIR.is_dir():
+        for p in sorted(DATA_REPO_DIR.iterdir(), reverse=True):
+            if (
+                not p.is_file()
+                or p.name.startswith(".")
+                or p.name == "posts_dashboard.json"
+                or not p.name.endswith((".json", ".md"))
+            ):
+                continue
+            category = "other"
+            if p.name.startswith("creator_advisor_channel_stats_"):
+                category = "channel_stats"
+            elif p.name.startswith("creator_advisor_trends_"):
+                category = "trends"
+            elif p.name.startswith("serp_analysis_"):
+                category = "serp"
+            elif p.name.startswith("naver_mate_"):
+                category = "mate"
+            elif p.name == "DATA_GUIDE_AND_SCHEMA.md":
+                category = "guide"
+
+            files.append({
+                "name": p.name,
+                "category": category,
+                "format": "json" if p.name.endswith(".json") else "md",
+                "size": p.stat().st_size,
+            })
+
+            if category == "channel_stats" and p.name.endswith(".json"):
+                try:
+                    cs_obj = json.loads(p.read_text(encoding="utf-8"))
+                    cs_obj["_file_name"] = p.name
+                    channel_stats_list.append({
+                        "file_name": p.name,
+                        "channel_id": cs_obj.get("channel_id", ""),
+                        "date": cs_obj.get("date", ""),
+                        "data": cs_obj,
+                    })
+                    cid = cs_obj.get("channel_id") or "default"
+                    if cid not in channel_stats_by_channel:
+                        channel_stats_by_channel[cid] = cs_obj
+                    if latest_channel_stats is None:
+                        latest_channel_stats = cs_obj
+                except Exception:
+                    pass
+
+            elif category == "trends" and p.name.endswith(".json"):
+                try:
+                    raw_t = json.loads(p.read_text(encoding="utf-8"))
+                    raw_demo = raw_t.get("demo_queries") or raw_t.get("demographic_queries") or {}
+                    norm_demo = {}
+                    for dk, dv in raw_demo.items():
+                        if isinstance(dv, dict):
+                            lbl = dv.get("label") or dk
+                            norm_demo[f"{lbl} ({dk})"] = dv.get("queries") or []
+                        elif isinstance(dv, list):
+                            norm_demo[dk] = dv
+                    t_summary = {
+                        "file_name": p.name,
+                        "target_date": raw_t.get("target_date"),
+                        "channel_id": raw_t.get("channel_id"),
+                        "interest_categories": raw_t.get("interest_categories", []),
+                        "category_inflow_ranks": raw_t.get("category_inflow_ranks") or [],
+                        "main_inflow_referrer_domains": raw_t.get("main_inflow_referrer_domains") or [],
+                        "main_inflow_contents": (raw_t.get("main_inflow_contents") or [])[:20],
+                        "category_queries": raw_t.get("category_queries") or {},
+                        "demographic_queries": norm_demo,
+                    }
+                    trends_list.append({
+                        "file_name": p.name,
+                        "target_date": raw_t.get("target_date"),
+                        "channel_id": raw_t.get("channel_id"),
+                    })
+                    if latest_trends is None:
+                        latest_trends = t_summary
+                except Exception:
+                    pass
+
+            elif category == "serp" and p.name.endswith(".json") and latest_serp is None:
+                try:
+                    latest_serp = json.loads(p.read_text(encoding="utf-8"))
+                    latest_serp["_file_name"] = p.name
+                except Exception:
+                    pass
+
+            elif category == "mate" and p.name.endswith(".json") and latest_mate is None:
+                try:
+                    latest_mate = json.loads(p.read_text(encoding="utf-8"))
+                    latest_mate["_file_name"] = p.name
+                except Exception:
+                    pass
+
+    return {
+        "files": files,
+        "latest_channel_stats": latest_channel_stats,
+        "channel_stats_by_channel": channel_stats_by_channel,
+        "channel_stats_snapshots": channel_stats_list,
+        "latest_trends": latest_trends,
+        "trends_snapshots": trends_list,
+        "latest_serp": latest_serp,
+        "latest_mate": latest_mate,
+    }
+
+
+@app.get("/api/analytics")
+@app.post("/api/analytics")
+async def api_get_analytics():
+    return _build_unified_analytics_payload()
+
+
+@app.get("/api/analytics/file")
+async def api_get_analytics_file_get(name: str = ""):
+    return _read_analytics_file(name)
+
+
+@app.post("/api/analytics/file")
+async def api_get_analytics_file_post(req: AnalyticsFileRequest):
+    return _read_analytics_file(req.name)
+
+
+def _read_analytics_file(fname: str) -> Dict[str, Any]:
+    fname = (fname or "").strip()
+    if (
+        not fname
+        or "/" in fname
+        or "\\" in fname
+        or fname.startswith(".")
+        or not fname.endswith((".json", ".md"))
+    ):
+        raise HTTPException(status_code=400, detail="유효하지 않은 파일명입니다.")
+    fpath = DATA_REPO_DIR / fname
+    if not fpath.is_file():
+        raise HTTPException(status_code=404, detail="요청한 수집 파일을 찾을 수 없습니다.")
+    raw_text = fpath.read_text(encoding="utf-8", errors="ignore")
+    parsed = None
+    if fname.endswith(".json"):
+        try:
+            parsed = json.loads(raw_text)
+        except Exception:
+            parsed = None
+    return {"name": fname, "content": raw_text, "parsed": parsed}
+
+
+def _load_or_generate_posts() -> List[Dict[str, Any]]:
+    if not POSTS_DASHBOARD_JSON.is_file():
+        try:
+            import subprocess, sys
+            gen_script = PROJECT_ROOT_DIR / "scripts" / "generate_posts.py"
+            if gen_script.is_file():
+                subprocess.run([sys.executable, str(gen_script)], check=False, timeout=15)
+        except Exception:
+            pass
+    if POSTS_DASHBOARD_JSON.is_file():
+        try:
+            payload = json.loads(POSTS_DASHBOARD_JSON.read_text(encoding="utf-8"))
+            if isinstance(payload.get("posts"), list):
+                return payload["posts"]
+        except Exception:
+            pass
+    return []
+
+
+@app.get("/api/posts")
+@app.post("/api/posts")
+async def api_get_posts():
+    posts = _load_or_generate_posts()
+    return {"posts": posts, "total": len(posts)}
+
+
+@app.post("/api/posts/refresh")
+async def api_refresh_posts():
+    import subprocess, sys
+    gen_script = PROJECT_ROOT_DIR / "scripts" / "generate_posts.py"
+    if gen_script.is_file():
+        subprocess.run([sys.executable, str(gen_script)], check=False, timeout=20)
+    posts = _load_or_generate_posts()
+    return {"posts": posts, "total": len(posts)}

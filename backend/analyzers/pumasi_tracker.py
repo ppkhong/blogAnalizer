@@ -9,7 +9,7 @@ import json
 import re
 import httpx
 
-from analyzers.naver_blog_scraper import DEFAULT_HEADERS, parse_naver_blog_input
+from analyzers.post_suite_analyzer import DEFAULT_HEADERS, parse_naver_blog_input
 
 
 async def _extract_blog_no(client: httpx.AsyncClient, blog_id: str, log_no: str) -> Optional[str]:

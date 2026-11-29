@@ -13,7 +13,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from database import get_conn
-from analyzers.naver_blog_scraper import clean_naver_link_title, DEFAULT_HEADERS, parse_naver_blog_input
+from analyzers.post_suite_analyzer import clean_naver_link_title, DEFAULT_HEADERS, parse_naver_blog_input
 from analyzers.keyword_analyzer import check_bulk_keyword_ranks
 
 

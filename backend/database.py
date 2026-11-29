@@ -3,8 +3,6 @@ blogAnalysis 로컬 SQLite 데이터베이스 모듈
 - 등록한 블로그 영구 저장 (saved_blogs)
 - 순위 모니터링 궤적 (rank_monitors, rank_history)
 - 키워드 노출 내역 회차 기록 (keyword_exposure_history)
-- 블로그 랭킹 리더보드 및 회차 스냅샷 (blog_ranking_snapshots)
-- 블로그 노출 성과 기록 (blog_exposure_snapshots)
 - AI 브리핑 메이트 월간 명단 기록 (mate_snapshots)
 """
 import os
@@ -88,40 +86,7 @@ def init_db() -> None:
         """
     )
 
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS blog_ranking_snapshots (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            blog_id TEXT NOT NULL,
-            blog_title TEXT NOT NULL,
-            nickname TEXT NOT NULL,
-            category TEXT NOT NULL,
-            ranking_score REAL NOT NULL,
-            tier_grade TEXT NOT NULL,
-            exposed_keywords_count INTEGER NOT NULL,
-            top3_count INTEGER NOT NULL,
-            avg_rank REAL NOT NULL,
-            round_label TEXT NOT NULL,
-            measured_at TEXT NOT NULL
-        )
-        """
-    )
 
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS blog_exposure_snapshots (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            blog_id TEXT NOT NULL,
-            keyword TEXT NOT NULL,
-            rank_pos INTEGER,
-            section_name TEXT NOT NULL,
-            post_title TEXT NOT NULL,
-            post_url TEXT NOT NULL,
-            round_label TEXT NOT NULL,
-            measured_at TEXT NOT NULL
-        )
-        """
-    )
 
     cur.execute(
         """

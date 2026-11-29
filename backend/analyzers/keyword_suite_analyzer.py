@@ -17,7 +17,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from database import get_conn
-from analyzers.naver_blog_scraper import DEFAULT_HEADERS
+from analyzers.post_suite_analyzer import DEFAULT_HEADERS
 from analyzers.keyword_analyzer import fetch_naver_autocomplete, analyze_keyword_strategy
 from analyzers.morpheme_analyzer import analyze_text_morphemes
 from analyzers.naver_api_client import (

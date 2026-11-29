@@ -974,7 +974,17 @@ def _compute_date_coverage(
     missing_trends = [d for d in recent_dates if d not in trend_set]
 
     missing_by_channel: Dict[str, List[str]] = {}
-    all_channels = sorted(set(list(collected_channel_dates.keys()) + ["lifenknow"]))
+    saved_blog_rows = list_saved_blogs()
+    saved_ids = [r["blog_id"] for r in saved_blog_rows if r.get("blog_id")]
+    post_dir_ids = [
+        p.name for p in (PROJECT_ROOT_DIR / "posts").iterdir()
+        if p.is_dir() and not p.name.startswith(".")
+    ] if (PROJECT_ROOT_DIR / "posts").is_dir() else []
+    ordered_channels: List[str] = []
+    for cid in saved_ids + post_dir_ids + list(collected_channel_dates.keys()) + ["lifenknow"]:
+        if cid and cid not in ordered_channels:
+            ordered_channels.append(cid)
+    all_channels = ordered_channels
     for ch in all_channels:
         c_set = set(collected_channel_dates.get(ch, []))
         missing_by_channel[ch] = [d for d in recent_dates if d not in c_set]
@@ -1222,8 +1232,32 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
         })
     coverage["calendar_rows"] = full_matrix
 
+    cookie_status: Dict[str, Any] = {}
+    for ch in coverage["available_channels"]:
+        c_file = DATA_REPO_DIR / f".ca_cookies_{ch}.json"
+        has_cookie = False
+        updated_at = None
+        if c_file.is_file():
+            try:
+                raw_c = json.loads(c_file.read_text(encoding="utf-8"))
+                if isinstance(raw_c, list) and any(c.get("name") == "NID_AUT" and c.get("value") for c in raw_c):
+                    has_cookie = True
+                elif isinstance(raw_c, dict) and "NID_AUT=" in str(raw_c.get("cookie_header", "")):
+                    has_cookie = True
+                updated_at = datetime.fromtimestamp(c_file.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
+            except Exception:
+                pass
+        cookie_status[ch] = {
+            "has_cookie": has_cookie,
+            "cookie_file": c_file.name if has_cookie else None,
+            "updated_at": updated_at,
+        }
+    coverage["cookie_status"] = cookie_status
+
     return {
         "files": files,
+        "saved_blogs": list_saved_blogs(),
+        "cookie_status": cookie_status,
         "latest_channel_stats": latest_channel_stats,
         "channel_stats_by_channel": channel_stats_by_channel,
         "channel_stats_snapshots": channel_stats_list,
@@ -1468,3 +1502,115 @@ async def api_refresh_posts():
         subprocess.run([sys.executable, str(gen_script)], check=False, timeout=20)
     posts = _load_or_generate_posts()
     return {"posts": posts, "total": len(posts)}
+
+
+
+class BlogCookieSaveRequest(BaseModel):
+    blog_id: str
+    cookie_input: str = ""
+    nid_aut: Optional[str] = None
+    nid_ses: Optional[str] = None
+
+
+@app.post("/api/analytics/cookies/save")
+async def api_save_blog_cookie(req: BlogCookieSaveRequest):
+    bid = extract_clean_blog_id(req.blog_id)
+    if not bid:
+        raise HTTPException(status_code=400, detail="유효한 블로그 ID를 입력해 주세요.")
+
+    cookies_list: List[Dict[str, str]] = []
+    raw_in = (req.cookie_input or "").strip()
+
+    if req.nid_aut and req.nid_ses:
+        cookies_list.append({"name": "NID_AUT", "value": req.nid_aut.strip(), "domain": ".naver.com"})
+        cookies_list.append({"name": "NID_SES", "value": req.nid_ses.strip(), "domain": ".naver.com"})
+    elif raw_in.startswith("["):
+        try:
+            parsed = json.loads(raw_in)
+            if isinstance(parsed, list):
+                for item in parsed:
+                    if isinstance(item, dict) and item.get("name") and item.get("value"):
+                        cookies_list.append({
+                            "name": str(item["name"]).strip(),
+                            "value": str(item["value"]).strip(),
+                            "domain": item.get("domain") or ".naver.com",
+                        })
+        except Exception:
+            pass
+    elif raw_in:
+        if raw_in.lower().startswith("cookie:"):
+            raw_in = raw_in[7:].strip()
+        for pair in raw_in.replace("\n", ";").split(";"):
+            if "=" in pair:
+                k, v = pair.split("=", 1)
+                k_s, v_s = k.strip(), v.strip()
+                if k_s and v_s:
+                    cookies_list.append({"name": k_s, "value": v_s, "domain": ".naver.com"})
+
+    names_map = {c["name"]: c["value"] for c in cookies_list}
+    if not names_map.get("NID_AUT") or not names_map.get("NID_SES"):
+        raise HTTPException(
+            status_code=400,
+            detail="쿠키 데이터에 NID_AUT 및 NID_SES 값이 모두 포함되어야 합니다. (브라우저 개발자도구 Network 탭의 Cookie 헤더 또는 Application > Cookies의 NID_AUT, NID_SES 값을 입력해 주세요.)",
+        )
+
+    DATA_REPO_DIR.mkdir(parents=True, exist_ok=True)
+    c_file = DATA_REPO_DIR / f".ca_cookies_{bid}.json"
+    c_file.write_text(json.dumps(cookies_list, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Ensure blog is also registered in saved_blogs
+    saved_ids = [b["blog_id"] for b in list_saved_blogs()]
+    if bid not in saved_ids:
+        try:
+            rss_info = await fetch_live_blog_rss_info(bid)
+            upsert_saved_blog(
+                blog_id=rss_info["blog_id"] or bid,
+                blog_title=rss_info["blog_title"],
+                nickname=rss_info["nickname"],
+                category=rss_info["category"],
+                is_primary=False,
+            )
+        except Exception:
+            upsert_saved_blog(blog_id=bid, blog_title=bid, nickname=bid, is_primary=False)
+
+    return {
+        "saved": True,
+        "blog_id": bid,
+        "cookie_file": c_file.name,
+        "cookie_count": len(cookies_list),
+        "message": f"@{bid} 블로그 전용 로그인 쿠키({c_file.name})가 저장되었습니다.",
+    }
+
+
+@app.post("/api/analytics/cookies/sync-chrome")
+async def api_sync_chrome_profile_cookies():
+    try:
+        sys.path.insert(0, str(PROJECT_ROOT_DIR / "scripts"))
+        from collect_creator_advisor_trends import sync_all_chrome_profiles
+        discovered = sync_all_chrome_profiles() or {}
+        for cid, meta in discovered.items():
+            if meta.get("service", "naver_blog") == "naver_blog":
+                upsert_saved_blog(
+                    blog_id=cid,
+                    blog_title=meta.get("channelName") or cid,
+                    nickname=meta.get("userId") or cid,
+                    category="네이버 블로그",
+                    is_primary=(cid == "lifenknow"),
+                )
+        return {
+            "synced": True,
+            "discovered_channels": discovered,
+            "count": len(discovered),
+            "message": (
+                f"Chrome 멀티 프로필에서 {len(discovered)}개 채널 쿠키를 동기화했습니다: {', '.join(discovered.keys())}"
+                if discovered
+                else "열려 있는 Chrome 원격 디버깅 포트(9222 / DevToolsActivePort)를 찾지 못했거나 로그인된 크리에이터 어드바이저 세션을 발견하지 못했습니다. 아래 수동 쿠키(NID_AUT / NID_SES) 등록을 이용해 주세요."
+            ),
+        }
+    except Exception as e:
+        return {
+            "synced": False,
+            "discovered_channels": {},
+            "count": 0,
+            "message": f"Chrome 프로필 동기화 중 오류: {e}",
+        }

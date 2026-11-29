@@ -1,0 +1,462 @@
+{
+  "channel_id": "lifenknow",
+  "service": "naver_blog",
+  "date": "2026-11-25",
+  "collected_at": "2026-11-29 22:21 KST",
+  "view_count_series": [
+    {
+      "date": "2026-11-11",
+      "metricValue": 33
+    },
+    {
+      "date": "2026-11-12",
+      "metricValue": 34
+    },
+    {
+      "date": "2026-11-13",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-14",
+      "metricValue": 29
+    },
+    {
+      "date": "2026-11-15",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-16",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-17",
+      "metricValue": 21
+    },
+    {
+      "date": "2026-11-18",
+      "metricValue": 23
+    },
+    {
+      "date": "2026-11-19",
+      "metricValue": 19
+    },
+    {
+      "date": "2026-11-20",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-21",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-22",
+      "metricValue": 13
+    },
+    {
+      "date": "2026-11-23",
+      "metricValue": 9
+    },
+    {
+      "date": "2026-11-24",
+      "metricValue": 18
+    },
+    {
+      "date": "2026-11-25",
+      "metricValue": 18
+    }
+  ],
+  "cv_ranks": [
+    {
+      "rank": 1,
+      "title": "블랙홀 근처에 가면 정말 시간이 느리게 흐를까? (인터스텔라 속 상대성이론)",
+      "metricValue": 3,
+      "contentId": "http://blog.naver.com/lifenknow/224469303007",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469303007",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469303007/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469303007/cv",
+      "createdAt": 1794177000000
+    },
+    {
+      "rank": 2,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224460070155",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460070155",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460070155/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460070155/cv",
+      "createdAt": 1793508600000
+    },
+    {
+      "rank": 2,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224464055018",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464055018",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464055018/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464055018/cv",
+      "createdAt": 1793835000000
+    },
+    {
+      "rank": 4,
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224451824363",
+      "metaUrl": "http://blog.naver.com/lifenknow/224451824363",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224451824363/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224451824363/cv",
+      "createdAt": 1792770956518
+    },
+    {
+      "rank": 4,
+      "title": "안보고도 멈춘다? 텀블러에 물 채울 때 넘치기 직전 소리가 갑자기 높아지는 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459973759",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459973759",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459973759/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459973759/cv",
+      "createdAt": 1793414418680
+    },
+    {
+      "rank": 4,
+      "title": "쉬는줄 알았는데 뇌는 야근중? '팝콘 브레인'과 별세포의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459976239",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459976239",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459976239/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459976239/cv",
+      "createdAt": 1793414603851
+    },
+    {
+      "rank": 4,
+      "title": "\"왜 모든 광고에서 시간은 항상 '9시 41분'에 멈춰 있을까?\"",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459988596",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459988596",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459988596/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459988596/cv",
+      "createdAt": 1793415543358
+    },
+    {
+      "rank": 4,
+      "title": "매운 음식을 먹을 때 땀이 나고 콧물이 쏟아지는 뇌의 착각 (TRPV1)",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459991176",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459991176",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459991176/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459991176/cv",
+      "createdAt": 1793502600000
+    },
+    {
+      "rank": 4,
+      "title": "\"노예가 지은게 아니었다?\" 피라미드 노예의 진실",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460082542",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460082542",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460082542/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460082542/cv",
+      "createdAt": 1793512800000
+    },
+    {
+      "rank": 4,
+      "title": "\"2,400년 전 배가 그대로?\" 고대 그리스 보물선이 돛대까지 그대로 발견된 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464052402",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464052402",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464052402/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464052402/cv",
+      "createdAt": 1793748600000
+    },
+    {
+      "rank": 4,
+      "title": "\"딸기의 빨간 살은 열매가 아니다?\" 열매가 아닌 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464054258",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464054258",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464054258/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464054258/cv",
+      "createdAt": 1793831400000
+    },
+    {
+      "rank": 4,
+      "title": "꽃이 사람처럼 36도까지 열을 낸다? 스스로 체온을 11도 올리는 시체꽃의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469649938",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469649938",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469649938/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469649938/cv",
+      "createdAt": 1794348000000
+    },
+    {
+      "rank": 4,
+      "title": "\"의학 상식이 아니라 광고였다?\" 아침밥 캠페인의 진실",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469652023",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469652023",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469652023/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469652023/cv",
+      "createdAt": 1794352200000
+    },
+    {
+      "rank": 4,
+      "title": "\"동전 주머니가 아니었다?\" 청바지 앞주머니의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469653819",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469653819",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469653819/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469653819/cv",
+      "createdAt": 1794363000000
+    }
+  ],
+  "referrer_domains": [
+    {
+      "referrerDomain": "네이버 통합검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.6111111111111112
+    },
+    {
+      "referrerDomain": "네이버 통합검색_PC",
+      "isSearchEngine": true,
+      "ratio": 0.16666666666666666
+    },
+    {
+      "referrerDomain": "네이버 블로그검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.1111111111111111
+    },
+    {
+      "referrerDomain": "네이버 블로그_PC",
+      "isSearchEngine": false,
+      "ratio": 0.05555555555555555
+    },
+    {
+      "referrerDomain": "네이버 이미지검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.05555555555555555
+    }
+  ],
+  "referrer_queries": [
+    {
+      "date": "2026-11-25",
+      "totalMetric": 18,
+      "searchRatio": 0.9444444444444444,
+      "topN": [
+        {
+          "searchQuery": "일반상대성이론",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m_blog.all&query=%EC%9D%BC%EB%B0%98%EC%83%81%EB%8C%80%EC%84%B1%EC%9D%B4%EB%A1%A0",
+          "ratio": 0.1111111111111111
+        },
+        {
+          "searchQuery": "고수 DNA",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+DNA",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "고수 dna",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+dna",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "딸기 채소 과일",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%94%B8%EA%B8%B0+%EC%B1%84%EC%86%8C+%EA%B3%BC%EC%9D%BC",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "매운음식 땀",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A7%A4%EC%9A%B4%EC%9D%8C%EC%8B%9D+%EB%95%80",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "바둑 경우의수",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B0%94%EB%91%91+%EA%B2%BD%EC%9A%B0%EC%9D%98%EC%88%98",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "보드게임 체커",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B3%B4%EB%93%9C%EA%B2%8C%EC%9E%84+%EC%B2%B4%EC%BB%A4",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "사람이 뿜어내는 열에너지",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%82%AC%EB%9E%8C%EC%9D%B4+%EB%BF%9C%EC%96%B4%EB%82%B4%EB%8A%94+%EC%97%B4%EC%97%90%EB%84%88%EC%A7%80",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "상대성이론 인터스텔라 중력",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%83%81%EB%8C%80%EC%84%B1%EC%9D%B4%EB%A1%A0+%EC%9D%B8%ED%84%B0%EC%8A%A4%ED%85%94%EB%9D%BC+%EC%A4%91%EB%A0%A5",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "애플 광고",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%95%A0%ED%94%8C+%EA%B4%91%EA%B3%A0",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "캐스터 효과",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%BA%90%EC%8A%A4%ED%84%B0+%ED%9A%A8%EA%B3%BC",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "켈로그 아침 광고",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%BC%88%EB%A1%9C%EA%B7%B8+%EC%95%84%EC%B9%A8+%EA%B4%91%EA%B3%A0",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "팝콘브레인",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%ED%8C%9D%EC%BD%98%EB%B8%8C%EB%A0%88%EC%9D%B8",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "피라미드",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m_image.all&where=m_image&query=%ED%94%BC%EB%9D%BC%EB%AF%B8%EB%93%9C",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "헬름홀츠 공명",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%ED%97%AC%EB%A6%84%ED%99%80%EC%B8%A0+%EA%B3%B5%EB%AA%85",
+          "ratio": 0.05555555555555555
+        },
+        {
+          "searchQuery": "흑해",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%ED%9D%91%ED%95%B4",
+          "ratio": 0.05555555555555555
+        }
+      ]
+    }
+  ],
+  "article_details": [
+    {
+      "rank": 1,
+      "title": "블랙홀 근처에 가면 정말 시간이 느리게 흐를까? (인터스텔라 속 상대성이론)",
+      "content_id": "http://blog.naver.com/lifenknow/224469303007",
+      "cv": 3,
+      "domains": [
+        {
+          "referrerDomain": "네이버 블로그검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.6666666666666666,
+          "metricValue": 2
+        },
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m_blog.all&query=%EC%9D%BC%EB%B0%98%EC%83%81%EB%8C%80%EC%84%B1%EC%9D%B4%EB%A1%A0",
+          "searchQuery": "일반상대성이론",
+          "ratio": 0.6666666666666666,
+          "metricValue": 2
+        },
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%83%81%EB%8C%80%EC%84%B1%EC%9D%B4%EB%A1%A0+%EC%9D%B8%ED%84%B0%EC%8A%A4%ED%85%94%EB%9D%BC+%EC%A4%91%EB%A0%A5",
+          "searchQuery": "상대성이론 인터스텔라 중력",
+          "ratio": 0.3333333333333333,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224460070155",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+DNA",
+          "searchQuery": "고수 DNA",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+dna",
+          "searchQuery": "고수 dna",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "content_id": "http://blog.naver.com/lifenknow/224464055018",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B0%94%EB%91%91+%EA%B2%BD%EC%9A%B0%EC%9D%98%EC%88%98",
+          "searchQuery": "바둑 경우의수",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%B3%B4%EB%93%9C%EA%B2%8C%EC%9E%84+%EC%B2%B4%EC%BB%A4",
+          "searchQuery": "보드게임 체커",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "content_id": "http://blog.naver.com/lifenknow/224451824363",
+      "cv": 1,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%BA%90%EC%8A%A4%ED%84%B0+%ED%9A%A8%EA%B3%BC",
+          "searchQuery": "캐스터 효과",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "안보고도 멈춘다? 텀블러에 물 채울 때 넘치기 직전 소리가 갑자기 높아지는 이유",
+      "content_id": "http://blog.naver.com/lifenknow/224459973759",
+      "cv": 1,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%ED%97%AC%EB%A6%84%ED%99%80%EC%B8%A0+%EA%B3%B5%EB%AA%85",
+          "searchQuery": "헬름홀츠 공명",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    }
+  ]
+}

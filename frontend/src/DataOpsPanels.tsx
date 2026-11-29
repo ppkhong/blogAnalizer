@@ -26,6 +26,18 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
+  // 공통: 내 블로그(3개) 통합 선택 및 추가 등록 상태
+  const [activeBlogId, setActiveBlogId] = useState<string>('lifenknow');
+  const [newBlogInput, setNewBlogInput] = useState<string>('');
+  const [blogActionMsg, setBlogActionMsg] = useState<string>('');
+  const [showCookieModal, setShowCookieModal] = useState<boolean>(false);
+  const [cookieTargetBlog, setCookieTargetBlog] = useState<string>('khnav0516');
+  const [cookieNidAut, setCookieNidAut] = useState<string>('');
+  const [cookieNidSes, setCookieNidSes] = useState<string>('');
+  const [cookieRawHeader, setCookieRawHeader] = useState<string>('');
+  const [cookieSaveMsg, setCookieSaveMsg] = useState<string>('');
+  const [syncingChrome, setSyncingChrome] = useState<boolean>(false);
+
   // 1-0. 네이버 블로그 공식 통계 상태 (스냅샷 인덱스 + 15일 표 내 선택된 조회 날짜)
   const [selectedBlogStatIdx, setSelectedBlogStatIdx] = useState(0);
   const [selectedBlogViewDate, setSelectedBlogViewDate] = useState<string>('');
@@ -140,6 +152,348 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
   useEffect(() => {
     return () => stopPolling();
   }, []);
+
+  const handleSelectActiveBlog = (blogId: string) => {
+    setActiveBlogId(blogId);
+    setCollectChannelId(blogId);
+    setCookieTargetBlog(blogId);
+    setSelectedBlogStatIdx(0);
+    setSelectedSnapshotIdx(0);
+    // 해당 블로그의 최신 스냅샷 날짜로 초기화
+    const bSnaps: any[] = (analyticsData?.blog_stats_snapshots || []).filter(
+      (s: any) => s.blog_id === blogId
+    );
+    if (bSnaps.length > 0) {
+      const initIdx = bSnaps.length > 1 && (bSnaps[0]?.data?.hourly_series || []).length === 0 ? 1 : 0;
+      setSelectedBlogStatIdx(initIdx);
+      setSelectedBlogViewDate(bSnaps[initIdx]?.target_date || '');
+    } else {
+      setSelectedBlogViewDate('');
+    }
+    const cov = analyticsData?.date_coverage;
+    if (cov) {
+      const missingBlog: string[] = cov.missing_blog_stat_dates?.[blogId] || [];
+      const missingCh: string[] = cov.missing_channel_dates?.[blogId] || [];
+      const firstM = missingBlog[0] || missingCh[0];
+      if (firstM) {
+        setSelectedDates([firstM]);
+      }
+    }
+  };
+
+  const handleRegisterNewBlog = async () => {
+    const raw = newBlogInput.trim();
+    if (!raw) return;
+    setBlogActionMsg('');
+    try {
+      const res = await apiPost<any>(
+        '/api/blogs/save',
+        { blog_input: raw, is_primary: false },
+        '블로그 등록에 실패했습니다.'
+      );
+      setNewBlogInput('');
+      const savedId = res?.saved_blog_id || raw;
+      setBlogActionMsg(`✅ @${savedId} 블로그가 내 블로그 목록에 추가되었습니다!`);
+      await loadAnalytics();
+      handleSelectActiveBlog(savedId);
+    } catch (e: any) {
+      setBlogActionMsg(`❌ ${e.message || '블로그 추가 실패'}`);
+    }
+  };
+
+  const handleDeleteBlog = async (blogId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      await apiPost<any>('/api/blogs/delete', { blog_id: blogId }, '블로그 삭제 실패');
+      await loadAnalytics();
+    } catch {}
+  };
+
+  const handleSyncChromeCookies = async () => {
+    setSyncingChrome(true);
+    setCookieSaveMsg('');
+    try {
+      const res = await apiPost<any>(
+        '/api/analytics/cookies/sync-chrome',
+        {},
+        'Chrome 프로필 동기화 실패'
+      );
+      setCookieSaveMsg(res?.message || '동기화가 완료되었습니다.');
+      await loadAnalytics();
+    } catch (e: any) {
+      setCookieSaveMsg(`❌ ${e.message || '동기화 실패'}`);
+    } finally {
+      setSyncingChrome(false);
+    }
+  };
+
+  const handleSaveManualCookie = async () => {
+    setCookieSaveMsg('');
+    try {
+      const res = await apiPost<any>(
+        '/api/analytics/cookies/save',
+        {
+          blog_id: cookieTargetBlog,
+          cookie_input: cookieRawHeader,
+          nid_aut: cookieNidAut || undefined,
+          nid_ses: cookieNidSes || undefined,
+        },
+        '쿠키 저장 실패'
+      );
+      setCookieNidAut('');
+      setCookieNidSes('');
+      setCookieRawHeader('');
+      setCookieSaveMsg(`✅ ${res?.message || '쿠키 저장 완료'}`);
+      await loadAnalytics();
+    } catch (e: any) {
+      setCookieSaveMsg(`❌ ${e.message || '쿠키 저장 실패'}`);
+    }
+  };
+
+  const renderMyBlogsBar = () => {
+    const savedBlogs: any[] = analyticsData?.saved_blogs || [];
+    const availChannels: string[] = analyticsData?.date_coverage?.available_channels || ['lifenknow', 'khnav0516'];
+    const cookieStatusMap: Record<string, any> = analyticsData?.cookie_status || {};
+
+    // Merge savedBlogs with availChannels so all blogs appear
+    const blogEntries = availChannels.map((cid) => {
+      const found = savedBlogs.find((b) => b.blog_id === cid);
+      return {
+        blog_id: cid,
+        blog_title: found?.blog_title || cid,
+        category: found?.category || '',
+        is_primary: Boolean(found?.is_primary),
+        has_cookie: Boolean(cookieStatusMap[cid]?.has_cookie),
+        updated_at: cookieStatusMap[cid]?.updated_at || null,
+      };
+    });
+
+    return (
+      <div
+        className="card-box"
+        style={{
+          marginTop: '0.9rem',
+          padding: '0.85rem 1rem',
+          background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+          border: '1px solid #cbd5e1',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <strong style={{ fontSize: '0.88rem', color: '#0f172a' }}>
+              내 블로그 선택 ({blogEntries.length}개 등록됨 / 최대 3개+ 멀티 운영):
+            </strong>
+            {blogEntries.map((b) => {
+              const isSelected = activeBlogId === b.blog_id;
+              return (
+                <button
+                  key={b.blog_id}
+                  type="button"
+                  onClick={() => handleSelectActiveBlog(b.blog_id)}
+                  style={{
+                    cursor: 'pointer',
+                    padding: '0.34rem 0.75rem',
+                    borderRadius: '999px',
+                    fontSize: '0.83rem',
+                    fontWeight: isSelected ? 700 : 500,
+                    border: isSelected ? '2px solid #1d4ed8' : '1px solid #cbd5e1',
+                    background: isSelected ? '#2563eb' : '#ffffff',
+                    color: isSelected ? '#ffffff' : '#1e293b',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.38rem',
+                  }}
+                  title={`${b.blog_title} — 클릭하면 해당 블로그의 통계 및 미수집 현황으로 즉시 전환합니다.`}
+                >
+                  <span>
+                    {b.is_primary ? '★' : '•'} @{b.blog_id}
+                    {b.blog_title && b.blog_title !== b.blog_id ? ` (${b.blog_title.slice(0, 10)})` : ''}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: '0.72rem',
+                      padding: '0.08rem 0.4rem',
+                      borderRadius: '999px',
+                      background: b.has_cookie
+                        ? isSelected
+                          ? 'rgba(255,255,255,0.22)'
+                          : '#dcfce7'
+                        : isSelected
+                          ? 'rgba(255,255,255,0.22)'
+                          : '#fef3c7',
+                      color: b.has_cookie
+                        ? isSelected
+                          ? '#ffffff'
+                          : '#15803d'
+                        : isSelected
+                          ? '#fde047'
+                          : '#b45309',
+                    }}
+                  >
+                    {b.has_cookie ? '🔑 쿠키연동' : '⚠️ 쿠키미연동'}
+                  </span>
+                  {blogEntries.length > 1 && (
+                    <span
+                      onClick={(e) => handleDeleteBlog(b.blog_id, e)}
+                      style={{
+                        marginLeft: '0.15rem',
+                        color: isSelected ? '#fecaca' : '#dc2626',
+                        fontWeight: 700,
+                      }}
+                      title="내 블로그 목록에서 제거"
+                    >
+                      ×
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+            <input
+              type="text"
+              className="text-input"
+              placeholder="3번째 블로그 ID 또는 주소 입력"
+              value={newBlogInput}
+              onChange={(e) => setNewBlogInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleRegisterNewBlog();
+                }
+              }}
+              style={{ width: '215px', padding: '0.34rem 0.6rem', fontSize: '0.82rem' }}
+            />
+            <button
+              type="button"
+              className="primary-btn"
+              onClick={handleRegisterNewBlog}
+              style={{ padding: '0.35rem 0.75rem', fontSize: '0.82rem' }}
+            >
+              <Plus size={14} /> 내 블로그 추가
+            </button>
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => {
+                setCookieTargetBlog(activeBlogId);
+                setShowCookieModal((prev) => !prev);
+              }}
+              style={{ padding: '0.35rem 0.7rem', fontSize: '0.81rem' }}
+            >
+              🔐 블로그별 쿠키 연동 {showCookieModal ? '닫기' : '열기'}
+            </button>
+          </div>
+        </div>
+
+        {blogActionMsg && (
+          <div style={{ marginTop: '0.5rem', fontSize: '0.82rem', fontWeight: 600, color: '#1d4ed8' }}>
+            {blogActionMsg}
+          </div>
+        )}
+
+        {/* 블로그별 네이버 로그인 쿠키 연동 패널 (토글) */}
+        {showCookieModal && (
+          <div
+            style={{
+              marginTop: '0.85rem',
+              paddingTop: '0.85rem',
+              borderTop: '1px dashed #cbd5e1',
+              display: 'grid',
+              gap: '0.65rem',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <div>
+                <strong style={{ fontSize: '0.88rem', color: '#0f172a' }}>
+                  🔐 블로그 계정별 네이버 로그인 쿠키 연동 (3개 블로그 각각 다른 네이버 계정인 경우)
+                </strong>
+                <div className="text-muted" style={{ fontSize: '0.8rem', marginTop: '0.15rem' }}>
+                  네이버 블로그 통계(<code>blog.stat.naver.com</code>)와 크리에이터 어드바이저는 각 블로그 소유자의 네이버 로그인 쿠키(<code>NID_AUT</code>, <code>NID_SES</code>)가 필요합니다.
+                </div>
+              </div>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={handleSyncChromeCookies}
+                disabled={syncingChrome}
+                style={{ fontSize: '0.82rem', padding: '0.38rem 0.75rem' }}
+              >
+                <RefreshCw size={14} /> {syncingChrome ? 'Chrome 프로필 스캔 중...' : '방법 1. Chrome 멀티 프로필 자동 동기화'}
+              </button>
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '0.5rem',
+                alignItems: 'center',
+                background: '#f1f5f9',
+                padding: '0.7rem 0.85rem',
+                borderRadius: '8px',
+              }}
+            >
+              <strong style={{ fontSize: '0.82rem' }}>방법 2. 블로그별 쿠키 직접 등록:</strong>
+              <select
+                className="select-input"
+                aria-label="쿠키를 등록할 블로그 선택"
+                value={cookieTargetBlog}
+                onChange={(e) => setCookieTargetBlog(e.target.value)}
+                style={{ fontSize: '0.83rem', fontWeight: 700 }}
+              >
+                {blogEntries.map((b) => (
+                  <option key={b.blog_id} value={b.blog_id}>
+                    @{b.blog_id} ({b.has_cookie ? '연동됨' : '미연동'})
+                  </option>
+                ))}
+              </select>
+              <input
+                type="password"
+                className="text-input"
+                placeholder="NID_AUT 값 입력"
+                value={cookieNidAut}
+                onChange={(e) => setCookieNidAut(e.target.value)}
+                style={{ width: '165px', padding: '0.34rem 0.55rem', fontSize: '0.82rem' }}
+              />
+              <input
+                type="password"
+                className="text-input"
+                placeholder="NID_SES 값 입력"
+                value={cookieNidSes}
+                onChange={(e) => setCookieNidSes(e.target.value)}
+                style={{ width: '190px', padding: '0.34rem 0.55rem', fontSize: '0.82rem' }}
+              />
+              <span style={{ fontSize: '0.78rem', color: '#64748b' }}>또는</span>
+              <input
+                type="password"
+                className="text-input"
+                placeholder="Cookie 헤더 전체 문자열 붙여넣기 (NID_AUT=...; NID_SES=...)"
+                value={cookieRawHeader}
+                onChange={(e) => setCookieRawHeader(e.target.value)}
+                style={{ flex: 1, minWidth: '220px', padding: '0.34rem 0.55rem', fontSize: '0.82rem' }}
+              />
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={handleSaveManualCookie}
+                style={{ padding: '0.36rem 0.8rem', fontSize: '0.82rem' }}
+              >
+                @{cookieTargetBlog} 쿠키 저장
+              </button>
+            </div>
+
+            {cookieSaveMsg && (
+              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#0f172a' }}>
+                {cookieSaveMsg}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const toggleDateSelection = (dateStr: string) => {
     setSelectedDates((prev) =>
@@ -264,8 +618,10 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
   //      - 날짜별 자유 선택 네비게이션 바 + 15일 일별 표 클릭 시 해당 날짜로 즉시 전환
   // =====================================================================
   if (activeMenu === 'blog-official-stats') {
-    const snapshots: any[] = analyticsData?.blog_stats_snapshots || [];
-    const currentSnap = snapshots[selectedBlogStatIdx]?.data || analyticsData?.latest_blog_stats;
+    const allSnapshots: any[] = analyticsData?.blog_stats_snapshots || [];
+    const snapshots: any[] = allSnapshots.filter((s) => !activeBlogId || s.blog_id === activeBlogId);
+    const currentSnap = snapshots[selectedBlogStatIdx]?.data || snapshots[0]?.data || null;
+    const hasCookieForBlog = Boolean(analyticsData?.cookie_status?.[activeBlogId]?.has_cookie);
     const dailySeries: any[] = currentSnap?.daily_series || [];
 
     // 사용자가 선택한 날짜(selectedBlogViewDate)가 있으면 그 날짜를 기준으로 조회
@@ -357,6 +713,8 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
             </button>
           </div>
         </div>
+
+        {renderMyBlogsBar()}
 
         {/* 날짜별 선택 & 이전/다음 날짜 네비게이션 바 */}
         {allSelectableDates.length > 0 && (
@@ -820,10 +1178,43 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
             )}
           </>
         ) : (
-          <div className="card-box" style={{ marginTop: '1.25rem' }}>
-            <p className="text-muted" style={{ marginBottom: '0.75rem' }}>
-              아직 수집된 네이버 블로그 공식 통계(<code>naver_blog_stats_*.json</code>) 파일이 없습니다. 좌측 <strong>날짜별 미수집 · 재수집</strong> 메뉴에서 날짜를 선택해 수집할 수 있습니다.
-            </p>
+          <div className="card-box" style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <div>
+              <strong style={{ fontSize: '0.95rem', color: '#0f172a' }}>
+                📌 현재 선택한 블로그(<code>@{activeBlogId}</code>)의 네이버 블로그 공식 통계 스냅샷이 아직 수집되지 않았습니다.
+              </strong>
+              <p className="text-muted" style={{ margin: '0.35rem 0 0 0', fontSize: '0.85rem' }}>
+                {hasCookieForBlog
+                  ? `@${activeBlogId} 로그인 쿠키가 연동되어 있습니다. 우측 버튼을 누르면 최신 마감일(어제 D-1) 통계를 사람 속도로 즉시 수집합니다.`
+                  : `@${activeBlogId} 소유 네이버 계정의 로그인 쿠키가 아직 연동되지 않았습니다. 상단 '🔐 블로그별 쿠키 연동 열기'를 눌러 쿠키를 먼저 연동해 주세요.`}
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              {!hasCookieForBlog && (
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={() => {
+                    setCookieTargetBlog(activeBlogId);
+                    setShowCookieModal(true);
+                  }}
+                >
+                  🔐 @{activeBlogId} 쿠키 연동하기
+                </button>
+              )}
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={() =>
+                  jumpToCollectionCenterWithDate(
+                    analyticsData?.date_coverage?.latest_target_date || '',
+                    'blog_stats'
+                  )
+                }
+              >
+                <Play size={14} /> @{activeBlogId} 통계 수집하러 가기
+              </button>
+            </div>
           </div>
         )}
       </section>
@@ -835,8 +1226,9 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
   //      - 상단에 수집된 전체 날짜 알약(Pill) & 이전/다음 날짜 네비게이션 바 제공
   // =====================================================================
   if (activeMenu === 'ca-channel-stats') {
-    const snapshots: any[] = analyticsData?.channel_stats_snapshots || [];
-    const currentSnap = snapshots[selectedSnapshotIdx]?.data || analyticsData?.latest_channel_stats;
+    const allSnapshots: any[] = analyticsData?.channel_stats_snapshots || [];
+    const snapshots: any[] = allSnapshots.filter((s) => !activeBlogId || s.channel_id === activeBlogId);
+    const currentSnap = snapshots[selectedSnapshotIdx]?.data || snapshots[0]?.data || null;
     const inflowSeries: any[] =
       currentSnap?.view_count_series || currentSnap?.inflow_rate?.[0]?.data || [];
     const referrers: any[] = currentSnap?.referrer_domains || [];
@@ -889,6 +1281,8 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
             </button>
           </div>
         </div>
+
+        {renderMyBlogsBar()}
 
         {/* 수집된 날짜별 선택 바 */}
         {snapshots.length > 0 && (
@@ -1517,6 +1911,8 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
             <RefreshCw size={15} /> {loading ? '불러오는 중...' : '수집 현황 새로고침'}
           </button>
         </div>
+
+        {renderMyBlogsBar()}
 
         {/* 3종 수집 데이터 현황 요약 KPI 카드 */}
         <div className="kpi-grid" style={{ marginTop: '1.25rem' }}>

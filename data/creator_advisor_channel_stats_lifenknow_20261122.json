@@ -1,0 +1,354 @@
+{
+  "channel_id": "lifenknow",
+  "service": "naver_blog",
+  "date": "2026-11-22",
+  "collected_at": "2026-11-29 22:24 KST",
+  "view_count_series": [
+    {
+      "date": "2026-11-08",
+      "metricValue": 25
+    },
+    {
+      "date": "2026-11-09",
+      "metricValue": 46
+    },
+    {
+      "date": "2026-11-10",
+      "metricValue": 35
+    },
+    {
+      "date": "2026-11-11",
+      "metricValue": 33
+    },
+    {
+      "date": "2026-11-12",
+      "metricValue": 34
+    },
+    {
+      "date": "2026-11-13",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-14",
+      "metricValue": 29
+    },
+    {
+      "date": "2026-11-15",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-16",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-17",
+      "metricValue": 21
+    },
+    {
+      "date": "2026-11-18",
+      "metricValue": 23
+    },
+    {
+      "date": "2026-11-19",
+      "metricValue": 19
+    },
+    {
+      "date": "2026-11-20",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-21",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-22",
+      "metricValue": 13
+    }
+  ],
+  "cv_ranks": [
+    {
+      "rank": 1,
+      "title": "매운 음식을 먹을 때 땀이 나고 콧물이 쏟아지는 뇌의 착각 (TRPV1)",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224459991176",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459991176",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459991176/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459991176/cv",
+      "createdAt": 1793502600000
+    },
+    {
+      "rank": 1,
+      "title": "꽃이 사람처럼 36도까지 열을 낸다? 스스로 체온을 11도 올리는 시체꽃의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224469649938",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469649938",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469649938/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469649938/cv",
+      "createdAt": 1794348000000
+    },
+    {
+      "rank": 3,
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224451824363",
+      "metaUrl": "http://blog.naver.com/lifenknow/224451824363",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224451824363/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224451824363/cv",
+      "createdAt": 1792770956518
+    },
+    {
+      "rank": 3,
+      "title": "왜 하필 '42.195km' 일까? (1908 런던 올림픽 비화)",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459978974",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459978974",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459978974/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459978974/cv",
+      "createdAt": 1793414811172
+    },
+    {
+      "rank": 3,
+      "title": "\"왜 모든 광고에서 시간은 항상 '9시 41분'에 멈춰 있을까?\"",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224459988596",
+      "metaUrl": "http://blog.naver.com/lifenknow/224459988596",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224459988596/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224459988596/cv",
+      "createdAt": 1793415543358
+    },
+    {
+      "rank": 3,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460001188",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460001188",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460001188/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460001188/cv",
+      "createdAt": 1793503200000
+    },
+    {
+      "rank": 3,
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460007055",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460007055",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460007055/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460007055/cv",
+      "createdAt": 1793504400000
+    },
+    {
+      "rank": 3,
+      "title": "\"다친 눈이 더 잘 보인다?\" 라식 수술 탄생 비화",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460095106",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460095106",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460095106/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460095106/cv",
+      "createdAt": 1793423394504
+    },
+    {
+      "rank": 3,
+      "title": "\"에펠탑 꼭대기에 집이 있다?\" 쥐스타브 에펠의 비밀 아파트",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464053310",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464053310",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464053310/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464053310/cv",
+      "createdAt": 1793752200000
+    },
+    {
+      "rank": 3,
+      "title": "\"0과 1이 동시에 존재한다?\" 슈퍼컴퓨터로 1만 년 걸릴 계산을 몇 분 만에 끝내는 '양자 컴퓨터'의 원리",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469307618",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469307618",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469307618/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469307618/cv",
+      "createdAt": 1794187800000
+    },
+    {
+      "rank": 3,
+      "title": "\"실시간 화면이 아니었다?\" — 어지럼증을 막으려 15초 동안의 영상을 합치는 뇌의 마법",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469315492",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469315492",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469315492/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469315492/cv",
+      "createdAt": 1794271200000
+    }
+  ],
+  "referrer_domains": [
+    {
+      "referrerDomain": "네이버 통합검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.75
+    },
+    {
+      "referrerDomain": "네이버 블로그_모바일",
+      "isSearchEngine": false,
+      "ratio": 0.16666666666666666
+    },
+    {
+      "referrerDomain": "네이버 통합검색_PC",
+      "isSearchEngine": true,
+      "ratio": 0.08333333333333333
+    }
+  ],
+  "referrer_queries": [
+    {
+      "date": "2026-11-22",
+      "totalMetric": 13,
+      "searchRatio": 0.8333333333333334,
+      "topN": [
+        {
+          "searchQuery": "ai 사람얼굴 어디서",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=ai+%EC%82%AC%EB%9E%8C%EC%96%BC%EA%B5%B4+%EC%96%B4%EB%94%94%EC%84%9C",
+          "ratio": 0.08333333333333333
+        },
+        {
+          "searchQuery": "rk수술",
+          "referrer": "https://search.naver.com/search.naver?query=rk%EC%88%98%EC%88%A0",
+          "ratio": 0.08333333333333333
+        },
+        {
+          "searchQuery": "마라톤 42.195km 이유",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A7%88%EB%9D%BC%ED%86%A4+42.195km+%EC%9D%B4%EC%9C%A0",
+          "ratio": 0.08333333333333333
+        },
+        {
+          "searchQuery": "매운거 먹으면 눈물 콧물",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A7%A4%EC%9A%B4%EA%B1%B0+%EB%A8%B9%EC%9C%BC%EB%A9%B4+%EB%88%88%EB%AC%BC+%EC%BD%A7%EB%AC%BC",
+          "ratio": 0.08333333333333333
+        },
+        {
+          "searchQuery": "애플광고",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%95%A0%ED%94%8C%EA%B4%91%EA%B3%A0",
+          "ratio": 0.08333333333333333
+        },
+        {
+          "searchQuery": "양자컴퓨터 중첩과 큐비트",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%96%91%EC%9E%90%EC%BB%B4%ED%93%A8%ED%84%B0+%EC%A4%91%EC%B2%A9%EA%B3%BC+%ED%81%90%EB%B9%84%ED%8A%B8",
+          "ratio": 0.08333333333333333
+        },
+        {
+          "searchQuery": "에펠탑 에디슨",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%97%90%ED%8E%A0%ED%83%91+%EC%97%90%EB%94%94%EC%8A%A8",
+          "ratio": 0.08333333333333333
+        },
+        {
+          "searchQuery": "영상을 볼 때 뇌",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%81%EC%83%81%EC%9D%84+%EB%B3%BC+%EB%95%8C+%EB%87%8C",
+          "ratio": 0.08333333333333333
+        },
+        {
+          "searchQuery": "오륜기 뜻",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%98%A4%EB%A5%9C%EA%B8%B0+%EB%9C%BB",
+          "ratio": 0.08333333333333333
+        },
+        {
+          "searchQuery": "자이로스코프 효과",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9E%90%EC%9D%B4%EB%A1%9C%EC%8A%A4%EC%BD%94%ED%94%84+%ED%9A%A8%EA%B3%BC",
+          "ratio": 0.08333333333333333
+        }
+      ]
+    }
+  ],
+  "article_details": [
+    {
+      "rank": 1,
+      "title": "매운 음식을 먹을 때 땀이 나고 콧물이 쏟아지는 뇌의 착각 (TRPV1)",
+      "content_id": "http://blog.naver.com/lifenknow/224459991176",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A7%A4%EC%9A%B4%EA%B1%B0+%EB%A8%B9%EC%9C%BC%EB%A9%B4+%EB%88%88%EB%AC%BC+%EC%BD%A7%EB%AC%BC",
+          "searchQuery": "매운거 먹으면 눈물 콧물",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "title": "꽃이 사람처럼 36도까지 열을 낸다? 스스로 체온을 11도 올리는 시체꽃의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224469649938",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 블로그_모바일",
+          "isSearchEngine": false,
+          "ratio": 1,
+          "metricValue": 2
+        }
+      ],
+      "queries": []
+    },
+    {
+      "rank": 3,
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "content_id": "http://blog.naver.com/lifenknow/224451824363",
+      "cv": 1,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9E%90%EC%9D%B4%EB%A1%9C%EC%8A%A4%EC%BD%94%ED%94%84+%ED%9A%A8%EA%B3%BC",
+          "searchQuery": "자이로스코프 효과",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "왜 하필 '42.195km' 일까? (1908 런던 올림픽 비화)",
+      "content_id": "http://blog.naver.com/lifenknow/224459978974",
+      "cv": 1,
+      "domains": [],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%A7%88%EB%9D%BC%ED%86%A4+42.195km+%EC%9D%B4%EC%9C%A0",
+          "searchQuery": "마라톤 42.195km 이유",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "\"왜 모든 광고에서 시간은 항상 '9시 41분'에 멈춰 있을까?\"",
+      "content_id": "http://blog.naver.com/lifenknow/224459988596",
+      "cv": 1,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%95%A0%ED%94%8C%EA%B4%91%EA%B3%A0",
+          "searchQuery": "애플광고",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    }
+  ]
+}

@@ -74,11 +74,10 @@ def human_sleep(
 
 
 def load_cookie_header(blog_id: str = "lifenknow") -> str:
-    candidates = [
-        DATA_DIR / f".ca_cookies_{blog_id}.json",
-        DATA_DIR / ".ca_cookies_lifenknow.json",
-        DATA_DIR / ".ca_cookies.json",
-    ]
+    ch_path = DATA_DIR / f".ca_cookies_{blog_id}.json"
+    candidates = [ch_path]
+    if blog_id == "lifenknow":
+        candidates.append(DATA_DIR / ".ca_cookies.json")
     for cpath in candidates:
         if cpath.is_file():
             try:
@@ -100,7 +99,10 @@ def load_cookie_header(blog_id: str = "lifenknow") -> str:
         from collect_creator_advisor_trends import get_cookie_header
         return get_cookie_header(prefer_cache=True, channel_id=blog_id)
     except Exception as e:
-        raise RuntimeError(f"네이버 로그인 쿠키를 찾을 수 없습니다 ({blog_id}): {e}")
+        raise RuntimeError(
+            f"블로그 '{blog_id}'의 전용 네이버 로그인 쿠키(.ca_cookies_{blog_id}.json)가 아직 등록되지 않았습니다. "
+            f"[날짜별 미수집 · 재수집] 화면의 '블로그별 로그인 쿠키 연동'에서 Chrome 멀티 프로필 동기화 또는 쿠키(NID_AUT / NID_SES) 등록을 진행해 주세요."
+        )
 
 
 def fetch_stat_json(

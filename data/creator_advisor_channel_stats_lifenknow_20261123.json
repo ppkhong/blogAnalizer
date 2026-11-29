@@ -1,0 +1,328 @@
+{
+  "channel_id": "lifenknow",
+  "service": "naver_blog",
+  "date": "2026-11-23",
+  "collected_at": "2026-11-29 22:23 KST",
+  "view_count_series": [
+    {
+      "date": "2026-11-09",
+      "metricValue": 46
+    },
+    {
+      "date": "2026-11-10",
+      "metricValue": 35
+    },
+    {
+      "date": "2026-11-11",
+      "metricValue": 33
+    },
+    {
+      "date": "2026-11-12",
+      "metricValue": 34
+    },
+    {
+      "date": "2026-11-13",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-14",
+      "metricValue": 29
+    },
+    {
+      "date": "2026-11-15",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-16",
+      "metricValue": 26
+    },
+    {
+      "date": "2026-11-17",
+      "metricValue": 21
+    },
+    {
+      "date": "2026-11-18",
+      "metricValue": 23
+    },
+    {
+      "date": "2026-11-19",
+      "metricValue": 19
+    },
+    {
+      "date": "2026-11-20",
+      "metricValue": 16
+    },
+    {
+      "date": "2026-11-21",
+      "metricValue": 24
+    },
+    {
+      "date": "2026-11-22",
+      "metricValue": 13
+    },
+    {
+      "date": "2026-11-23",
+      "metricValue": 9
+    }
+  ],
+  "cv_ranks": [
+    {
+      "rank": 1,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224464055018",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464055018",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464055018/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464055018/cv",
+      "createdAt": 1793835000000
+    },
+    {
+      "rank": 1,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "metricValue": 2,
+      "contentId": "http://blog.naver.com/lifenknow/224464057776",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464057776",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464057776/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464057776/cv",
+      "createdAt": 1793925600000
+    },
+    {
+      "rank": 3,
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460007055",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460007055",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460007055/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460007055/cv",
+      "createdAt": 1793504400000
+    },
+    {
+      "rank": 3,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460070155",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460070155",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460070155/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460070155/cv",
+      "createdAt": 1793508600000
+    },
+    {
+      "rank": 3,
+      "title": "\"10분 만져도 뇌가 바뀐다?\" 강아지 스킨십의 비밀",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224460097354",
+      "metaUrl": "http://blog.naver.com/lifenknow/224460097354",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224460097354/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224460097354/cv",
+      "createdAt": 1793499600000
+    },
+    {
+      "rank": 3,
+      "title": "\"딸기의 빨간 살은 열매가 아니다?\" 열매가 아닌 이유",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224464054258",
+      "metaUrl": "http://blog.naver.com/lifenknow/224464054258",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224464054258/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224464054258/cv",
+      "createdAt": 1793831400000
+    },
+    {
+      "rank": 3,
+      "title": "블랙홀 근처에 가면 정말 시간이 느리게 흐를까? (인터스텔라 속 상대성이론)",
+      "metricValue": 1,
+      "contentId": "http://blog.naver.com/lifenknow/224469303007",
+      "metaUrl": "http://blog.naver.com/lifenknow/224469303007",
+      "statUrl": "https://blog.stat.naver.com/blog/article/224469303007/cv",
+      "mobileStatUrl": "https://blog.stat.naver.com/m/blog/article/224469303007/cv",
+      "createdAt": 1794177000000
+    }
+  ],
+  "referrer_domains": [
+    {
+      "referrerDomain": "네이버 통합검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.5
+    },
+    {
+      "referrerDomain": "네이버 블로그검색_모바일",
+      "isSearchEngine": true,
+      "ratio": 0.25
+    },
+    {
+      "referrerDomain": "네이버 통합검색_PC",
+      "isSearchEngine": true,
+      "ratio": 0.25
+    }
+  ],
+  "referrer_queries": [
+    {
+      "date": "2026-11-23",
+      "totalMetric": 9,
+      "searchRatio": 1,
+      "topN": [
+        {
+          "searchQuery": "100m 세계신기록",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=100m+%EC%84%B8%EA%B3%84%EC%8B%A0%EA%B8%B0%EB%A1%9D",
+          "ratio": 0.125
+        },
+        {
+          "searchQuery": "ai만든사람",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=ai%EB%A7%8C%EB%93%A0%EC%82%AC%EB%9E%8C",
+          "ratio": 0.125
+        },
+        {
+          "searchQuery": "고수 dna",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+dna",
+          "ratio": 0.125
+        },
+        {
+          "searchQuery": "딸기 진짜 열매",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EB%94%B8%EA%B8%B0+%EC%A7%84%EC%A7%9C+%EC%97%B4%EB%A7%A4",
+          "ratio": 0.125
+        },
+        {
+          "searchQuery": "우사인볼트 다리길이",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%EB%8B%A4%EB%A6%AC%EA%B8%B8%EC%9D%B4",
+          "ratio": 0.125
+        },
+        {
+          "searchQuery": "인터스텔라질문",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m_blog.all&query=%EC%9D%B8%ED%84%B0%EC%8A%A4%ED%85%94%EB%9D%BC%EC%A7%88%EB%AC%B8",
+          "ratio": 0.125
+        },
+        {
+          "searchQuery": "체커 게임",
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%B2%B4%EC%BB%A4+%EA%B2%8C%EC%9E%84",
+          "ratio": 0.125
+        },
+        {
+          "searchQuery": "체커규칙",
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m_blog.all&query=%EC%B2%B4%EC%BB%A4%EA%B7%9C%EC%B9%99",
+          "ratio": 0.125
+        }
+      ]
+    }
+  ],
+  "article_details": [
+    {
+      "rank": 1,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "content_id": "http://blog.naver.com/lifenknow/224464055018",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 블로그검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=%EC%B2%B4%EC%BB%A4+%EA%B2%8C%EC%9E%84",
+          "searchQuery": "체커 게임",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m_blog.all&query=%EC%B2%B4%EC%BB%A4%EA%B7%9C%EC%B9%99",
+          "searchQuery": "체커규칙",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224464057776",
+      "cv": 2,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_PC",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://search.naver.com/search.naver?ssc=tab.nx.all&where=nexearch&query=100m+%EC%84%B8%EA%B3%84%EC%8B%A0%EA%B8%B0%EB%A1%9D",
+          "searchQuery": "100m 세계신기록",
+          "ratio": 0.5,
+          "metricValue": 1
+        },
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EC%9A%B0%EC%82%AC%EC%9D%B8%EB%B3%BC%ED%8A%B8+%EB%8B%A4%EB%A6%AC%EA%B8%B8%EC%9D%B4",
+          "searchQuery": "우사인볼트 다리길이",
+          "ratio": 0.5,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "content_id": "http://blog.naver.com/lifenknow/224460007055",
+      "cv": 1,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=ai%EB%A7%8C%EB%93%A0%EC%82%AC%EB%9E%8C",
+          "searchQuery": "ai만든사람",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "편식이 아니라 유전자 탓? 고수의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224460070155",
+      "cv": 1,
+      "domains": [
+        {
+          "referrerDomain": "네이버 통합검색_모바일",
+          "isSearchEngine": true,
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ],
+      "queries": [
+        {
+          "referrer": "https://m.search.naver.com/search.naver?ssc=tab.m.all&where=m&query=%EA%B3%A0%EC%88%98+dna",
+          "searchQuery": "고수 dna",
+          "ratio": 1,
+          "metricValue": 1
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "\"10분 만져도 뇌가 바뀐다?\" 강아지 스킨십의 비밀",
+      "content_id": "http://blog.naver.com/lifenknow/224460097354",
+      "cv": 1,
+      "domains": [],
+      "queries": []
+    }
+  ]
+}

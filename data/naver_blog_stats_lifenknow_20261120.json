@@ -1,0 +1,655 @@
+{
+  "blog_id": "lifenknow",
+  "target_date": "2026-11-20",
+  "collected_at": "2026-11-29 22:19:39",
+  "human_paced": true,
+  "today_summary": {
+    "date": "2026-11-20",
+    "cv": 16,
+    "uv": 16,
+    "visit": 16,
+    "avg_duration_sec": 441.8,
+    "cv_friend": 0,
+    "cv_follow": 0,
+    "cv_etc": 16,
+    "neighbor_add": 0,
+    "neighbor_delete": 0
+  },
+  "prev_day_summary": {
+    "date": "2026-11-19",
+    "cv": 19,
+    "uv": 17,
+    "visit": 18,
+    "avg_duration_sec": 199.7,
+    "cv_friend": 0,
+    "cv_follow": 0,
+    "cv_etc": 19,
+    "neighbor_add": 0,
+    "neighbor_delete": 0
+  },
+  "period_15d_summary": {
+    "days": 15,
+    "total_cv": 439,
+    "total_uv": 392,
+    "total_visit": 413,
+    "avg_duration_sec": 247.5
+  },
+  "device_summary": {
+    "mobile_cv": 12,
+    "mobile_pct": 75.0,
+    "pc_cv": 4,
+    "pc_pct": 25.0
+  },
+  "gender_summary": {
+    "female_cv": 7,
+    "female_pct": 58.3,
+    "male_cv": 5,
+    "male_pct": 41.7
+  },
+  "demographics": [
+    {
+      "age_code": "01",
+      "age_group": "0-12세",
+      "female_cv": 0,
+      "female_pct": 0.0,
+      "male_cv": 0,
+      "male_pct": 0.0,
+      "total_cv": 0,
+      "total_pct": 0.0
+    },
+    {
+      "age_code": "02",
+      "age_group": "13-18세",
+      "female_cv": 0,
+      "female_pct": 0.0,
+      "male_cv": 1,
+      "male_pct": 8.3,
+      "total_cv": 1,
+      "total_pct": 8.3
+    },
+    {
+      "age_code": "03",
+      "age_group": "19-24세",
+      "female_cv": 2,
+      "female_pct": 16.7,
+      "male_cv": 0,
+      "male_pct": 0.0,
+      "total_cv": 2,
+      "total_pct": 16.7
+    },
+    {
+      "age_code": "04",
+      "age_group": "25-29세",
+      "female_cv": 0,
+      "female_pct": 0.0,
+      "male_cv": 1,
+      "male_pct": 8.3,
+      "total_cv": 1,
+      "total_pct": 8.3
+    },
+    {
+      "age_code": "05",
+      "age_group": "30-34세",
+      "female_cv": 1,
+      "female_pct": 8.3,
+      "male_cv": 0,
+      "male_pct": 0.0,
+      "total_cv": 1,
+      "total_pct": 8.3
+    },
+    {
+      "age_code": "06",
+      "age_group": "35-39세",
+      "female_cv": 1,
+      "female_pct": 8.3,
+      "male_cv": 1,
+      "male_pct": 8.3,
+      "total_cv": 2,
+      "total_pct": 16.6
+    },
+    {
+      "age_code": "07",
+      "age_group": "40-44세",
+      "female_cv": 1,
+      "female_pct": 8.3,
+      "male_cv": 1,
+      "male_pct": 8.3,
+      "total_cv": 2,
+      "total_pct": 16.6
+    },
+    {
+      "age_code": "08",
+      "age_group": "45-49세",
+      "female_cv": 1,
+      "female_pct": 8.3,
+      "male_cv": 1,
+      "male_pct": 8.3,
+      "total_cv": 2,
+      "total_pct": 16.6
+    },
+    {
+      "age_code": "09",
+      "age_group": "50-54세",
+      "female_cv": 0,
+      "female_pct": 0.0,
+      "male_cv": 0,
+      "male_pct": 0.0,
+      "total_cv": 0,
+      "total_pct": 0.0
+    },
+    {
+      "age_code": "10",
+      "age_group": "55-59세",
+      "female_cv": 0,
+      "female_pct": 0.0,
+      "male_cv": 0,
+      "male_pct": 0.0,
+      "total_cv": 0,
+      "total_pct": 0.0
+    },
+    {
+      "age_code": "11",
+      "age_group": "60세 이상",
+      "female_cv": 1,
+      "female_pct": 8.3,
+      "male_cv": 0,
+      "male_pct": 0.0,
+      "total_cv": 1,
+      "total_pct": 8.3
+    }
+  ],
+  "daily_series": [
+    {
+      "date": "2026-11-20",
+      "cv": 16,
+      "uv": 16,
+      "visit": 16,
+      "avg_duration_sec": 441.8,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 16,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-19",
+      "cv": 19,
+      "uv": 17,
+      "visit": 18,
+      "avg_duration_sec": 199.7,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 19,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-18",
+      "cv": 23,
+      "uv": 22,
+      "visit": 22,
+      "avg_duration_sec": 343.3,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 23,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-17",
+      "cv": 21,
+      "uv": 19,
+      "visit": 19,
+      "avg_duration_sec": 74.6,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 21,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-16",
+      "cv": 26,
+      "uv": 24,
+      "visit": 26,
+      "avg_duration_sec": 84.9,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 26,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-15",
+      "cv": 16,
+      "uv": 14,
+      "visit": 16,
+      "avg_duration_sec": 521.9,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 16,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-14",
+      "cv": 29,
+      "uv": 23,
+      "visit": 28,
+      "avg_duration_sec": 230.5,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 29,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-13",
+      "cv": 24,
+      "uv": 22,
+      "visit": 22,
+      "avg_duration_sec": 198.8,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 24,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-12",
+      "cv": 34,
+      "uv": 29,
+      "visit": 31,
+      "avg_duration_sec": 115.2,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 34,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-11",
+      "cv": 33,
+      "uv": 27,
+      "visit": 30,
+      "avg_duration_sec": 318.2,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 33,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-10",
+      "cv": 35,
+      "uv": 31,
+      "visit": 33,
+      "avg_duration_sec": 201.6,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 35,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-09",
+      "cv": 46,
+      "uv": 44,
+      "visit": 46,
+      "avg_duration_sec": 203.2,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 46,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-08",
+      "cv": 25,
+      "uv": 22,
+      "visit": 23,
+      "avg_duration_sec": 398.8,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 25,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-07",
+      "cv": 51,
+      "uv": 41,
+      "visit": 42,
+      "avg_duration_sec": 208.4,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 51,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    },
+    {
+      "date": "2026-11-06",
+      "cv": 41,
+      "uv": 41,
+      "visit": 41,
+      "avg_duration_sec": 172.2,
+      "cv_friend": 0,
+      "cv_follow": 0,
+      "cv_etc": 41,
+      "neighbor_add": 0,
+      "neighbor_delete": 0
+    }
+  ],
+  "hourly_series": [
+    {
+      "hour": "00시",
+      "cv": 1,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "01시",
+      "cv": 0,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "02시",
+      "cv": 1,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "03시",
+      "cv": 1,
+      "cv_yesterday": 1
+    },
+    {
+      "hour": "04시",
+      "cv": 0,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "05시",
+      "cv": 0,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "06시",
+      "cv": 0,
+      "cv_yesterday": 1
+    },
+    {
+      "hour": "07시",
+      "cv": 0,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "08시",
+      "cv": 2,
+      "cv_yesterday": 1
+    },
+    {
+      "hour": "09시",
+      "cv": 0,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "10시",
+      "cv": 0,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "11시",
+      "cv": 0,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "12시",
+      "cv": 0,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "13시",
+      "cv": 0,
+      "cv_yesterday": 4
+    },
+    {
+      "hour": "14시",
+      "cv": 1,
+      "cv_yesterday": 2
+    },
+    {
+      "hour": "15시",
+      "cv": 1,
+      "cv_yesterday": 1
+    },
+    {
+      "hour": "16시",
+      "cv": 0,
+      "cv_yesterday": 1
+    },
+    {
+      "hour": "17시",
+      "cv": 2,
+      "cv_yesterday": 3
+    },
+    {
+      "hour": "18시",
+      "cv": 0,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "19시",
+      "cv": 2,
+      "cv_yesterday": 2
+    },
+    {
+      "hour": "20시",
+      "cv": 1,
+      "cv_yesterday": 1
+    },
+    {
+      "hour": "21시",
+      "cv": 3,
+      "cv_yesterday": 2
+    },
+    {
+      "hour": "22시",
+      "cv": 1,
+      "cv_yesterday": 0
+    },
+    {
+      "hour": "23시",
+      "cv": 0,
+      "cv_yesterday": 0
+    }
+  ],
+  "post_ranks": [
+    {
+      "rank": 1,
+      "title": "올림픽 오륜기 5가지 색상이 '5대륙'을 뜻한다는 건 오해였다?",
+      "cv": 3,
+      "uri": "http://blog.naver.com/ppkhong1210/224460001188",
+      "created_at": "2026.11.01. 12:20"
+    },
+    {
+      "rank": 1,
+      "title": "AI가 만든 '가짜 사람 얼굴'이 실제 사람보다 더 믿음직스러워 보이는 이유",
+      "cv": 3,
+      "uri": "http://blog.naver.com/ppkhong1210/224460007055",
+      "created_at": "2026.11.01. 12:40"
+    },
+    {
+      "rank": 3,
+      "title": "\"에펠탑 꼭대기에 집이 있다?\" 쥐스타브 에펠의 비밀 아파트",
+      "cv": 2,
+      "uri": "http://blog.naver.com/ppkhong1210/224464053310",
+      "created_at": "2026.11.04. 09:30"
+    },
+    {
+      "rank": 3,
+      "title": "\"짝짝이 다리로 세계 1위?\" 우사인 볼트 세계 신기록의 비밀",
+      "cv": 2,
+      "uri": "http://blog.naver.com/ppkhong1210/224464057776",
+      "created_at": "2026.11.06. 09:40"
+    },
+    {
+      "rank": 5,
+      "title": "자전거가 안 넘어지는 이유가 자이로스코프 효과 때문이라고? 확인해보니",
+      "cv": 1,
+      "uri": "http://blog.naver.com/ppkhong1210/224451824363",
+      "created_at": "2026.10.24. 00:55"
+    },
+    {
+      "rank": 5,
+      "title": "왜 하필 '42.195km' 일까? (1908 런던 올림픽 비화)",
+      "cv": 1,
+      "uri": "http://blog.naver.com/ppkhong1210/224459978974",
+      "created_at": "2026.10.31. 11:46"
+    },
+    {
+      "rank": 5,
+      "title": "매운 음식을 먹을 때 땀이 나고 콧물이 쏟아지는 뇌의 착각 (TRPV1)",
+      "cv": 1,
+      "uri": "http://blog.naver.com/ppkhong1210/224459991176",
+      "created_at": "2026.11.01. 12:10"
+    },
+    {
+      "rank": 5,
+      "title": "\"2,400년 전 배가 그대로?\" 고대 그리스 보물선이 돛대까지 그대로 발견된 이유",
+      "cv": 1,
+      "uri": "http://blog.naver.com/ppkhong1210/224464052402",
+      "created_at": "2026.11.04. 08:30"
+    },
+    {
+      "rank": 5,
+      "title": "\"실수 안 하면 100% 비긴다?\" 천재 게임 '체커' 이야기",
+      "cv": 1,
+      "uri": "http://blog.naver.com/ppkhong1210/224464055018",
+      "created_at": "2026.11.05. 08:30"
+    },
+    {
+      "rank": 5,
+      "title": "꽃이 사람처럼 36도까지 열을 낸다? 스스로 체온을 11도 올리는 시체꽃의 비밀",
+      "cv": 1,
+      "uri": "http://blog.naver.com/ppkhong1210/224469649938",
+      "created_at": "2026.11.11. 07:00"
+    }
+  ],
+  "referrer_domains": [
+    {
+      "domain": "네이버 통합검색_모바일",
+      "cv": 13,
+      "ratio_pct": 81.2,
+      "is_search": true
+    },
+    {
+      "domain": "네이버 통합검색_PC",
+      "cv": 3,
+      "ratio_pct": 18.8,
+      "is_search": true
+    }
+  ],
+  "search_queries": [
+    {
+      "query": "AI 가상합성인물사진",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "TRPV1",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "ai 만든사람",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "ai 얼굴",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "고대 바다 수심",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "시체꽃",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "에펠탑 꼭대기 에디슨",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "에펠탑안에 에디슨과 누구",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "오륜기 대륙",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "오륜기 뜻",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "오륜기 색깔",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "우사인볼트 세계기록",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "우사임볼크 다리",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "자이로스코프 효과",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "체커룰",
+      "cv": 1,
+      "ratio_pct": 6.2
+    },
+    {
+      "query": "풀코스 마라톤 올림픽",
+      "cv": 1,
+      "ratio_pct": 6.2
+    }
+  ],
+  "benchmark_upper_group": {
+    "cv": {
+      "top_avg": 54707.61222,
+      "service_avg": 444.00039485769184,
+      "max": 5217717
+    },
+    "uv": {
+      "top_avg": 41853.8706,
+      "service_avg": 334.90426503165054,
+      "max": 3001690
+    },
+    "visit": {
+      "top_avg": 48460.1518,
+      "service_avg": 383.4024968530177,
+      "max": 4037511
+    },
+    "duration": {
+      "top_avg": 155.76316957287966,
+      "service_avg": 154.25746332511974,
+      "max": 1799.8487850016465
+    }
+  }
+}

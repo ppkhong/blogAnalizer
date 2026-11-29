@@ -1150,10 +1150,15 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
             for r in (curr_data.get("category_comparison") or [])
             if r.get("category")
         }
+        prev_comp_list = (
+            (trends_list[idx + 1].get("data") or {}).get("category_comparison") or []
+            if idx + 1 < len(trends_list)
+            else []
+        )
         prev_comp_map = {
             r.get("category"): r
-            for r in ((trends_list[idx + 1].get("data") or {}).get("category_comparison") or [])
-            if idx + 1 < len(trends_list) and r.get("category")
+            for r in prev_comp_list
+            if r.get("category")
         }
         detailed_ranks = []
         changed_cnt = 0

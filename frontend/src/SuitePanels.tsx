@@ -764,30 +764,42 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
         {brData && brTab === 'my' && brData.my_ranking && (
           <div className="card-box" style={{ marginTop: '1.25rem' }}>
             <h3 className="subsection-title">
-              내 블로그 랭킹 진단: {brData.my_ranking.blog_title} (@{brData.my_ranking.blog_id})
+              내 블로그 실전 체급 진단: {brData.my_ranking.blog_title} (@{brData.my_ranking.blog_id})
             </h3>
             <div className="kpi-grid" style={{ marginTop: '0.85rem' }}>
               <div className="kpi-card highlight">
-                <span className="kpi-label">전체 백분율 순위</span>
-                <strong className="kpi-value">상위 {brData.my_ranking.top_percentile_pct}%</strong>
-                <span className="kpi-sub">전체 {brData.my_ranking.overall_rank.toLocaleString()}위 ({brData.my_ranking.weekly_delta})</span>
+                <span className="kpi-label">실전 블로그 체급 (15단계)</span>
+                <strong className="kpi-value" style={{ fontSize: '1.25rem' }}>{brData.my_ranking.tier_grade}</strong>
+                <span className="kpi-sub">체급 종합 점수: {brData.my_ranking.ranking_score} / 1,000점 (상위 {brData.my_ranking.top_percentile_pct}%)</span>
+              </div>
+              <div className="kpi-card highlight" style={{ borderColor: '#2563eb', background: '#eff6ff' }}>
+                <span className="kpi-label">1페이지 진입 가능 적정 검색량</span>
+                <strong className="kpi-value" style={{ color: '#1d4ed8', fontSize: '1.25rem' }}>
+                  {brData.my_ranking.winnable_volume_range || '월 400 ~ 1,200회'}
+                </strong>
+                <span className="kpi-sub">{brData.my_ranking.winnable_doc_limit || '경쟁 문서수 2,500건 이하 권장'}</span>
               </div>
               <div className="kpi-card">
-                <span className="kpi-label">통합검색 노출 등급</span>
-                <strong className="kpi-value">{brData.my_ranking.tier_grade}</strong>
-                <span className="kpi-sub">실적 점수 {brData.my_ranking.ranking_score.toLocaleString()}점</span>
+                <span className="kpi-label">일평균 조회 · 누적 방문</span>
+                <strong className="kpi-value">{brData.my_ranking.avg_daily_visitors ?? 0}명 / 일</strong>
+                <span className="kpi-sub">누적 {(brData.my_ranking.total_visitors || 0).toLocaleString()}명 · 총 게시글 {brData.my_ranking.total_posts || 0}개</span>
               </div>
               <div className="kpi-card">
-                <span className="kpi-label">통합검색 노출 키워드</span>
-                <strong className="kpi-value">{brData.my_ranking.exposed_keywords_count}개</strong>
-                <span className="kpi-sub">TOP 3 안쪽 {brData.my_ranking.top3_count}개</span>
-              </div>
-              <div className="kpi-card">
-                <span className="kpi-label">평균 노출 순위</span>
-                <strong className="kpi-value">{brData.my_ranking.avg_rank}위</strong>
-                <span className="kpi-sub">주력 분야: {brData.my_ranking.category}</span>
+                <span className="kpi-label">실유입 키워드 최고 검색량</span>
+                <strong className="kpi-value">월 {(brData.my_ranking.max_inflow_kw_volume || 0).toLocaleString()}회</strong>
+                <span className="kpi-sub">확인된 실유입 키워드 {brData.my_ranking.inflow_keywords_count || 0}개 · 검색유입 {brData.my_ranking.search_inflow_ratio_pct || 0}%</span>
               </div>
             </div>
+
+            {brData.my_ranking.score_breakdown && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.6rem', marginTop: '0.85rem', padding: '0.75rem', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', fontSize: '0.84rem' }}>
+                <div><strong>① 트래픽 체급:</strong> {brData.my_ranking.score_breakdown.traffic_score} / {brData.my_ranking.score_breakdown.traffic_max}점</div>
+                <div><strong>② 콘텐츠 축적:</strong> {brData.my_ranking.score_breakdown.content_score} / {brData.my_ranking.score_breakdown.content_max}점</div>
+                <div><strong>③ 유입키워드 검색량:</strong> {brData.my_ranking.score_breakdown.keyword_volume_score} / {brData.my_ranking.score_breakdown.keyword_volume_max}점</div>
+                <div><strong>④ 색인·검색유입 비중:</strong> {brData.my_ranking.score_breakdown.index_inflow_score} / {brData.my_ranking.score_breakdown.index_inflow_max}점</div>
+              </div>
+            )}
+
             <div className="alert-banner pass" style={{ marginTop: '1rem' }}>
               <CheckCircle2 size={18} />
               <span>{brData.my_ranking.improvement_advice}</span>
@@ -806,11 +818,11 @@ export const SuitePanels: React.FC<SuitePanelProps> = ({ activeMenu, apiPost, on
                     <th>블로그명 (ID)</th>
                     <th>주제 분야</th>
                     <th>티어</th>
-                    <th className="num-col">랭킹 점수</th>
+                    <th className="num-col">체급 점수(1000점)</th>
                     <th className="num-col">통합검색 노출 키워드</th>
                     <th className="num-col">TOP 3 키워드</th>
                     <th className="num-col">평균 순위</th>
-                    <th>주간 변동</th>
+                    <th>1P 노출 키워드 (월 검색량)</th>
                   </tr>
                 </thead>
                 <tbody>

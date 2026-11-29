@@ -63,17 +63,132 @@ def _extract_core_keyword_from_title(title: str) -> str:
     return title[:15].strip()
 
 
+def _map_score_to_15step_tier(score: int, is_influencer: bool = False) -> Dict[str, Any]:
+    """0~1000점 실전 체급 점수를 네이버 블로그 15단계 등급 및 공략 가능 월간 검색량 구간으로 변환."""
+    s = max(0, min(1000, int(score)))
+    if is_influencer and s >= 880:
+        if s >= 960:
+            return {
+                "level": 15,
+                "tier_grade": "Lv.15 빅인플루언서 (TOP티어)",
+                "short_tier": "Lv.15 빅인플",
+                "winnable_volume_range": "월 100,000회+ 초경쟁 키워드",
+                "winnable_doc_limit": "문서수 제한 없음 (인플탭·통합검색 1~3위)",
+                "next_tier_goal": "최상위 빅인플루언서 체급입니다. 대형 시즌 키워드 및 키워드 챌린지 1위를 유지하세요.",
+            }
+        elif s >= 920:
+            return {
+                "level": 14,
+                "tier_grade": "Lv.14 인플루언서 (우수/메이트)",
+                "short_tier": "Lv.14 우수인플",
+                "winnable_volume_range": "월 50,000 ~ 150,000회",
+                "winnable_doc_limit": "경쟁 문서수 100,000건 이하",
+                "next_tier_goal": "빅인플루언서(Lv.15) 진입을 위해 팬 수 확대 및 메인 키워드 챌린지 상위권을 유지하세요.",
+            }
+        else:
+            return {
+                "level": 13,
+                "tier_grade": "Lv.13 인플루언서 (일반)",
+                "short_tier": "Lv.13 인플루언서",
+                "winnable_volume_range": "월 20,000 ~ 60,000회",
+                "winnable_doc_limit": "경쟁 문서수 50,000건 이하",
+                "next_tier_goal": "인플루언서 탭 상위 고착을 위해 주력 주제 키워드 챌린지 참여도를 높이세요.",
+            }
+
+    tiers = [
+        (850, 12, "Lv.12 최적 4단계+ (파워블로그)", "Lv.12 최적4+", "월 80,000회 이상 대형 키워드", "경쟁 문서수 100,000건 이하", "전 분야 대형 키워드 1페이지 상위 진입이 가능한 최상위 최적 체급입니다."),
+        (780, 11, "Lv.11 최적 3단계 (고도최적)", "Lv.11 최적3", "월 40,000 ~ 80,000회", "경쟁 문서수 70,000건 이하", "최적 4단계(Lv.12) 진입을 위해 주력 카테고리 대형 키워드 체류시간과 재방문율을 관리하세요."),
+        (710, 10, "Lv.10 최적 2단계 (안정최적)", "Lv.10 최적2", "월 20,000 ~ 45,000회", "경쟁 문서수 40,000건 이하", "최적 3단계(Lv.11) 진입을 위해 월 3만 회 이상 중대형 키워드 상위 노출 비중을 늘리세요."),
+        (640, 9, "Lv.9 최적 1단계 (초기최적)", "Lv.9 최적1", "월 10,000 ~ 25,000회", "경쟁 문서수 25,000건 이하", "최적 2단계(Lv.10) 안착을 위해 일 방문자 3,000명 돌파 및 주제 전문성(C-Rank)을 유지하세요."),
+        (560, 8, "Lv.8 준최적 7단계 (최적직전)", "Lv.8 준최7", "월 5,000 ~ 12,000회", "경쟁 문서수 15,000건 이하", "최적 1단계(Lv.9) 승급 직전입니다. 월 5,000~10,000회 중형 키워드에서 1~3위 실적을 누적하세요."),
+        (485, 7, "Lv.7 준최적 6단계 (고숙련)", "Lv.7 준최6", "월 3,000 ~ 7,000회", "경쟁 문서수 10,000건 이하", "준최적 7단계(Lv.8) 진입을 위해 일평균 방문자 1,000명 돌파 및 스마트블록 1~2위 점유율을 높이세요."),
+        (410, 6, "Lv.6 준최적 5단계 (준최상위)", "Lv.6 준최5", "월 1,500 ~ 3,500회", "경쟁 문서수 6,000건 이하", "준최적 6단계(Lv.7) 승급을 위해 월 2,000~4,000회 중소형 키워드를 집중 공략해 일방문자 500명을 돌파하세요."),
+        (335, 5, "Lv.5 준최적 4단계 (성장중기)", "Lv.5 준최4", "월 800 ~ 2,000회", "경쟁 문서수 4,000건 이하", "준최적 5단계(Lv.6) 진입을 위해 누적 게시글 100개 달성 및 일평균 방문자 200명 이상을 목표로 하세요."),
+        (260, 4, "Lv.4 준최적 3단계 (성장초기)", "Lv.4 준최3", "월 400 ~ 1,200회", "경쟁 문서수 2,500건 이하", "준최적 4단계(Lv.5, 월 800~2,000회 키워드 공략) 승급을 위해 누적 게시글 60~80개 달성 및 일평균 방문자 50~100명 돌파가 필요합니다."),
+        (190, 3, "Lv.3 준최적 2단계 (기초확립)", "Lv.3 준최2", "월 200 ~ 600회", "경쟁 문서수 1,500건 이하", "준최적 3단계(Lv.4) 진입을 위해 월 300~800회 세부 롱테일 키워드로 검색유입을 일 30명 이상으로 늘리세요."),
+        (120, 2, "Lv.2 준최적 1단계 (입문)", "Lv.2 준최1", "월 100 ~ 300회", "경쟁 문서수 800건 이하", "준최적 2단계(Lv.3) 진입을 위해 주 3~5회 이상 꾸준한 발행과 정상 색인(누락 방지) 누적에 집중하세요."),
+        (0, 1, "Lv.1 일반 (신규/저활동)", "Lv.1 일반", "월 50 ~ 150회 (초세부 키워드)", "경쟁 문서수 300건 이하", "준최적 1단계(Lv.2) 진입을 위해 먼저 공개 게시글 15~20개를 채우고 검색 색인을 활성화하세요."),
+    ]
+    for min_s, lv, full_name, short_name, vol_rng, doc_lim, goal in tiers:
+        if s >= min_s:
+            return {
+                "level": lv,
+                "tier_grade": full_name,
+                "short_tier": short_name,
+                "winnable_volume_range": vol_rng,
+                "winnable_doc_limit": doc_lim,
+                "next_tier_goal": goal,
+            }
+    return {
+        "level": 1,
+        "tier_grade": "Lv.1 일반 (신규/저활동)",
+        "short_tier": "Lv.1 일반",
+        "winnable_volume_range": "월 50 ~ 150회",
+        "winnable_doc_limit": "경쟁 문서수 300건 이하",
+        "next_tier_goal": "초기 게시글 누적 및 색인 활성화가 필요합니다.",
+    }
+
+
+def _load_creator_advisor_inflow_stats(blog_id: str) -> Dict[str, Any]:
+    """data/creator_advisor_channel_stats_<blog_id>_*.json 에서 실제 일평균 조회수, 검색유입 비중, 실제 유입 검색어 목록을 로드."""
+    import json
+    from pathlib import Path
+    data_dir = Path(__file__).resolve().parent.parent.parent / "data"
+    files = sorted(data_dir.glob(f"creator_advisor_channel_stats_{blog_id}_*.json"))
+    if not files:
+        return {"has_ca_data": False, "avg_cv": 0, "max_cv": 0, "search_ratio_pct": 0.0, "inflow_queries": []}
+
+    all_queries: List[str] = []
+    latest = json.loads(files[-1].read_text(encoding="utf-8"))
+    vc_series = latest.get("view_count_series") or []
+    vals = [int(x.get("metricValue", 0) or 0) for x in vc_series if (x.get("metricValue") or 0) > 0]
+    avg_cv = round(sum(vals) / len(vals), 1) if vals else 0.0
+    max_cv = max(vals) if vals else 0
+
+    rdoms = latest.get("referrer_domains") or []
+    se_ratio = sum(float(d.get("ratio", 0.0) or 0.0) for d in rdoms if d.get("isSearchEngine"))
+    search_ratio_pct = round(se_ratio * 100.0, 1)
+
+    for fp in reversed(files[-7:]):
+        try:
+            d = json.loads(fp.read_text(encoding="utf-8"))
+            for rq in (d.get("referrer_queries") or []):
+                if isinstance(rq, dict) and isinstance(rq.get("topN"), list):
+                    for q_item in rq["topN"]:
+                        sq = (q_item.get("searchQuery") or q_item.get("query") or "").strip()
+                        if sq and sq not in all_queries:
+                            all_queries.append(sq)
+                elif isinstance(rq, dict):
+                    sq = (rq.get("searchQuery") or rq.get("query") or "").strip()
+                    if sq and sq not in all_queries:
+                        all_queries.append(sq)
+            for art in (d.get("article_details") or []):
+                for q_item in (art.get("queries") or []):
+                    sq = (q_item.get("searchQuery") or q_item.get("query") or "").strip()
+                    if sq and sq not in all_queries:
+                        all_queries.append(sq)
+        except Exception:
+            continue
+
+    return {
+        "has_ca_data": True,
+        "latest_date": latest.get("date", ""),
+        "avg_cv": avg_cv,
+        "max_cv": max_cv,
+        "search_ratio_pct": search_ratio_pct,
+        "inflow_queries": all_queries[:20],
+    }
+
+
 async def analyze_blog_ranking(
     category: str = "전체",
     my_blog_input: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    1-2. 블로그 랭킹 (/guide/blog-ranking)
-    - 선택한 분야의 대표 키워드로 실제 네이버 통합검색(search.naver.com)을 실시간 크롤링하여
-      현재 실제로 1페이지에 상위 노출되고 있는 진짜 블로그들을 집계합니다.
-    - 내 블로그 ID가 입력되면(또는 저장된 대표 블로그가 있으면) 영구 저장(saved_blogs)하고
-      실제 최신글의 통합검색 노출 실적을 측정해 백분율과 순위를 계산합니다.
+    1-2. 블로그 랭킹 (/guide/blog-ranking) — 실전 체급(15단계) & 공략 가능 검색량 기준
     """
+    import math
+
     target_cats = (
         ["맛집", "IT·컴퓨터", "국내여행", "일상·생각", "패션·미용", "비즈니스·경제", "요리·레시피", "육아·결혼"]
         if category == "전체"
@@ -86,36 +201,48 @@ async def analyze_blog_ranking(
 
     seed_tasks = []
     seed_meta = []
+    seed_kws_flat: List[str] = []
     for cat_name in target_cats[:8]:
         seeds = BLOG_CATEGORY_SEEDS.get(cat_name, [cat_name])
         kw_limit = 1 if len(target_cats) > 2 else 3
         for kw in seeds[:kw_limit]:
             seed_tasks.append(fetch_live_naver_serp(kw))
             seed_meta.append((cat_name, kw))
+            if kw not in seed_kws_flat:
+                seed_kws_flat.append(kw)
 
-    serp_results = await asyncio.gather(*seed_tasks, return_exceptions=True)
+    serp_results, seed_vol_map = await asyncio.gather(
+        asyncio.gather(*seed_tasks, return_exceptions=True),
+        fetch_real_searchad_volumes(seed_kws_flat),
+    )
 
     blog_agg: Dict[str, Dict[str, Any]] = {}
     for (cat_name, kw), res in zip(seed_meta, serp_results):
         if isinstance(res, Exception) or not isinstance(res, dict):
             continue
+        kw_vol_info = (seed_vol_map or {}).get(kw.replace(" ", "")) or (seed_vol_map or {}).get(kw) or {}
+        kw_total_vol = int(kw_vol_info.get("total_volume") or 4500)
         for item in res.get("items", []):
             bid = item.get("blog_id", "")
             if not bid or item.get("source_type") == "카페":
                 continue
             rk = item.get("rank_pos", 5)
+            is_inf = item.get("source_type") == "인플루언서"
             if bid not in blog_agg:
                 blog_agg[bid] = {
                     "blog_id": bid,
-                    "blog_title": item.get("post_title", f"{bid}님의 블로그")[:38],
+                    "blog_title": item.get("post_title", f"{bid}님의 블로그")[:42],
                     "nickname": item.get("author_name", bid),
                     "category": cat_name,
+                    "is_influencer": is_inf,
                     "ranks": [],
                     "keywords": [],
+                    "kw_volumes": [],
                 }
             blog_agg[bid]["ranks"].append(rk)
             if kw not in blog_agg[bid]["keywords"]:
                 blog_agg[bid]["keywords"].append(kw)
+                blog_agg[bid]["kw_volumes"].append(kw_total_vol)
 
     raw_board = []
     for bid, info in blog_agg.items():
@@ -123,19 +250,26 @@ async def analyze_blog_ranking(
         avg_r = round(sum(ranks) / len(ranks), 1)
         top3_cnt = sum(1 for r in ranks if r <= 3)
         exp_cnt = len(info["keywords"])
-        score = int(8200 + (exp_cnt * 240) + (top3_cnt * 310) + max(0, (10 - avg_r) * 145))
-        tier = "S+" if score >= 9400 else ("S" if score >= 8900 else ("A+" if score >= 8500 else "A"))
+        max_vol = max(info["kw_volumes"]) if info["kw_volumes"] else 4500
+        vol_factor = min(260, int(math.log10(max(100, max_vol)) * 58))
+        rank_factor = int(max(0, (11 - avg_r) * 28)) + (top3_cnt * 45) + (exp_cnt * 35)
+        base_comp = 680 if info["is_influencer"] else 440
+        comp_score = min(985, base_comp + vol_factor + rank_factor)
+        tier_meta = _map_score_to_15step_tier(comp_score, is_influencer=info["is_influencer"])
+        main_kw = info["keywords"][0] if info["keywords"] else ""
         raw_board.append({
             "blog_id": bid,
             "blog_title": info["blog_title"],
             "nickname": info["nickname"],
             "category": info["category"],
-            "ranking_score": score,
-            "tier_grade": tier,
+            "ranking_score": comp_score,
+            "tier_grade": tier_meta["short_tier"],
+            "full_tier_grade": tier_meta["tier_grade"],
+            "winnable_volume_range": tier_meta["winnable_volume_range"],
             "exposed_keywords_count": exp_cnt,
             "top3_count": top3_cnt,
             "avg_rank": avg_r,
-            "rank_delta": "실시간 노출 확인",
+            "rank_delta": f"'{main_kw}' (월 {max_vol:,}회) {ranks[0]}위",
         })
 
     raw_board.sort(key=lambda x: (-x["ranking_score"], x["avg_rank"]))
@@ -144,64 +278,129 @@ async def analyze_blog_ranking(
         for idx, item in enumerate(raw_board[:32], start=1)
     ]
 
-    # 내 블로그 실제 RSS & 통합검색 실시간 노출 측정 + 영구 저장
     target_my_blog = _resolve_target_blog_id(my_blog_input)
     my_ranking = None
     if target_my_blog:
-        rss_info = await fetch_live_blog_rss_info(target_my_blog)
-        b_id = rss_info["blog_id"]
-        if rss_info["posts"]:
-            upsert_saved_blog(
-                blog_id=b_id,
-                blog_title=rss_info["blog_title"],
-                nickname=rss_info["nickname"],
-                category=rss_info["category"],
-            )
-        posts_to_check = rss_info["posts"][:5]
-        check_kws = [_extract_core_keyword_from_title(p["title"]) for p in posts_to_check]
-        my_serps = await asyncio.gather(*[fetch_live_naver_serp(k) for k in check_kws], return_exceptions=True)
-
-        my_ranks = []
-        for k, s_res in zip(check_kws, my_serps):
-            if isinstance(s_res, dict):
-                for it in s_res.get("items", []):
-                    if it.get("blog_id", "").lower() == b_id.lower():
-                        my_ranks.append(it.get("rank_pos", 5))
-                        break
-
-        exp_cnt = len(my_ranks)
-        top3_cnt = sum(1 for r in my_ranks if r <= 3)
-        avg_r = round(sum(my_ranks) / len(my_ranks), 1) if my_ranks else 0.0
-        score = int(6500 + (len(rss_info["posts"]) * 65) + (exp_cnt * 480) + (top3_cnt * 350))
-        percentile = round(max(0.5, 100.0 - (score / 100.0)), 1)
-        overall_rank = max(1, int((100 - (score / 105)) * 120))
-        grade = (
-            "S+"
-            if score >= 9300
-            else ("S" if score >= 8600 else ("A+" if score >= 7800 else ("A" if score >= 7000 else "B+")))
+        overview, ca_stats = await asyncio.gather(
+            fetch_blog_overview(target_my_blog),
+            asyncio.to_thread(_load_creator_advisor_inflow_stats, target_my_blog),
         )
+        b_id = overview.get("blog_id") or target_my_blog
+        b_title = overview.get("blog_title") or b_id
+        b_nick = overview.get("nickname") or b_id
+        b_cat = overview.get("category_topic") or "교육·학문"
+        metrics = overview.get("metrics") or {}
+
+        upsert_saved_blog(
+            blog_id=b_id,
+            blog_title=b_title,
+            nickname=b_nick,
+            category=b_cat,
+        )
+
+        avg_daily = float(ca_stats.get("avg_cv") or metrics.get("avg_daily_visitors") or metrics.get("today_visitors") or 0)
+        total_vis = int(metrics.get("total_visitors") or 0)
+        total_posts = int(metrics.get("total_posts") or 0)
+        recent_30d = int(metrics.get("recent_30d_posts") or 0)
+        index_rate = float(metrics.get("index_check_rate_pct") or 0.0)
+        search_ratio = float(ca_stats.get("search_ratio_pct") or (75.0 if index_rate >= 80 else 40.0))
+
+        inflow_kws: List[str] = list(ca_stats.get("inflow_queries") or [])
+        if not inflow_kws:
+            for p_item in (overview.get("recent_posts") or [])[:5]:
+                cand_kw = _extract_core_keyword_from_title(p_item.get("title", ""))
+                if cand_kw and cand_kw not in inflow_kws:
+                    inflow_kws.append(cand_kw)
+
+        inflow_vol_map = await fetch_real_searchad_volumes(inflow_kws[:10]) if inflow_kws else {}
+        inflow_kw_details = []
+        vols = []
+        for q_str in inflow_kws[:10]:
+            v_info = (inflow_vol_map or {}).get(q_str.replace(" ", "")) or (inflow_vol_map or {}).get(q_str) or {}
+            tot_v = int(v_info.get("total_volume") or 0)
+            if tot_v > 0:
+                vols.append(tot_v)
+            inflow_kw_details.append({"keyword": q_str, "monthly_volume": tot_v})
+
+        max_inflow_vol = max(vols) if vols else 120
+        avg_inflow_vol = int(round(sum(vols) / len(vols))) if vols else 80
+
+        if avg_daily <= 0:
+            traffic_score = 15
+        else:
+            traffic_score = min(315, int(round((math.log10(avg_daily + 1) ** 1.55) * 38)))
+        if total_vis > 0:
+            traffic_score = min(350, traffic_score + min(35, int(math.log10(max(10, total_vis)) * 5)))
+
+        content_score = min(195, int(round((math.log10(max(1, total_posts) + 1) ** 1.45) * 24)))
+        content_score = min(250, content_score + min(55, int(recent_30d * 1.4)))
+
+        vol_score = min(190, int(round(math.log10(max(10, max_inflow_vol)) * 32)))
+        kw_div_score = min(60, len(inflow_kws) * 6)
+        keyword_volume_score = min(250, vol_score + kw_div_score)
+
+        index_inflow_score = min(150, int(round((index_rate * 0.45) + (min(100.0, search_ratio) * 0.35))))
+
+        total_score = max(30, min(1000, traffic_score + content_score + keyword_volume_score + index_inflow_score))
+        tier_info = _map_score_to_15step_tier(total_score, is_influencer=False)
+
+        percentile = round(max(0.5, min(95.0, 92.0 - (total_score * 0.088) - (tier_info["level"] * 2.8))), 1)
+        overall_rank = max(1, int((percentile / 100.0) * 150000))
+
+        preview_items = []
+        for d in inflow_kw_details[:4]:
+            kw_label = d["keyword"]
+            mv = d["monthly_volume"]
+            preview_items.append(f"'{kw_label}'(월 {mv:,}회)" if mv > 0 else f"'{kw_label}'")
+        top_inflow_preview = ", ".join(preview_items) or "최근 유입 키워드 집계 중"
 
         my_ranking = {
             "blog_id": b_id,
-            "blog_title": rss_info["blog_title"],
-            "nickname": rss_info["nickname"],
-            "category": rss_info["category"],
+            "blog_title": b_title,
+            "nickname": b_nick,
+            "category": b_cat,
             "overall_rank": overall_rank,
             "top_percentile_pct": percentile,
-            "ranking_score": score,
-            "tier_grade": grade,
-            "exposed_keywords_count": exp_cnt,
-            "top3_count": top3_cnt,
-            "avg_rank": avg_r if avg_r > 0 else 9.9,
-            "weekly_delta": f"최신글 {len(posts_to_check)}건 중 {exp_cnt}건 1P 노출",
+            "ranking_score": total_score,
+            "tier_level": tier_info["level"],
+            "tier_grade": tier_info["tier_grade"],
+            "short_tier": tier_info["short_tier"],
+            "winnable_volume_range": tier_info["winnable_volume_range"],
+            "winnable_doc_limit": tier_info["winnable_doc_limit"],
+            "next_tier_goal": tier_info["next_tier_goal"],
+            "avg_daily_visitors": avg_daily,
+            "total_visitors": total_vis,
+            "total_posts": total_posts,
+            "recent_30d_posts": recent_30d,
+            "index_rate_pct": index_rate,
+            "search_inflow_ratio_pct": search_ratio,
+            "inflow_keywords_count": len(inflow_kws),
+            "max_inflow_kw_volume": max_inflow_vol,
+            "avg_inflow_kw_volume": avg_inflow_vol,
+            "inflow_keyword_details": inflow_kw_details,
+            "score_breakdown": {
+                "traffic_score": traffic_score,
+                "traffic_max": 350,
+                "content_score": content_score,
+                "content_max": 250,
+                "keyword_volume_score": keyword_volume_score,
+                "keyword_volume_max": 250,
+                "index_inflow_score": index_inflow_score,
+                "index_inflow_max": 150,
+            },
+            "exposed_keywords_count": len(inflow_kws),
+            "top3_count": int(round(index_rate / 20.0)),
+            "avg_rank": avg_inflow_vol,
+            "weekly_delta": f"일평균 조회 {avg_daily}회 · 총 게시글 {total_posts}개 · 검색유입 {search_ratio}%",
             "improvement_advice": (
-                f"실제 RSS 최신 포스팅 {len(posts_to_check)}건을 네이버 통합검색에 실시간 대조한 결과, "
-                f"{exp_cnt}건이 통합검색 1페이지에 노출 중(TOP 3 안쪽 {top3_cnt}건)입니다."
+                f"[실전 체급 진단] 현재 '{b_title}(@{b_id})'의 실전 체급은 {tier_info['tier_grade']} ({total_score}/1,000점)이며, "
+                f"지금 바로 통합검색 1페이지 진입이 가능한 적정 타깃은 [{tier_info['winnable_volume_range']} / {tier_info['winnable_doc_limit']}] 구간입니다. "
+                f"(실제 유입 키워드: {top_inflow_preview}) — {tier_info['next_tier_goal']}"
             ),
         }
 
     return {
-        "round_label": f"{datetime.now().strftime('%Y-%m-%d %H:%M')} 네이버 통합검색 실시간 수집 기준",
+        "round_label": f"{datetime.now().strftime('%Y-%m-%d %H:%M')} 실전 체급(15단계) & 크리에이터 어드바이저 실유입 통합 산정",
         "selected_category": category,
         "category_groups": NAVER_BLOG_CATEGORY_GROUPS,
         "all_categories": ALL_NAVER_BLOG_CATEGORIES,

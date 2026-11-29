@@ -1,7 +1,8 @@
 {
   "blog_id": "lifenknow",
   "target_date": "2026-11-28",
-  "collected_at": "2026-11-29 15:02:06",
+  "collected_at": "2026-11-29 15:27:41",
+  "human_paced": true,
   "today_summary": {
     "date": "2026-11-28",
     "cv": 15,

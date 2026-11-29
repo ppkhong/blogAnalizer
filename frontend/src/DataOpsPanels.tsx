@@ -1283,19 +1283,62 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
             </div>
 
             <div className="card-box" style={{ marginTop: '1.25rem' }}>
-              <h3 className="subsection-title">🏆 [{tr.target_date}] 네이버 블로그 전체 32개 카테고리 유입량 순위</h3>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.65rem' }}>
+                <h3 className="subsection-title" style={{ margin: 0 }}>
+                  🏆 [{tr.target_date}] 네이버 블로그 전체 32개 카테고리 유입량 순위 &amp; 조회수 지수
+                </h3>
+                <div style={{ fontSize: '0.8rem', color: '#475569' }}>
+                  {tr.compared_prev_date ? (
+                    <span className="pill-badge pass">
+                      비교 기준일({tr.compared_prev_date}) 대비 순위 변동 카테고리: <strong>{tr.changed_category_count ?? 0}개</strong>
+                    </span>
+                  ) : (
+                    <span className="pill-badge">이전 비교 스냅샷 없음</span>
+                  )}
+                </div>
+              </div>
+              <p className="text-muted" style={{ fontSize: '0.82rem', marginTop: 0, marginBottom: '0.75rem' }}>
+                네이버 전체 블로그 기준 1·2위(<strong>맛집</strong> · <strong>패션·미용</strong>)는 규모가 압도적이라 연중 고정적이지만, <strong>3위~32위</strong>는 요일·이슈별로 순위와 조회수 지수(맛집=100 기준 상대 지수)가 매일 변동합니다. 카테고리를 클릭하면 아래 인기 검색어가 해당 주제로 전환됩니다.
+              </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                {catRanks.map((cName: string, i: number) => (
-                  <button
-                    key={cName}
-                    type="button"
-                    className={`pill-badge ${activeCat === cName ? 'pass' : ''}`}
-                    style={{ cursor: 'pointer', border: '1px solid var(--border-subtle)', padding: '0.35rem 0.65rem' }}
-                    onClick={() => setSelectedTrendCat(cName)}
-                  >
-                    <strong>{i + 1}위.</strong> {cName}
-                  </button>
-                ))}
+                {(tr.category_ranks_detail && tr.category_ranks_detail.length > 0
+                  ? tr.category_ranks_detail
+                  : catRanks.map((cName: string, i: number) => ({ rank: i + 1, category: cName, rank_change: 0, cv_index: null }))
+                ).map((item: any) => {
+                  const cName = item.category;
+                  const rChange = Number(item.rank_change || 0);
+                  const cvIdx = item.cv_index;
+                  const cvDiff = item.cv_index_change;
+                  return (
+                    <button
+                      key={cName}
+                      type="button"
+                      className={`pill-badge ${activeCat === cName ? 'pass' : ''}`}
+                      style={{
+                        cursor: 'pointer',
+                        border: activeCat === cName ? '1.5px solid #1d4ed8' : '1px solid var(--border-subtle)',
+                        padding: '0.38rem 0.7rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                      }}
+                      onClick={() => setSelectedTrendCat(cName)}
+                    >
+                      <span><strong>{item.rank}위.</strong> {cName}</span>
+                      {rChange > 0 && (
+                        <span style={{ color: '#16a34a', fontWeight: 700, fontSize: '0.76rem' }}>▲{rChange}</span>
+                      )}
+                      {rChange < 0 && (
+                        <span style={{ color: '#dc2626', fontWeight: 700, fontSize: '0.76rem' }}>▼{Math.abs(rChange)}</span>
+                      )}
+                      {cvIdx !== null && cvIdx !== undefined && (
+                        <span style={{ color: '#64748b', fontSize: '0.74rem' }}>
+                          (지수 {cvIdx}{cvDiff ? (cvDiff > 0 ? `+${cvDiff}` : `${cvDiff}`) : ''})
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

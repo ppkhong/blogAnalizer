@@ -927,13 +927,32 @@ def _normalize_trends_obj(raw_t: Dict[str, Any], file_name: str) -> Dict[str, An
             norm_demo[f"{lbl} ({dk})"] = dv.get("queries") or []
         elif isinstance(dv, list):
             norm_demo[dk] = dv
+
+    comp_list = raw_t.get("category_comparison") or []
+    inflow_ranks = list(raw_t.get("category_inflow_ranks") or [])
+    rank_source = "category-inflow-ranks (검색유입 순위 API)"
+    if not inflow_ranks and comp_list:
+        sorted_comp = sorted(comp_list, key=lambda r: -(r.get("cv_index") or 0))
+        inflow_ranks = [r.get("category") for r in sorted_comp if r.get("category")]
+        rank_source = "category-comparison (조회수 지수 순위 복원)"
+
+    raw_date = str(raw_t.get("target_date") or "")
+    m_date = re.search(r"(\d{4})\D+(\d{1,2})\D+(\d{1,2})", raw_date)
+    clean_date = (
+        f"{int(m_date.group(1)):04d}-{int(m_date.group(2)):02d}-{int(m_date.group(3)):02d}"
+        if m_date
+        else raw_date
+    )
+
     return {
         "file_name": file_name,
-        "target_date": raw_t.get("target_date"),
+        "target_date": clean_date,
         "channel_id": raw_t.get("channel_id"),
         "collected_at": raw_t.get("collected_at"),
         "interest_categories": raw_t.get("interest_categories", []),
-        "category_inflow_ranks": raw_t.get("category_inflow_ranks") or [],
+        "category_inflow_ranks": inflow_ranks,
+        "category_rank_source": rank_source,
+        "category_comparison": comp_list,
         "main_inflow_referrer_domains": raw_t.get("main_inflow_referrer_domains") or [],
         "main_inflow_contents": (raw_t.get("main_inflow_contents") or [])[:20],
         "category_queries": raw_t.get("category_queries") or {},
@@ -1083,7 +1102,7 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
                 try:
                     raw_t = json.loads(p.read_text(encoding="utf-8"))
                     t_summary = _normalize_trends_obj(raw_t, p.name)
-                    t_date = raw_t.get("target_date") or ""
+                    t_date = t_summary.get("target_date") or ""
                     if t_date:
                         collected_trend_dates.append(t_date)
                     trends_list.append({
@@ -1110,6 +1129,59 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
                     latest_mate["_file_name"] = p.name
                 except Exception:
                     pass
+
+    # Compute rank change vs previous available trend snapshot for each date
+    for idx, t_entry in enumerate(trends_list):
+        curr_data = t_entry.get("data") or {}
+        curr_ranks: List[str] = curr_data.get("category_inflow_ranks") or []
+        prev_ranks: List[str] = (
+            (trends_list[idx + 1].get("data") or {}).get("category_inflow_ranks") or []
+            if idx + 1 < len(trends_list)
+            else []
+        )
+        prev_date = (
+            trends_list[idx + 1].get("target_date")
+            if idx + 1 < len(trends_list)
+            else None
+        )
+        prev_pos_map = {c: p_i + 1 for p_i, c in enumerate(prev_ranks)}
+        comp_map = {
+            r.get("category"): r
+            for r in (curr_data.get("category_comparison") or [])
+            if r.get("category")
+        }
+        prev_comp_map = {
+            r.get("category"): r
+            for r in ((trends_list[idx + 1].get("data") or {}).get("category_comparison") or [])
+            if idx + 1 < len(trends_list) and r.get("category")
+        }
+        detailed_ranks = []
+        changed_cnt = 0
+        for r_i, c_name in enumerate(curr_ranks):
+            curr_pos = r_i + 1
+            prev_pos = prev_pos_map.get(c_name)
+            rank_diff = (prev_pos - curr_pos) if prev_pos is not None else 0
+            if rank_diff != 0:
+                changed_cnt += 1
+            c_comp = comp_map.get(c_name) or {}
+            p_comp = prev_comp_map.get(c_name) or {}
+            cv_idx = c_comp.get("cv_index")
+            prev_cv_idx = p_comp.get("cv_index")
+            cv_diff = (cv_idx - prev_cv_idx) if (cv_idx is not None and prev_cv_idx is not None) else None
+            dur_ms = c_comp.get("duration_ms") or 0
+            detailed_ranks.append({
+                "rank": curr_pos,
+                "category": c_name,
+                "group": c_comp.get("group") or "",
+                "prev_rank": prev_pos,
+                "rank_change": rank_diff,
+                "cv_index": cv_idx,
+                "cv_index_change": cv_diff,
+                "avg_duration_sec": round(dur_ms / 1000.0, 1) if dur_ms else None,
+            })
+        curr_data["category_ranks_detail"] = detailed_ranks
+        curr_data["compared_prev_date"] = prev_date
+        curr_data["changed_category_count"] = changed_cnt
 
     coverage = _compute_date_coverage(collected_channel_dates, collected_trend_dates, lookback_days=30)
 

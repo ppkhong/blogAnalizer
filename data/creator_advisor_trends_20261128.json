@@ -1,0 +1,5909 @@
+{
+  "channel_id": "lifenknow",
+  "channel_name": "궁금증 해결소",
+  "service": "naver_blog",
+  "target_date": "2026-11-28",
+  "collected_at": "2026-11-29 15:28 KST",
+  "interest_categories": [
+    "요리·레시피",
+    "IT·컴퓨터",
+    "패션·미용",
+    "비즈니스·경제",
+    "영화",
+    "게임",
+    "국내여행",
+    "세계여행"
+  ],
+  "category_inflow_ranks": [
+    "맛집",
+    "패션·미용",
+    "국내여행",
+    "상품리뷰",
+    "세계여행",
+    "육아·결혼",
+    "일상·생각",
+    "비즈니스·경제",
+    "요리·레시피",
+    "건강·의학",
+    "스타·연예인",
+    "교육·학문",
+    "인테리어·DIY",
+    "IT·컴퓨터",
+    "자동차",
+    "취미",
+    "방송",
+    "스포츠",
+    "게임",
+    "드라마",
+    "영화",
+    "사회·정치",
+    "공연·전시",
+    "문학·책",
+    "반려동물",
+    "음악",
+    "어학·외국어",
+    "만화·애니",
+    "좋은글·이미지",
+    "사진",
+    "원예·재배",
+    "미술·디자인"
+  ],
+  "category_queries": {
+    "요리·레시피": [
+      {
+        "query": "수육 삶는법",
+        "ratio": 0.007192425437007678,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "동치미담그는법",
+        "ratio": 0.0032431971701932707,
+        "rank": 2,
+        "rankChange": 2
+      },
+      {
+        "query": "김장 레시피",
+        "ratio": 0.0029995667213592162,
+        "rank": 3,
+        "rankChange": 0
+      },
+      {
+        "query": "무생채 레시피",
+        "ratio": 0.0020236243403155122,
+        "rank": 4,
+        "rankChange": 2
+      },
+      {
+        "query": "백김치 레시피",
+        "ratio": 0.0019497538835261778,
+        "rank": 5,
+        "rankChange": 2
+      },
+      {
+        "query": "깍두기 레시피",
+        "ratio": 0.0018105364841924326,
+        "rank": 6,
+        "rankChange": 2
+      },
+      {
+        "query": "수육 레시피",
+        "ratio": 0.0017579748130154063,
+        "rank": 7,
+        "rankChange": 9
+      },
+      {
+        "query": "제육볶음 레시피",
+        "ratio": 0.0016379353207327382,
+        "rank": 8,
+        "rankChange": -3
+      },
+      {
+        "query": "파김치 담그는법",
+        "ratio": 0.0014397636145382742,
+        "rank": 9,
+        "rankChange": 13
+      },
+      {
+        "query": "미역국 끓이는법",
+        "ratio": 0.0014376327359770433,
+        "rank": 10,
+        "rankChange": 0
+      },
+      {
+        "query": "백김치 담그는 방법",
+        "ratio": 0.0014014078004361199,
+        "rank": 11,
+        "rankChange": 3
+      },
+      {
+        "query": "보쌈 레시피",
+        "ratio": 0.0013808093076775555,
+        "rank": 12,
+        "rankChange": 14
+      },
+      {
+        "query": "봄동 겉절이",
+        "ratio": 0.001356659350650273,
+        "rank": 13,
+        "rankChange": -4
+      },
+      {
+        "query": "소고기 무국",
+        "ratio": 0.0013033873866195032,
+        "rank": 14,
+        "rankChange": 1
+      },
+      {
+        "query": "닭볶음탕 레시피",
+        "ratio": 0.0012323581012451434,
+        "rank": 15,
+        "rankChange": -4
+      },
+      {
+        "query": "닭볶음탕",
+        "ratio": 0.0012032360942416558,
+        "rank": 16,
+        "rankChange": 4
+      },
+      {
+        "query": "동태탕 끓이는법",
+        "ratio": 0.00116061852301704,
+        "rank": 17,
+        "rankChange": 4
+      },
+      {
+        "query": "갓김치 담그는법",
+        "ratio": 0.0011542258873333475,
+        "rank": 18,
+        "rankChange": 18
+      },
+      {
+        "query": "생강청 만들기",
+        "ratio": 0.0011272347588910908,
+        "rank": 19,
+        "rankChange": -2
+      },
+      {
+        "query": "콩나물무침",
+        "ratio": 0.0011265244660373472,
+        "rank": 20,
+        "rankChange": -8
+      }
+    ],
+    "IT·컴퓨터": [
+      {
+        "query": "피클 ai",
+        "ratio": 0.002179278580862387,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "유튜브 프리미엄",
+        "ratio": 0.0014282201796897147,
+        "rank": 2,
+        "rankChange": 0
+      },
+      {
+        "query": "디즈니 플러스 할인",
+        "ratio": 0.0011057621899196945,
+        "rank": 3,
+        "rankChange": 6
+      },
+      {
+        "query": "쿠팡이츠 고객센터",
+        "ratio": 0.0010856085655590682,
+        "rank": 4,
+        "rankChange": 3
+      },
+      {
+        "query": "유튜브 음원추출",
+        "ratio": 0.000986184018713312,
+        "rank": 5,
+        "rankChange": 0
+      },
+      {
+        "query": "운전면허증 갱신",
+        "ratio": 0.0009028823713560567,
+        "rank": 6,
+        "rankChange": -3
+      },
+      {
+        "query": "케이뱅크 돈나무",
+        "ratio": 0.0008921337716970561,
+        "rank": 7,
+        "rankChange": -1
+      },
+      {
+        "query": "듀오링고 패밀리",
+        "ratio": 0.0008867594718675558,
+        "rank": 8,
+        "rankChange": 0
+      },
+      {
+        "query": "넷플릭스 요금제",
+        "ratio": 0.0007819606251922991,
+        "rank": 9,
+        "rankChange": 4
+      },
+      {
+        "query": "영수증리뷰",
+        "ratio": 0.0007577762759595477,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "클로드 요금제",
+        "ratio": 0.0007268740519399208,
+        "rank": 11,
+        "rankChange": 3
+      },
+      {
+        "query": "클로드",
+        "ratio": 0.0007053768526219193,
+        "rank": 12,
+        "rankChange": -2
+      },
+      {
+        "query": "리만가설",
+        "ratio": 0.0006892539531334184,
+        "rank": 13,
+        "rankChange": 7
+      },
+      {
+        "query": "아이폰 초기화 방법",
+        "ratio": 0.0006785053534744176,
+        "rank": 14,
+        "rankChange": 3
+      },
+      {
+        "query": "알리페이 카드등록",
+        "ratio": 0.0006476031294547907,
+        "rank": 15,
+        "rankChange": 0
+      },
+      {
+        "query": "싸이월드",
+        "ratio": 0.0006274495050941645,
+        "rank": 16,
+        "rankChange": 3
+      },
+      {
+        "query": "피클 초대장",
+        "ratio": 0.000540117132864784,
+        "rank": 17,
+        "rankChange": -6
+      },
+      {
+        "query": "모바일 신분증",
+        "ratio": 0.0005119020587599072,
+        "rank": 18,
+        "rankChange": -2
+      },
+      {
+        "query": "카톡 알림 안뜸",
+        "ratio": 0.0005038406090156567,
+        "rank": 19,
+        "rankChange": -7
+      },
+      {
+        "query": "네이버 영수증 리뷰 쓰기",
+        "ratio": 0.0004863741345697806,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "패션·미용": [
+      {
+        "query": "자라 세일",
+        "ratio": 0.002450357529142149,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "올리브영 세일",
+        "ratio": 0.000775139794990242,
+        "rank": 2,
+        "rankChange": 0
+      },
+      {
+        "query": "자라세일",
+        "ratio": 0.0005628757751806779,
+        "rank": 3,
+        "rankChange": 1
+      },
+      {
+        "query": "유니클로 웜이지팬츠",
+        "ratio": 0.0005262446962613078,
+        "rank": 4,
+        "rankChange": 3
+      },
+      {
+        "query": "유니클로 세실리아반센",
+        "ratio": 0.0004696627618590665,
+        "rank": 5,
+        "rankChange": 3
+      },
+      {
+        "query": "자라 블프",
+        "ratio": 0.00044644127432982297,
+        "rank": 6,
+        "rankChange": -3
+      },
+      {
+        "query": "홀드랩 써마3 단점",
+        "ratio": 0.00043728350459998046,
+        "rank": 7,
+        "rankChange": 4
+      },
+      {
+        "query": "유니클로 세일",
+        "ratio": 0.0004228927235959422,
+        "rank": 8,
+        "rankChange": 2
+      },
+      {
+        "query": "채령 블라우스",
+        "ratio": 0.0004209303443681188,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "마시모두띠 세일",
+        "ratio": 0.0003964006040203263,
+        "rank": 10,
+        "rankChange": 54
+      },
+      {
+        "query": "올영세일",
+        "ratio": 0.0003911675927461306,
+        "rank": 11,
+        "rankChange": -6
+      },
+      {
+        "query": "지그재그",
+        "ratio": 0.000387569897495121,
+        "rank": 12,
+        "rankChange": 20
+      },
+      {
+        "query": "유니클로 감사제 2탄",
+        "ratio": 0.0003591153986916818,
+        "rank": 13,
+        "rankChange": 12
+      },
+      {
+        "query": "px 화장품",
+        "ratio": 0.0003571530194638584,
+        "rank": 14,
+        "rankChange": 4
+      },
+      {
+        "query": "스타벅스 헬로키티",
+        "ratio": 0.0003506117553711137,
+        "rank": 15,
+        "rankChange": 30
+      },
+      {
+        "query": "이세영 라스타 미모",
+        "ratio": 0.0003506117553711137,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "시에 sie",
+        "ratio": 0.0003483223129386531,
+        "rank": 17,
+        "rankChange": 33
+      },
+      {
+        "query": "에르노 패딩",
+        "ratio": 0.00034407049127836904,
+        "rank": 18,
+        "rankChange": 4
+      },
+      {
+        "query": "유니클로",
+        "ratio": 0.00032052194054448826,
+        "rank": 19,
+        "rankChange": 4
+      },
+      {
+        "query": "김혜수",
+        "ratio": 0.00032019487733985104,
+        "rank": 20,
+        "rankChange": 77
+      }
+    ],
+    "비즈니스·경제": [
+      {
+        "query": "케이뱅크 돈나무",
+        "ratio": 0.0033027904286850283,
+        "rank": 1,
+        "rankChange": 2
+      },
+      {
+        "query": "삼성전자 4만원 전망",
+        "ratio": 0.002928426846774277,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "삼성전자 배당금",
+        "ratio": 0.002158399686050955,
+        "rank": 3,
+        "rankChange": -2
+      },
+      {
+        "query": "삼전 배당 인증",
+        "ratio": 0.0015090725077712716,
+        "rank": 4,
+        "rankChange": 77
+      },
+      {
+        "query": "정년연장",
+        "ratio": 0.001034018031415559,
+        "rank": 5,
+        "rankChange": -1
+      },
+      {
+        "query": "DL이앤씨 부진",
+        "ratio": 0.0008913725976185312,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "개미 분노 코스피",
+        "ratio": 0.0008829816897481178,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "이주완 애널리스트",
+        "ratio": 0.0008707180551682828,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "로또",
+        "ratio": 0.0008552271483305966,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "김구라 현대차 투자",
+        "ratio": 0.000831345333622497,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "이해욱",
+        "ratio": 0.0008235998802036538,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "dl이앤씨",
+        "ratio": 0.0007622817073044789,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "금시세",
+        "ratio": 0.0007422726193058009,
+        "rank": 13,
+        "rankChange": 4
+      },
+      {
+        "query": "임찬규 손새은 결혼",
+        "ratio": 0.0006932180809864609,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "고향사랑기부제",
+        "ratio": 0.000680954446406626,
+        "rank": 15,
+        "rankChange": 4
+      },
+      {
+        "query": "이해욱 프로필",
+        "ratio": 0.000671272629633072,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "삼성전자 반등 속 경고",
+        "ratio": 0.0006648180851173694,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "펩트론",
+        "ratio": 0.0006628817217626587,
+        "rank": 18,
+        "rankChange": -7
+      },
+      {
+        "query": "청년미래적금",
+        "ratio": 0.0006609453584079479,
+        "rank": 19,
+        "rankChange": -14
+      },
+      {
+        "query": "코스피 증안펀드 투입",
+        "ratio": 0.000653845359440675,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "영화": [
+      {
+        "query": "영화 폭설 결말",
+        "ratio": 0.010464693560765622,
+        "rank": 1,
+        "rankChange": 5
+      },
+      {
+        "query": "폭설 정보",
+        "ratio": 0.008266155790348362,
+        "rank": 2,
+        "rankChange": 1
+      },
+      {
+        "query": "가능한 사랑 해석",
+        "ratio": 0.007914158929467908,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "가능한 사랑 정보",
+        "ratio": 0.005268412032522202,
+        "rank": 4,
+        "rankChange": 1
+      },
+      {
+        "query": "슬픈 열대 정보",
+        "ratio": 0.004472091265284454,
+        "rank": 5,
+        "rankChange": 5
+      },
+      {
+        "query": "넷플릭스 영화 추천",
+        "ratio": 0.0038142610662619666,
+        "rank": 6,
+        "rankChange": 9
+      },
+      {
+        "query": "마블 영화 순서",
+        "ratio": 0.0033814780405892774,
+        "rank": 7,
+        "rankChange": 4
+      },
+      {
+        "query": "넷플릭스 추천",
+        "ratio": 0.0030814151427895464,
+        "rank": 8,
+        "rankChange": 4
+      },
+      {
+        "query": "폭설 영화",
+        "ratio": 0.0029486950149165882,
+        "rank": 9,
+        "rankChange": 5
+      },
+      {
+        "query": "내가 잠들기 전에",
+        "ratio": 0.002790007905503269,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "헥스 쿠키",
+        "ratio": 0.002787122685332118,
+        "rank": 11,
+        "rankChange": 21
+      },
+      {
+        "query": "듄 ott",
+        "ratio": 0.0027813522449898153,
+        "rank": 12,
+        "rankChange": 10
+      },
+      {
+        "query": "백룸 해석",
+        "ratio": 0.0026399764566034036,
+        "rank": 13,
+        "rankChange": 12
+      },
+      {
+        "query": "폭설",
+        "ratio": 0.002524567649757353,
+        "rank": 14,
+        "rankChange": 3
+      },
+      {
+        "query": "헥스 마녀왕국 쿠키",
+        "ratio": 0.0024408962647939664,
+        "rank": 15,
+        "rankChange": 11
+      },
+      {
+        "query": "가능한 사랑",
+        "ratio": 0.002406273622740151,
+        "rank": 16,
+        "rankChange": -9
+      },
+      {
+        "query": "슬픈열대",
+        "ratio": 0.002290864815894101,
+        "rank": 17,
+        "rankChange": -8
+      },
+      {
+        "query": "내가 잠들기 전에 정보",
+        "ratio": 0.0022331604124710756,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "헥스 마녀왕국",
+        "ratio": 0.0021754560090480506,
+        "rank": 19,
+        "rankChange": 2
+      },
+      {
+        "query": "세계의 주인 정보",
+        "ratio": 0.0021668003485345966,
+        "rank": 20,
+        "rankChange": -16
+      }
+    ],
+    "게임": [
+      {
+        "query": "포켓몬고 메가픽시",
+        "ratio": 0.0023497097034549195,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "올팜 맞팜",
+        "ratio": 0.002288960052765411,
+        "rank": 2,
+        "rankChange": 1
+      },
+      {
+        "query": "메가픽시",
+        "ratio": 0.0014493130950211323,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "메이플키우기 쿠폰",
+        "ratio": 0.0014102597481493054,
+        "rank": 4,
+        "rankChange": 3
+      },
+      {
+        "query": "픽시 졸업스킬",
+        "ratio": 0.0013950723354769282,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "밸런스게임",
+        "ratio": 0.0013907330747133918,
+        "rank": 6,
+        "rankChange": 5
+      },
+      {
+        "query": "포커 족보",
+        "ratio": 0.0013733760316592466,
+        "rank": 7,
+        "rankChange": 12
+      },
+      {
+        "query": "섯다 족보",
+        "ratio": 0.0012822515556249838,
+        "rank": 8,
+        "rankChange": 41
+      },
+      {
+        "query": "아주르 프로밀리아",
+        "ratio": 0.0012149930137901708,
+        "rank": 9,
+        "rankChange": -7
+      },
+      {
+        "query": "무신사 플스5",
+        "ratio": 0.0011672611453912712,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "gta6",
+        "ratio": 0.0011238685377559078,
+        "rank": 11,
+        "rankChange": 4
+      },
+      {
+        "query": "아주르 프로밀리아 티어",
+        "ratio": 0.00109783297317469,
+        "rank": 12,
+        "rankChange": -3
+      },
+      {
+        "query": "gta6 pc",
+        "ratio": 0.0010826455605023129,
+        "rank": 13,
+        "rankChange": -8
+      },
+      {
+        "query": "탕탕에이스 쿠폰",
+        "ratio": 0.001071797408593472,
+        "rank": 14,
+        "rankChange": 11
+      },
+      {
+        "query": "운빨존많겜 티어",
+        "ratio": 0.001056609995921095,
+        "rank": 15,
+        "rankChange": 5
+      },
+      {
+        "query": "포켓몬 레조넌스",
+        "ratio": 0.0010522707351575586,
+        "rank": 16,
+        "rankChange": 2
+      },
+      {
+        "query": "사과게임",
+        "ratio": 0.001045761844012254,
+        "rank": 17,
+        "rankChange": -9
+      },
+      {
+        "query": "템빨 쿠폰",
+        "ratio": 0.0010240655401945725,
+        "rank": 18,
+        "rankChange": -14
+      },
+      {
+        "query": "아주르 프로밀리아 쿠폰",
+        "ratio": 0.0010110477579039635,
+        "rank": 19,
+        "rankChange": -13
+      },
+      {
+        "query": "닌텐도 스위치2",
+        "ratio": 0.0009958603452315863,
+        "rank": 20,
+        "rankChange": 14
+      }
+    ],
+    "국내여행": [
+      {
+        "query": "부산 크리스마스 빌리지",
+        "ratio": 0.0013563380125025026,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "해운대 빛축제",
+        "ratio": 0.0009267035216124224,
+        "rank": 2,
+        "rankChange": 2
+      },
+      {
+        "query": "파주장단콩축제",
+        "ratio": 0.0008005244599675202,
+        "rank": 3,
+        "rankChange": 9
+      },
+      {
+        "query": "국내 온천 여행",
+        "ratio": 0.0007706307979800227,
+        "rank": 4,
+        "rankChange": -2
+      },
+      {
+        "query": "포천 신북온천",
+        "ratio": 0.000628809703899802,
+        "rank": 5,
+        "rankChange": 3
+      },
+      {
+        "query": "남대문시장",
+        "ratio": 0.000609691664256635,
+        "rank": 6,
+        "rankChange": 4
+      },
+      {
+        "query": "용산 아이파크몰",
+        "ratio": 0.0005620703655091099,
+        "rank": 7,
+        "rankChange": -2
+      },
+      {
+        "query": "여주 루덴시아",
+        "ratio": 0.0005509471424439946,
+        "rank": 8,
+        "rankChange": -2
+      },
+      {
+        "query": "의왕 롯데아울렛",
+        "ratio": 0.0004908122177482147,
+        "rank": 9,
+        "rankChange": 27
+      },
+      {
+        "query": "서울 가볼만한곳",
+        "ratio": 0.00048316500189094793,
+        "rank": 10,
+        "rankChange": 13
+      },
+      {
+        "query": "속초 가볼만한곳",
+        "ratio": 0.00048316500189094793,
+        "rank": 11,
+        "rankChange": -2
+      },
+      {
+        "query": "잠실 크리스마스 마켓",
+        "ratio": 0.0004796889946830994,
+        "rank": 12,
+        "rankChange": -1
+      },
+      {
+        "query": "화성 율암온천",
+        "ratio": 0.0004682181708971992,
+        "rank": 13,
+        "rankChange": 4
+      },
+      {
+        "query": "더현대 크리스마스",
+        "ratio": 0.0004355437031434228,
+        "rank": 14,
+        "rankChange": -7
+      },
+      {
+        "query": "울산 크리스마스 마켓",
+        "ratio": 0.00043415330026028344,
+        "rank": 15,
+        "rankChange": 25
+      },
+      {
+        "query": "광안리 드론쇼",
+        "ratio": 0.00042615848368223174,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "이천 시몬스 테라스",
+        "ratio": 0.00039348401592845543,
+        "rank": 17,
+        "rankChange": 7
+      },
+      {
+        "query": "이천 테르메덴",
+        "ratio": 0.0003799275878178461,
+        "rank": 18,
+        "rankChange": -5
+      },
+      {
+        "query": "부산 가볼만한곳",
+        "ratio": 0.0003750611777268581,
+        "rank": 19,
+        "rankChange": -5
+      },
+      {
+        "query": "울산대공원 크리스마스",
+        "ratio": 0.00036115714889546396,
+        "rank": 20,
+        "rankChange": 26
+      }
+    ],
+    "세계여행": [
+      {
+        "query": "돈키호테 추천템",
+        "ratio": 0.0014852861349496523,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "비짓재팬",
+        "ratio": 0.0009608094251057229,
+        "rank": 2,
+        "rankChange": 0
+      },
+      {
+        "query": "후쿠오카 여행",
+        "ratio": 0.000446303755372895,
+        "rank": 3,
+        "rankChange": 0
+      },
+      {
+        "query": "돈키호테 할인쿠폰",
+        "ratio": 0.00037211921694630117,
+        "rank": 4,
+        "rankChange": 3
+      },
+      {
+        "query": "비짓재팬웹",
+        "ratio": 0.0003095010850485849,
+        "rank": 5,
+        "rankChange": 7
+      },
+      {
+        "query": "대마도 마운자로",
+        "ratio": 0.00030551266900414437,
+        "rank": 6,
+        "rankChange": 15
+      },
+      {
+        "query": "후쿠오카 쇼핑",
+        "ratio": 0.0003047149857952563,
+        "rank": 7,
+        "rankChange": 2
+      },
+      {
+        "query": "비짓재팬 등록방법",
+        "ratio": 0.00029633931210193117,
+        "rank": 8,
+        "rankChange": 2
+      },
+      {
+        "query": "중국 입국신고서",
+        "ratio": 0.00028477290557305364,
+        "rank": 9,
+        "rankChange": -5
+      },
+      {
+        "query": "후쿠오카 가볼만한곳",
+        "ratio": 0.0002779925982975047,
+        "rank": 10,
+        "rankChange": 4
+      },
+      {
+        "query": "파라타항공",
+        "ratio": 0.00027240881583528797,
+        "rank": 11,
+        "rankChange": 15
+      },
+      {
+        "query": "대만 여행",
+        "ratio": 0.0002696169246041796,
+        "rank": 12,
+        "rankChange": 6
+      },
+      {
+        "query": "대만 입국신고서",
+        "ratio": 0.000257252834866414,
+        "rank": 13,
+        "rankChange": -5
+      },
+      {
+        "query": "대마도 여행",
+        "ratio": 0.00025605631005308184,
+        "rank": 14,
+        "rankChange": 6
+      },
+      {
+        "query": "중국 무비자 2027",
+        "ratio": 0.00025246673561308533,
+        "rank": 15,
+        "rankChange": -10
+      },
+      {
+        "query": "칼디 추천템",
+        "ratio": 0.00025087136919530915,
+        "rank": 16,
+        "rankChange": -1
+      },
+      {
+        "query": "돈키호테 쇼핑리스트",
+        "ratio": 0.0002353165466219911,
+        "rank": 17,
+        "rankChange": 6
+      },
+      {
+        "query": "일본 면세 방법",
+        "ratio": 0.000234518863413103,
+        "rank": 18,
+        "rankChange": -7
+      },
+      {
+        "query": "후쿠오카 슬림클리닉",
+        "ratio": 0.000234518863413103,
+        "rank": 19,
+        "rankChange": 0
+      },
+      {
+        "query": "트립닷컴 할인코드",
+        "ratio": 0.00022813739774199814,
+        "rank": 20,
+        "rankChange": -4
+      }
+    ],
+    "맛집": [
+      {
+        "query": "한정선",
+        "ratio": 0.00037751561860663074,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "양학동 과메기",
+        "ratio": 0.00035387079748371014,
+        "rank": 2,
+        "rankChange": 13
+      },
+      {
+        "query": "메가커피 어묵탕",
+        "ratio": 0.0003380407901217548,
+        "rank": 3,
+        "rankChange": 7
+      },
+      {
+        "query": "동네한바퀴 원기탕",
+        "ratio": 0.000334634332841334,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "아웃백 런치메뉴",
+        "ratio": 0.00026730670659301774,
+        "rank": 5,
+        "rankChange": 12
+      },
+      {
+        "query": "차백도 메뉴 추천",
+        "ratio": 0.0002560854355516317,
+        "rank": 6,
+        "rankChange": -4
+      },
+      {
+        "query": "성심당",
+        "ratio": 0.00024626682339041887,
+        "rank": 7,
+        "rankChange": 0
+      },
+      {
+        "query": "성심당 빵 추천",
+        "ratio": 0.0002192155449870775,
+        "rank": 8,
+        "rankChange": -4
+      },
+      {
+        "query": "이삭토스트",
+        "ratio": 0.00020278439810504794,
+        "rank": 9,
+        "rankChange": 14
+      },
+      {
+        "query": "kfc 1+1",
+        "ratio": 0.00019897718114457767,
+        "rank": 10,
+        "rankChange": -5
+      },
+      {
+        "query": "올기",
+        "ratio": 0.0001983760416245034,
+        "rank": 11,
+        "rankChange": -8
+      },
+      {
+        "query": "서울역 한정선",
+        "ratio": 0.00019076160770356289,
+        "rank": 12,
+        "rankChange": -4
+      },
+      {
+        "query": "메가커피 메뉴",
+        "ratio": 0.00017933995682215207,
+        "rank": 13,
+        "rankChange": 11
+      },
+      {
+        "query": "bhc 알싹킹",
+        "ratio": 0.00017012248418101354,
+        "rank": 14,
+        "rankChange": 4
+      },
+      {
+        "query": "고디바 모찌",
+        "ratio": 0.0001699221043409888,
+        "rank": 15,
+        "rankChange": -2
+      },
+      {
+        "query": "던킨 네이버페이",
+        "ratio": 0.0001645118486603205,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "동네한바퀴원기탕",
+        "ratio": 0.00016170653089997398,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "남겨서뭐하게 제주",
+        "ratio": 0.00015950235265970174,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "코스트코 추천상품",
+        "ratio": 0.00015569513569923147,
+        "rank": 19,
+        "rankChange": 10
+      },
+      {
+        "query": "하이디라오",
+        "ratio": 0.00015248905825883546,
+        "rank": 20,
+        "rankChange": -9
+      }
+    ],
+    "상품리뷰": [
+      {
+        "query": "스타벅스 북커버",
+        "ratio": 0.0006845039734907431,
+        "rank": 1,
+        "rankChange": 1
+      },
+      {
+        "query": "세븐일레븐 키티 다이어리",
+        "ratio": 0.000683329195504203,
+        "rank": 2,
+        "rankChange": 51
+      },
+      {
+        "query": "슈 외모 변화",
+        "ratio": 0.0005666345821745453,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "볶음너구리 매콤마요",
+        "ratio": 0.0005662429895123653,
+        "rank": 4,
+        "rankChange": -3
+      },
+      {
+        "query": "설빙 네이버페이",
+        "ratio": 0.0005662429895123653,
+        "rank": 5,
+        "rankChange": 2
+      },
+      {
+        "query": "스타벅스 헬로키티",
+        "ratio": 0.0004252696311275441,
+        "rank": 6,
+        "rankChange": -1
+      },
+      {
+        "query": "코스트코 추천상품",
+        "ratio": 0.00041038910996470183,
+        "rank": 7,
+        "rankChange": 2
+      },
+      {
+        "query": "코스트코 회원권",
+        "ratio": 0.00038571877224735814,
+        "rank": 8,
+        "rankChange": 9
+      },
+      {
+        "query": "코스트코 할인",
+        "ratio": 0.00036809710244925547,
+        "rank": 9,
+        "rankChange": -5
+      },
+      {
+        "query": "도와줘요 호빵맨",
+        "ratio": 0.000358307285894754,
+        "rank": 10,
+        "rankChange": 14
+      },
+      {
+        "query": "맥도날드 해피밀",
+        "ratio": 0.0003524333959620531,
+        "rank": 11,
+        "rankChange": 48
+      },
+      {
+        "query": "설빙 50%",
+        "ratio": 0.00035204180329987306,
+        "rank": 12,
+        "rankChange": 32
+      },
+      {
+        "query": "트레이더스",
+        "ratio": 0.0003469510986915323,
+        "rank": 13,
+        "rankChange": 13
+      },
+      {
+        "query": "스타벅스 코듀로이백",
+        "ratio": 0.00034029402343447126,
+        "rank": 14,
+        "rankChange": -8
+      },
+      {
+        "query": "빕스",
+        "ratio": 0.0003007431645542853,
+        "rank": 15,
+        "rankChange": 8
+      },
+      {
+        "query": "세븐일레븐 헬로키티 다이어리",
+        "ratio": 0.0002944776819594044,
+        "rank": 16,
+        "rankChange": 62
+      },
+      {
+        "query": "칸초호빵",
+        "ratio": 0.00028899538468888357,
+        "rank": 17,
+        "rankChange": -7
+      },
+      {
+        "query": "스타벅스 프리퀀시",
+        "ratio": 0.00028038034612092223,
+        "rank": 18,
+        "rankChange": -4
+      },
+      {
+        "query": "트레이더스 추천",
+        "ratio": 0.0002568847863901187,
+        "rank": 19,
+        "rankChange": 16
+      },
+      {
+        "query": "노브랜드 추천상품",
+        "ratio": 0.00024866134048433746,
+        "rank": 20,
+        "rankChange": 10
+      }
+    ],
+    "육아·결혼": [
+      {
+        "query": "코스트코 회원권",
+        "ratio": 0.0006755495892455977,
+        "rank": 1,
+        "rankChange": 3
+      },
+      {
+        "query": "블루래빗 패밀리세일",
+        "ratio": 0.0006389030733407687,
+        "rank": 2,
+        "rankChange": 28
+      },
+      {
+        "query": "임신 극초기증상",
+        "ratio": 0.00041420206792431723,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "산후조리원 보험",
+        "ratio": 0.0003384980811209205,
+        "rank": 4,
+        "rankChange": 40
+      },
+      {
+        "query": "보나츠",
+        "ratio": 0.00027147353229498326,
+        "rank": 5,
+        "rankChange": -4
+      },
+      {
+        "query": "얼쓰빕",
+        "ratio": 0.00021746814043523523,
+        "rank": 6,
+        "rankChange": 2
+      },
+      {
+        "query": "한화 산후조리원 보험",
+        "ratio": 0.00020782432046028023,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "RSV바이러스",
+        "ratio": 0.00020107364647781173,
+        "rank": 8,
+        "rankChange": 8
+      },
+      {
+        "query": "허글비 아기띠",
+        "ratio": 0.00019914488248282074,
+        "rank": 9,
+        "rankChange": -6
+      },
+      {
+        "query": "스타벅스 프리퀀시 가방",
+        "ratio": 0.00018564353451788374,
+        "rank": 10,
+        "rankChange": 0
+      },
+      {
+        "query": "베스킨라빈스 할인",
+        "ratio": 0.00017455314154668549,
+        "rank": 11,
+        "rankChange": 82
+      },
+      {
+        "query": "축의금 봉투 이름",
+        "ratio": 0.00017214218655294675,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "초기이유식 식단표",
+        "ratio": 0.0001687668495617125,
+        "rank": 13,
+        "rankChange": -2
+      },
+      {
+        "query": "착상혈",
+        "ratio": 0.00016249836657799175,
+        "rank": 14,
+        "rankChange": 4
+      },
+      {
+        "query": "육아휴직 급여",
+        "ratio": 0.000162016175579244,
+        "rank": 15,
+        "rankChange": -6
+      },
+      {
+        "query": "왼쪽 아랫배 통증",
+        "ratio": 0.00015671207459301873,
+        "rank": 16,
+        "rankChange": -4
+      },
+      {
+        "query": "코스트코",
+        "ratio": 0.000156229883594271,
+        "rank": 17,
+        "rankChange": 38
+      },
+      {
+        "query": "아뜰리에슈 블랭킷",
+        "ratio": 0.00014513949062307273,
+        "rank": 18,
+        "rankChange": 4
+      },
+      {
+        "query": "수원 베이비페어",
+        "ratio": 0.00014417510862557725,
+        "rank": 19,
+        "rankChange": 8
+      },
+      {
+        "query": "아기 뒤집기 시기",
+        "ratio": 0.00014369291762682948,
+        "rank": 20,
+        "rankChange": -5
+      }
+    ],
+    "일상·생각": [
+      {
+        "query": "스타벅스 프리퀀시",
+        "ratio": 0.0007801994512370485,
+        "rank": 1,
+        "rankChange": 3
+      },
+      {
+        "query": "이마트 고래잇 12월",
+        "ratio": 0.0005970517593837688,
+        "rank": 2,
+        "rankChange": 5
+      },
+      {
+        "query": "이진우 저서 가격",
+        "ratio": 0.00040273060091875043,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "지그재그 포인트 뽑기",
+        "ratio": 0.0003886423169300366,
+        "rank": 4,
+        "rankChange": 4
+      },
+      {
+        "query": "지그재그 포인트",
+        "ratio": 0.00037406823004516025,
+        "rank": 5,
+        "rankChange": 4
+      },
+      {
+        "query": "스타벅스 북커버",
+        "ratio": 0.0003701818068758599,
+        "rank": 6,
+        "rankChange": 32
+      },
+      {
+        "query": "지그재그 뽑기",
+        "ratio": 0.00034783487365238274,
+        "rank": 7,
+        "rankChange": 7
+      },
+      {
+        "query": "칸초호빵",
+        "ratio": 0.0003458916620677326,
+        "rank": 8,
+        "rankChange": 3
+      },
+      {
+        "query": "지그재그",
+        "ratio": 0.0003405478302099446,
+        "rank": 9,
+        "rankChange": 15
+      },
+      {
+        "query": "100일의 거짓말",
+        "ratio": 0.0003366614070406442,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "승리 와이프",
+        "ratio": 0.0003284027578058809,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "스카프 아저씨",
+        "ratio": 0.0003172292911941424,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "지하철 파업",
+        "ratio": 0.0003099422477517042,
+        "rank": 13,
+        "rankChange": -10
+      },
+      {
+        "query": "코스트코 할인",
+        "ratio": 0.0003045984158939162,
+        "rank": 14,
+        "rankChange": 72
+      },
+      {
+        "query": "베라 토스페이",
+        "ratio": 0.00029196754059369,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "홍민기 전 연인 실종",
+        "ratio": 0.00027010641026637544,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "스타벅스 다이어리 2027",
+        "ratio": 0.00025941874655079945,
+        "rank": 17,
+        "rankChange": 4
+      },
+      {
+        "query": "케이뱅크 돈나무",
+        "ratio": 0.00025844714075847435,
+        "rank": 18,
+        "rankChange": 0
+      },
+      {
+        "query": "지수 엠버서더",
+        "ratio": 0.00024678787125057325,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "맥도날드 맥모닝 시간",
+        "ratio": 0.00023852922201580997,
+        "rank": 20,
+        "rankChange": 47
+      }
+    ],
+    "건강·의학": [
+      {
+        "query": "독감 증상",
+        "ratio": 0.001869757424183992,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "췌장암 증상",
+        "ratio": 0.0007443620540082011,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "마그네슘 효능",
+        "ratio": 0.0007204993614805339,
+        "rank": 3,
+        "rankChange": 2
+      },
+      {
+        "query": "독감증상",
+        "ratio": 0.0007097226616293292,
+        "rank": 4,
+        "rankChange": 0
+      },
+      {
+        "query": "a형 독감",
+        "ratio": 0.0006912483190272642,
+        "rank": 5,
+        "rankChange": -2
+      },
+      {
+        "query": "일본 마운자로 가격",
+        "ratio": 0.0006712344478750273,
+        "rank": 6,
+        "rankChange": 4
+      },
+      {
+        "query": "a형 독감 증상",
+        "ratio": 0.0006450624625221018,
+        "rank": 7,
+        "rankChange": -1
+      },
+      {
+        "query": "보건증 발급",
+        "ratio": 0.0005927184918162511,
+        "rank": 8,
+        "rankChange": -6
+      },
+      {
+        "query": "당뇨 초기증상",
+        "ratio": 0.0005834813205152186,
+        "rank": 9,
+        "rankChange": -2
+      },
+      {
+        "query": "대상포진증상",
+        "ratio": 0.0004995770145308403,
+        "rank": 10,
+        "rankChange": 4
+      },
+      {
+        "query": "왼쪽 옆구리 통증",
+        "ratio": 0.0004834119647540334,
+        "rank": 11,
+        "rankChange": 1
+      },
+      {
+        "query": "편도결석 빼는법",
+        "ratio": 0.0004610888007765382,
+        "rank": 12,
+        "rankChange": -4
+      },
+      {
+        "query": "콜라비효능",
+        "ratio": 0.00045031210092533365,
+        "rank": 13,
+        "rankChange": 40
+      },
+      {
+        "query": "오른쪽 옆구리 통증",
+        "ratio": 0.00043337728687344073,
+        "rank": 14,
+        "rankChange": -1
+      },
+      {
+        "query": "왼쪽 아랫배 통증",
+        "ratio": 0.0004133634157212037,
+        "rank": 15,
+        "rankChange": 1
+      },
+      {
+        "query": "독감",
+        "ratio": 0.00039181001601879456,
+        "rank": 16,
+        "rankChange": -7
+      },
+      {
+        "query": "간에 좋은 음식",
+        "ratio": 0.0003841123732679342,
+        "rank": 17,
+        "rankChange": 2
+      },
+      {
+        "query": "마운자로 가격",
+        "ratio": 0.00038103331616759,
+        "rank": 18,
+        "rankChange": -1
+      },
+      {
+        "query": "오른쪽 가슴 통증",
+        "ratio": 0.00036640779494095526,
+        "rank": 19,
+        "rankChange": 13
+      },
+      {
+        "query": "혈압 낮추는법",
+        "ratio": 0.0003640985021156971,
+        "rank": 20,
+        "rankChange": -9
+      }
+    ],
+    "스타·연예인": [
+      {
+        "query": "슈 외모 변화",
+        "ratio": 0.02126011491140992,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "승리 와이프",
+        "ratio": 0.021058944740246065,
+        "rank": 2,
+        "rankChange": 0
+      },
+      {
+        "query": "홍민기 전 여자친구 실종 수색",
+        "ratio": 0.011842718767860904,
+        "rank": 3,
+        "rankChange": 19
+      },
+      {
+        "query": "승리 아내 임신과 혼인신고",
+        "ratio": 0.008716120687061938,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "손연재 부부 30억 기부",
+        "ratio": 0.008666298168035377,
+        "rank": 5,
+        "rankChange": -4
+      },
+      {
+        "query": "홍민기 전 연인 실종",
+        "ratio": 0.008370183196462414,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "지나 외모 변화 해명",
+        "ratio": 0.007976303281893932,
+        "rank": 7,
+        "rankChange": 43
+      },
+      {
+        "query": "임찬규 손새은 결혼",
+        "ratio": 0.007649166741870469,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "슈 비주얼 변화",
+        "ratio": 0.005730529735583431,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "승리 임신한 아내와 입국",
+        "ratio": 0.005681647264085672,
+        "rank": 10,
+        "rankChange": 22
+      },
+      {
+        "query": "홍민기 전 연인",
+        "ratio": 0.005632764792587913,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "곽시양 유지애 오늘 결혼",
+        "ratio": 0.004769801161146708,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "승리 아내 추정 사진 진위논란",
+        "ratio": 0.0045075279006106545,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "홍민기",
+        "ratio": 0.00446616580934332,
+        "rank": 14,
+        "rankChange": 0
+      },
+      {
+        "query": "곽시양 유지애 결혼",
+        "ratio": 0.004045964563968355,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "홍민기 전 연인 실종 수색",
+        "ratio": 0.003507317329964203,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "이동연 팬레터 분리수거 논란",
+        "ratio": 0.0034819360466865207,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "승리 아내 만삭 사진 확산",
+        "ratio": 0.0034180128147279125,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "남경주",
+        "ratio": 0.002843643774629245,
+        "rank": 19,
+        "rankChange": -13
+      },
+      {
+        "query": "임찬규 손새은 12월 결혼",
+        "ratio": 0.0025522290407002978,
+        "rank": 20,
+        "rankChange": -5
+      }
+    ],
+    "교육·학문": [
+      {
+        "query": "슈 외모 변화",
+        "ratio": 0.0027202589169291608,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "한능검 81회 난이도",
+        "ratio": 0.0014939045313446433,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "임용고시 일정",
+        "ratio": 0.0014929099211373567,
+        "rank": 3,
+        "rankChange": 27
+      },
+      {
+        "query": "한능검",
+        "ratio": 0.0013576429329463637,
+        "rank": 4,
+        "rankChange": 11
+      },
+      {
+        "query": "대학로 백골 28구",
+        "ratio": 0.0011567316710744476,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "2027 임용고시 일정",
+        "ratio": 0.001123909534233986,
+        "rank": 6,
+        "rankChange": 53
+      },
+      {
+        "query": "베네뎀에듀고",
+        "ratio": 0.0009737233929336923,
+        "rank": 7,
+        "rankChange": -5
+      },
+      {
+        "query": "한능검 시험시간",
+        "ratio": 0.0009180252213256364,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "한국사능력검정",
+        "ratio": 0.0008553647782665734,
+        "rank": 9,
+        "rankChange": 40
+      },
+      {
+        "query": "중등임용 시간표",
+        "ratio": 0.0008454186761937063,
+        "rank": 10,
+        "rankChange": 53
+      },
+      {
+        "query": "임용고시 시간표",
+        "ratio": 0.0008334833537062658,
+        "rank": 11,
+        "rankChange": 9
+      },
+      {
+        "query": "임용고시 시험시간",
+        "ratio": 0.000738995384014028,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "한국외대 논술 일정",
+        "ratio": 0.000732033112563021,
+        "rank": 13,
+        "rankChange": 20
+      },
+      {
+        "query": "중앙대 논술 시간",
+        "ratio": 0.000725070841112014,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "한능검 입실시간",
+        "ratio": 0.000718108569661007,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "한능검 결과 발표일",
+        "ratio": 0.00071114629821,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "한양대 논술 시간",
+        "ratio": 0.0006932433144788392,
+        "rank": 17,
+        "rankChange": 59
+      },
+      {
+        "query": "ㄴㅈㅅ",
+        "ratio": 0.0006643996184675245,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "임용고시",
+        "ratio": 0.000610690667274042,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "한국사능력검정시험",
+        "ratio": 0.0005778685304335805,
+        "rank": 20,
+        "rankChange": 24
+      }
+    ],
+    "인테리어·DIY": [
+      {
+        "query": "코스트코",
+        "ratio": 0.001949335157989338,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "던 집 위치",
+        "ratio": 0.001641679772871178,
+        "rank": 2,
+        "rankChange": 13
+      },
+      {
+        "query": "트레이더스 추천",
+        "ratio": 0.0010761555587328173,
+        "rank": 3,
+        "rankChange": 2
+      },
+      {
+        "query": "변기 뚫는법",
+        "ratio": 0.0007340325578545314,
+        "rank": 4,
+        "rankChange": 0
+      },
+      {
+        "query": "탄 냄비 닦는법",
+        "ratio": 0.0006293531322126677,
+        "rank": 5,
+        "rankChange": 2
+      },
+      {
+        "query": "던 집",
+        "ratio": 0.0006267999754896955,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "이불 버리는 방법",
+        "ratio": 0.0005553115872464716,
+        "rank": 7,
+        "rankChange": -1
+      },
+      {
+        "query": "패딩 세탁법",
+        "ratio": 0.00047871688555730307,
+        "rank": 8,
+        "rankChange": 10
+      },
+      {
+        "query": "코스트코 추천상품",
+        "ratio": 0.00047233399374987234,
+        "rank": 9,
+        "rankChange": 1
+      },
+      {
+        "query": "다이소 트리",
+        "ratio": 0.00045829163177352476,
+        "rank": 10,
+        "rankChange": -2
+      },
+      {
+        "query": "px 추천템",
+        "ratio": 0.0004365897996282604,
+        "rank": 11,
+        "rankChange": 0
+      },
+      {
+        "query": "코스트코 추천",
+        "ratio": 0.00038425008680732857,
+        "rank": 12,
+        "rankChange": 15
+      },
+      {
+        "query": "이케아 추천템",
+        "ratio": 0.0003114851202026185,
+        "rank": 13,
+        "rankChange": 42
+      },
+      {
+        "query": "다이소 모니터 받침대",
+        "ratio": 0.0002923364447803264,
+        "rank": 14,
+        "rankChange": -5
+      },
+      {
+        "query": "트레이더스",
+        "ratio": 0.0002897832880573541,
+        "rank": 15,
+        "rankChange": 8
+      },
+      {
+        "query": "이마트 트레이더스 추천상품",
+        "ratio": 0.00027829408280397885,
+        "rank": 16,
+        "rankChange": 13
+      },
+      {
+        "query": "이마트 트레이더스",
+        "ratio": 0.00027574092608100654,
+        "rank": 17,
+        "rankChange": 45
+      },
+      {
+        "query": "트레이더스 트리",
+        "ratio": 0.0002731877693580343,
+        "rank": 18,
+        "rankChange": 69
+      },
+      {
+        "query": "코스트코 방어",
+        "ratio": 0.00026935803427357587,
+        "rank": 19,
+        "rankChange": 1
+      },
+      {
+        "query": "코스트코 방어회",
+        "ratio": 0.00026425172082763127,
+        "rank": 20,
+        "rankChange": 1
+      }
+    ],
+    "자동차": [
+      {
+        "query": "테슬라 모델y",
+        "ratio": 0.0020852815836215175,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "제네시스 gv90",
+        "ratio": 0.0009743866541978649,
+        "rank": 2,
+        "rankChange": 4
+      },
+      {
+        "query": "테슬라 모델3",
+        "ratio": 0.0008331711970677395,
+        "rank": 3,
+        "rankChange": 0
+      },
+      {
+        "query": "bmw x3",
+        "ratio": 0.0008096352875460519,
+        "rank": 4,
+        "rankChange": 4
+      },
+      {
+        "query": "bmw x5",
+        "ratio": 0.0007892374992939228,
+        "rank": 5,
+        "rankChange": -1
+      },
+      {
+        "query": "볼보 ex30",
+        "ratio": 0.0007798231354852477,
+        "rank": 6,
+        "rankChange": 10
+      },
+      {
+        "query": "폴스타4",
+        "ratio": 0.0007170607100940809,
+        "rank": 7,
+        "rankChange": -5
+      },
+      {
+        "query": "싼타페 페이스리프트",
+        "ratio": 0.0007154916494593017,
+        "rank": 8,
+        "rankChange": -1
+      },
+      {
+        "query": "아반떼 신형",
+        "ratio": 0.0007092154069201851,
+        "rank": 9,
+        "rankChange": 0
+      },
+      {
+        "query": "gv90",
+        "ratio": 0.0006809723154941599,
+        "rank": 10,
+        "rankChange": 12
+      },
+      {
+        "query": "테슬라",
+        "ratio": 0.0006684198304159266,
+        "rank": 11,
+        "rankChange": -1
+      },
+      {
+        "query": "렉서스 nx350h",
+        "ratio": 0.0006495911027985765,
+        "rank": 12,
+        "rankChange": 0
+      },
+      {
+        "query": "니로 하이브리드",
+        "ratio": 0.0006056574050247598,
+        "rank": 13,
+        "rankChange": 10
+      },
+      {
+        "query": "셀토스",
+        "ratio": 0.0005805524348682931,
+        "rank": 14,
+        "rankChange": 17
+      },
+      {
+        "query": "렉스턴",
+        "ratio": 0.0005727071316943972,
+        "rank": 15,
+        "rankChange": -10
+      },
+      {
+        "query": "렉서스 es300h",
+        "ratio": 0.0005648618285205014,
+        "rank": 16,
+        "rankChange": -1
+      },
+      {
+        "query": "뷰익 일렉트라 E7",
+        "ratio": 0.0005460331009031513,
+        "rank": 17,
+        "rankChange": -4
+      },
+      {
+        "query": "2027 테슬라 모델 3 포토",
+        "ratio": 0.000525635312651022,
+        "rank": 18,
+        "rankChange": 0
+      },
+      {
+        "query": "pv5",
+        "ratio": 0.000525635312651022,
+        "rank": 19,
+        "rankChange": 38
+      },
+      {
+        "query": "스포티지",
+        "ratio": 0.0005224971913814638,
+        "rank": 20,
+        "rankChange": 1
+      }
+    ],
+    "취미": [
+      {
+        "query": "평창 달밭리트릿",
+        "ratio": 0.0011035157102572833,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "카뱅 ai 퀴즈 정답 11월28일",
+        "ratio": 0.0008450974743109574,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "카카오 ai 퀴즈",
+        "ratio": 0.000777000777000777,
+        "rank": 3,
+        "rankChange": 2
+      },
+      {
+        "query": "ㄴㅈㅅ",
+        "ratio": 0.0007158883563377946,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "카뱅 ai 퀴즈 정답",
+        "ratio": 0.0005936635150118296,
+        "rank": 5,
+        "rankChange": -2
+      },
+      {
+        "query": "권민찬",
+        "ratio": 0.0005430275093196441,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "세븐일레븐 키티 다이어리",
+        "ratio": 0.0005377893018342456,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "레고",
+        "ratio": 0.0005098521952454537,
+        "rank": 8,
+        "rankChange": -6
+      },
+      {
+        "query": "대전 민음사 팝업",
+        "ratio": 0.0005028679185982557,
+        "rank": 9,
+        "rankChange": -8
+      },
+      {
+        "query": "올팜 맞팜",
+        "ratio": 0.0004662004662004662,
+        "rank": 10,
+        "rankChange": -4
+      },
+      {
+        "query": "아이큐박스 패밀리세일",
+        "ratio": 0.0004522319129060702,
+        "rank": 11,
+        "rankChange": -2
+      },
+      {
+        "query": "카카오뱅크 ai퀴즈 11월28일",
+        "ratio": 0.0004452476362588722,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "바야흐로 여름이었다",
+        "ratio": 0.00038762735391948875,
+        "rank": 13,
+        "rankChange": 3
+      },
+      {
+        "query": "해피히피 목도리",
+        "ratio": 0.00037191273146329327,
+        "rank": 14,
+        "rankChange": -6
+      },
+      {
+        "query": "치이카와 클리닉",
+        "ratio": 0.00037016666230149376,
+        "rank": 15,
+        "rankChange": -11
+      },
+      {
+        "query": "nid studio",
+        "ratio": 0.0003527059706834988,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "포켓몬 30주년 카드",
+        "ratio": 0.00034746776319810027,
+        "rank": 17,
+        "rankChange": 4
+      },
+      {
+        "query": "잠실 아이큐박스",
+        "ratio": 0.0003160385182857093,
+        "rank": 18,
+        "rankChange": 46
+      },
+      {
+        "query": "극성중공 뉴건담",
+        "ratio": 0.0003073081724767118,
+        "rank": 19,
+        "rankChange": 11
+      },
+      {
+        "query": "권민찬 무용",
+        "ratio": 0.0003038160341531128,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "방송": [
+      {
+        "query": "그것이 알고 싶다 1513회",
+        "ratio": 0.02589314513266078,
+        "rank": 1,
+        "rankChange": 22
+      },
+      {
+        "query": "연애남매2",
+        "ratio": 0.006063507583948847,
+        "rank": 2,
+        "rankChange": 27
+      },
+      {
+        "query": "그냥사람친구 기본정보",
+        "ratio": 0.00596816303512128,
+        "rank": 3,
+        "rankChange": -2
+      },
+      {
+        "query": "손연재 부부 30억 기부",
+        "ratio": 0.005562441550748657,
+        "rank": 4,
+        "rankChange": 2
+      },
+      {
+        "query": "그냥사람친구 첫 방송 시청률 5%",
+        "ratio": 0.004383820638646189,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "그냥사람친구 첫 방송 시작",
+        "ratio": 0.0035987495663851636,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "이지아 유튜브 데뷔",
+        "ratio": 0.003353288068339727,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "그것이알고싶다 창녕 아기 유기 사건",
+        "ratio": 0.0029739384804513247,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "그것이 알고싶다",
+        "ratio": 0.0027386200195152035,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "임찬규 손새은 결혼",
+        "ratio": 0.0026453040781095,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "임찬규 손새은 12월 결혼",
+        "ratio": 0.0022213251269401096,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "무엇이든 해줄지니 지수 통큰소비",
+        "ratio": 0.0020570079257691974,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "이병호 의사",
+        "ratio": 0.0019393486953011366,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "그냥사람친구 첫방",
+        "ratio": 0.0019048623691294638,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "연애남매2 출연진",
+        "ratio": 0.0018318325019423915,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "김용건 와이프",
+        "ratio": 0.0017588026347553196,
+        "rank": 16,
+        "rankChange": 19
+      },
+      {
+        "query": "김광규 연희동 자가 마련",
+        "ratio": 0.0016046284706937228,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "비서진 지수",
+        "ratio": 0.0015944854335844074,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "이병호 의사 프로필",
+        "ratio": 0.001590428218740681,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "임원희 아파트",
+        "ratio": 0.0015762279667876392,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "스포츠": [
+      {
+        "query": "LG 박동원 4년 55억 잔류설",
+        "ratio": 0.011283960973212508,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "손흥민 유럽 복귀설 발생",
+        "ratio": 0.005590083162813555,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "불꽃야구2 현역 선수 12명 출연 논란",
+        "ratio": 0.0043953855865244895,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "브론슨 리드 사망",
+        "ratio": 0.0042640535834572516,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "2026 골든글러브 일정 및 예상 수상자 10명",
+        "ratio": 0.003747198603644251,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "삼성 라이온즈 구자욱·원태인 카퍼레이드 불참",
+        "ratio": 0.003236698398173214,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "LA다저스 로이스 루이스 영입",
+        "ratio": 0.0031265489762458535,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "임찬규 손새은 결혼",
+        "ratio": 0.00306511949094021,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "박세웅 5년 90억, 국내 선발 순위는?",
+        "ratio": 0.0025016628326194803,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "김도영 4관왕 삼성 12년 만의 우승",
+        "ratio": 0.0023851586363501567,
+        "rank": 10,
+        "rankChange": 26
+      },
+      {
+        "query": "KT 내부 FA 6명 시장 출현",
+        "ratio": 0.0021479137275835333,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "구자욱 FA 계약 역대 1위 도전",
+        "ratio": 0.0019911626271484433,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "두산 벤자민 보류권 해제",
+        "ratio": 0.001864067140309181,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "삼성카퍼레이드 구자욱 원태인 불참",
+        "ratio": 0.00182805675237139,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "두파민매치",
+        "ratio": 0.001741208169697894,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "FA 김호령 행보 주목",
+        "ratio": 0.0015442101650970375,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "황연주 복귀 뒤 박경상의 내조",
+        "ratio": 0.0014891354541333572,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "한화 안승민, 20대 방출의 아픔",
+        "ratio": 0.0013641582254080825,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "LG 트윈스 장현식 15억 연봉 1위",
+        "ratio": 0.0013556851929521316,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "레알 마드리드 무리뉴 감독 아래 10연승",
+        "ratio": 0.00133873912804023,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "드라마": [
+      {
+        "query": "100일의 거짓말",
+        "ratio": 0.012773486181688824,
+        "rank": 1,
+        "rankChange": 9
+      },
+      {
+        "query": "라이어 기본정보",
+        "ratio": 0.009984145045739069,
+        "rank": 2,
+        "rankChange": -1
+      },
+      {
+        "query": "라이어",
+        "ratio": 0.009103052490971156,
+        "rank": 3,
+        "rankChange": 8
+      },
+      {
+        "query": "라이어 강지선 살해 용의자 체포",
+        "ratio": 0.007809684008170131,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "푸른길 결말",
+        "ratio": 0.007760210896806157,
+        "rank": 5,
+        "rankChange": -1
+      },
+      {
+        "query": "라이어 원작 결말",
+        "ratio": 0.0073455791063271395,
+        "rank": 6,
+        "rankChange": -3
+      },
+      {
+        "query": "100일의 거짓말 스즈키",
+        "ratio": 0.006648243822339701,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "푸른길",
+        "ratio": 0.0061063954597818946,
+        "rank": 8,
+        "rankChange": -6
+      },
+      {
+        "query": "나는 솔로 34기",
+        "ratio": 0.005870809215191544,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "100일의 거짓말 홍석원",
+        "ratio": 0.005670560907289745,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "라이어 9회 줄거리",
+        "ratio": 0.005477380186725657,
+        "rank": 11,
+        "rankChange": 77
+      },
+      {
+        "query": "100일의 거짓말 15회 줄거리",
+        "ratio": 0.004026168920049096,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "100일의 거짓말 15회",
+        "ratio": 0.003974339946239219,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "라이어 드라마",
+        "ratio": 0.0035974019548946578,
+        "rank": 14,
+        "rankChange": -2
+      },
+      {
+        "query": "재혼황후 결말",
+        "ratio": 0.0032817163871435876,
+        "rank": 15,
+        "rankChange": 2
+      },
+      {
+        "query": "라이어 10회",
+        "ratio": 0.0032628694875763593,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "굿파트너2",
+        "ratio": 0.003227531550887807,
+        "rank": 17,
+        "rankChange": 5
+      },
+      {
+        "query": "푸른길 기본정보",
+        "ratio": 0.003072044629458175,
+        "rank": 18,
+        "rankChange": -12
+      },
+      {
+        "query": "사랑이온다 한결 친부모 등장",
+        "ratio": 0.0030414184176614295,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "대리수능 기본정보",
+        "ratio": 0.0027398680245857804,
+        "rank": 20,
+        "rankChange": 7
+      }
+    ],
+    "사회·정치": [
+      {
+        "query": "손연재 부부 30억 기부",
+        "ratio": 0.01911101322924103,
+        "rank": 1,
+        "rankChange": 13
+      },
+      {
+        "query": "이해욱 프로필",
+        "ratio": 0.0064703291362262485,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "이진우 저서 가격 폭등",
+        "ratio": 0.006136180683181701,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "홍민기 전 연인 실종 수색",
+        "ratio": 0.006079223560503653,
+        "rank": 4,
+        "rankChange": null
+      },
+      {
+        "query": "최민희",
+        "ratio": 0.005278026701499111,
+        "rank": 5,
+        "rankChange": -2
+      },
+      {
+        "query": "이동연 팬레터 분리수거 논란",
+        "ratio": 0.004362915597138474,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "남경필 아들",
+        "ratio": 0.0038503014930360425,
+        "rank": 7,
+        "rankChange": -1
+      },
+      {
+        "query": "부산 서구 남부민동 흉기",
+        "ratio": 0.0036262701438357203,
+        "rank": 8,
+        "rankChange": 40
+      },
+      {
+        "query": "DL이앤씨 부진",
+        "ratio": 0.0035503273135983233,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "홍민기 전 여자친구 실종 수색",
+        "ratio": 0.003284527407767433,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "남경주 성폭행 재판",
+        "ratio": 0.0031250474642688982,
+        "rank": 11,
+        "rankChange": 87
+      },
+      {
+        "query": "빵 250개 노쇼 사건",
+        "ratio": 0.002885827549021097,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "남경필의원",
+        "ratio": 0.002661796199820775,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "심정지 영아 헬기 이송",
+        "ratio": 0.002601041935630857,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "박홍근",
+        "ratio": 0.0025668676620240285,
+        "rank": 15,
+        "rankChange": 7
+      },
+      {
+        "query": "남경필 프로필",
+        "ratio": 0.0024491562751560625,
+        "rank": 16,
+        "rankChange": -4
+      },
+      {
+        "query": "이해욱 회장 갑질 논란",
+        "ratio": 0.0023048648977050078,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "DL그룹 회장 논란",
+        "ratio": 0.0022782849071219186,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "사카미치 미루",
+        "ratio": 0.002209936359908261,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "인천공항 공포탄 적발",
+        "ratio": 0.002209936359908261,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "공연·전시": [
+      {
+        "query": "2026 조용필 콘서트",
+        "ratio": 0.004397425521254866,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "국립중앙박물관",
+        "ratio": 0.0025089605734767025,
+        "rank": 2,
+        "rankChange": 9
+      },
+      {
+        "query": "조용필 콘서트",
+        "ratio": 0.00225074189694377,
+        "rank": 3,
+        "rankChange": 16
+      },
+      {
+        "query": "서울 전시회",
+        "ratio": 0.0017574286044629438,
+        "rank": 4,
+        "rankChange": 1
+      },
+      {
+        "query": "서도호 전시",
+        "ratio": 0.0016687863722202952,
+        "rank": 5,
+        "rankChange": 2
+      },
+      {
+        "query": "리센느 콘서트",
+        "ratio": 0.0014452537865649207,
+        "rank": 6,
+        "rankChange": -4
+      },
+      {
+        "query": "동대문 ddp 전시",
+        "ratio": 0.0014413997764674143,
+        "rank": 7,
+        "rankChange": 6
+      },
+      {
+        "query": "자라 블프",
+        "ratio": 0.001429837746174895,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "ㄷㅈㄹ",
+        "ratio": 0.0014067136855898563,
+        "rank": 9,
+        "rankChange": null
+      },
+      {
+        "query": "조용필",
+        "ratio": 0.0013990056653948434,
+        "rank": 10,
+        "rankChange": 36
+      },
+      {
+        "query": "자라 블랙프라이데이",
+        "ratio": 0.0013604655644197789,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "샤갈 전시회",
+        "ratio": 0.0013489035341272594,
+        "rank": 12,
+        "rankChange": -4
+      },
+      {
+        "query": "서울디자인페스티벌",
+        "ratio": 0.001302655412957182,
+        "rank": 13,
+        "rankChange": -10
+      },
+      {
+        "query": "김우빈 주연 기프트 12월 첫방송",
+        "ratio": 0.0012988014028596756,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "TAEYEON CONCERT FLY in Seoul",
+        "ratio": 0.0011985971403245077,
+        "rank": 15,
+        "rankChange": -9
+      },
+      {
+        "query": "스페인 미술 500년",
+        "ratio": 0.0011407869888619107,
+        "rank": 16,
+        "rankChange": -6
+      },
+      {
+        "query": "조용필 콘서트 후기",
+        "ratio": 0.0009442324738890815,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "더현대서울 크리스마스",
+        "ratio": 0.0009403784637915751,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "킨텍스 고카프 2026",
+        "ratio": 0.0009365244536940686,
+        "rank": 19,
+        "rankChange": -4
+      },
+      {
+        "query": "브론슨 리드 사망",
+        "ratio": 0.000905692372914017,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "문학·책": [
+      {
+        "query": "머도쿠",
+        "ratio": 0.0041150933871781925,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "카인의 턱뼈",
+        "ratio": 0.002637051993942453,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "재혼황후",
+        "ratio": 0.0018374558303886925,
+        "rank": 3,
+        "rankChange": 49
+      },
+      {
+        "query": "알케마이즈드",
+        "ratio": 0.0012357395254921756,
+        "rank": 4,
+        "rankChange": -1
+      },
+      {
+        "query": "베스트셀러",
+        "ratio": 0.001082281675921252,
+        "rank": 5,
+        "rankChange": 0
+      },
+      {
+        "query": "기형도 엄마걱정",
+        "ratio": 0.0008884401817264009,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "일일반출록",
+        "ratio": 0.0008520949015648662,
+        "rank": 7,
+        "rankChange": 1
+      },
+      {
+        "query": "곽시양 유지애 결혼식",
+        "ratio": 0.0008278647147905099,
+        "rank": 8,
+        "rankChange": null
+      },
+      {
+        "query": "알라딘 중고책 팔기",
+        "ratio": 0.000795557799091368,
+        "rank": 9,
+        "rankChange": 3
+      },
+      {
+        "query": "한국사 이상현상 연구원",
+        "ratio": 0.0007834427057041898,
+        "rank": 10,
+        "rankChange": -1
+      },
+      {
+        "query": "재난관리청 특별기밀자료들",
+        "ratio": 0.0007592125189298335,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "카인의턱뼈",
+        "ratio": 0.0007470974255426552,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "혼모노",
+        "ratio": 0.0007349823321554771,
+        "rank": 13,
+        "rankChange": -3
+      },
+      {
+        "query": "눈물을 마시는 새",
+        "ratio": 0.0006501766784452297,
+        "rank": 14,
+        "rankChange": -1
+      },
+      {
+        "query": "양귀자 모순",
+        "ratio": 0.0006501766784452297,
+        "rank": 15,
+        "rankChange": 6
+      },
+      {
+        "query": "베스트셀러 순위",
+        "ratio": 0.0006178697627460878,
+        "rank": 16,
+        "rankChange": 2
+      },
+      {
+        "query": "책 베스트셀러",
+        "ratio": 0.0006017163048965169,
+        "rank": 17,
+        "rankChange": 42
+      },
+      {
+        "query": "애매함을 사랑하기",
+        "ratio": 0.0005896012115093387,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "김승수박혜연",
+        "ratio": 0.0005774861181221605,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "노르웨이의 숲",
+        "ratio": 0.0005330641090358404,
+        "rank": 20,
+        "rankChange": -6
+      }
+    ],
+    "반려동물": [
+      {
+        "query": "2026 대전펫페어",
+        "ratio": 0.0015948346272557667,
+        "rank": 1,
+        "rankChange": 2
+      },
+      {
+        "query": "강아지 딸기",
+        "ratio": 0.0015217559516133192,
+        "rank": 2,
+        "rankChange": 2
+      },
+      {
+        "query": "피그미다람쥐",
+        "ratio": 0.0014056898197106085,
+        "rank": 3,
+        "rankChange": 2
+      },
+      {
+        "query": "대전 펫페어",
+        "ratio": 0.0011950512840353184,
+        "rank": 4,
+        "rankChange": -3
+      },
+      {
+        "query": "강아지 감",
+        "ratio": 0.0011520638277750551,
+        "rank": 5,
+        "rankChange": 8
+      },
+      {
+        "query": "꼬똥 드 툴레아",
+        "ratio": 0.0011305700996449236,
+        "rank": 6,
+        "rankChange": 4
+      },
+      {
+        "query": "그로넨달",
+        "ratio": 0.0011176738627668445,
+        "rank": 7,
+        "rankChange": 0
+      },
+      {
+        "query": "삽살개",
+        "ratio": 0.0010918813890106868,
+        "rank": 8,
+        "rankChange": 3
+      },
+      {
+        "query": "씨몽키",
+        "ratio": 0.0010059064764901602,
+        "rank": 9,
+        "rankChange": 26
+      },
+      {
+        "query": "말티푸",
+        "ratio": 0.0008812428533353968,
+        "rank": 10,
+        "rankChange": 2
+      },
+      {
+        "query": "슈가글라이더",
+        "ratio": 0.0007866704495628176,
+        "rank": 11,
+        "rankChange": 59
+      },
+      {
+        "query": "크레스티드 게코",
+        "ratio": 0.000700695537042291,
+        "rank": 12,
+        "rankChange": 15
+      },
+      {
+        "query": "미니비숑",
+        "ratio": 0.0006963967914162647,
+        "rank": 13,
+        "rankChange": 30
+      },
+      {
+        "query": "펫보험",
+        "ratio": 0.0006663055720340804,
+        "rank": 14,
+        "rankChange": 1
+      },
+      {
+        "query": "진돗개 분양",
+        "ratio": 0.0006620068264080541,
+        "rank": 15,
+        "rankChange": 7
+      },
+      {
+        "query": "펫버킷",
+        "ratio": 0.0006061231332697119,
+        "rank": 16,
+        "rankChange": -8
+      },
+      {
+        "query": "폼스키",
+        "ratio": 0.0006018243876436855,
+        "rank": 17,
+        "rankChange": -3
+      },
+      {
+        "query": "강아지 귤",
+        "ratio": 0.0005889281507656066,
+        "rank": 18,
+        "rankChange": 7
+      },
+      {
+        "query": "강아지 심장사상충약",
+        "ratio": 0.0005674344226354749,
+        "rank": 19,
+        "rankChange": 1
+      },
+      {
+        "query": "레오파드게코",
+        "ratio": 0.0005502394401313697,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "음악": [
+      {
+        "query": "머무르 가수",
+        "ratio": 0.0023042130116917477,
+        "rank": 1,
+        "rankChange": 3
+      },
+      {
+        "query": "머무르",
+        "ratio": 0.002067154059871609,
+        "rank": 2,
+        "rankChange": -1
+      },
+      {
+        "query": "꿈꾸던 어른이 되었나요",
+        "ratio": 0.0018727657193790951,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "꿈꾸던 어른이 ai",
+        "ratio": 0.0018490598241970814,
+        "rank": 4,
+        "rankChange": 4
+      },
+      {
+        "query": "꿈꾸던 어른이 되었나요? 곡 정보",
+        "ratio": 0.0017826833176874425,
+        "rank": 5,
+        "rankChange": 0
+      },
+      {
+        "query": "꿈꾸던 어른이",
+        "ratio": 0.001668895020813776,
+        "rank": 6,
+        "rankChange": -3
+      },
+      {
+        "query": "만찬가 가사 발음",
+        "ratio": 0.0016404479465953593,
+        "rank": 7,
+        "rankChange": 0
+      },
+      {
+        "query": "히로인 가사",
+        "ratio": 0.0014745066803212622,
+        "rank": 8,
+        "rankChange": -2
+      },
+      {
+        "query": "만찬가 가사",
+        "ratio": 0.0012421889075375264,
+        "rank": 9,
+        "rankChange": 1
+      },
+      {
+        "query": "머무르 가수 얼굴",
+        "ratio": 0.001000388776680985,
+        "rank": 10,
+        "rankChange": 2
+      },
+      {
+        "query": "히로인 가사 발음",
+        "ratio": 0.0009766828814989712,
+        "rank": 11,
+        "rankChange": 0
+      },
+      {
+        "query": "존박 맥도날드",
+        "ratio": 0.0009103063749893324,
+        "rank": 12,
+        "rankChange": -3
+      },
+      {
+        "query": "크리스마스 노래",
+        "ratio": 0.000896082837880124,
+        "rank": 13,
+        "rankChange": 9
+      },
+      {
+        "query": "조선힙합",
+        "ratio": 0.0008439298684796935,
+        "rank": 14,
+        "rankChange": 0
+      },
+      {
+        "query": "노래방 노래 추천",
+        "ratio": 0.0008107416152248741,
+        "rank": 15,
+        "rankChange": 1
+      },
+      {
+        "query": "우사기 랩 가사",
+        "ratio": 0.0007585886458244437,
+        "rank": 16,
+        "rankChange": 4
+      },
+      {
+        "query": "존박 맥도날드 랩 가사",
+        "ratio": 0.0006969533183512075,
+        "rank": 17,
+        "rankChange": -2
+      },
+      {
+        "query": "노래방 인기차트",
+        "ratio": 0.0006779886022055965,
+        "rank": 18,
+        "rankChange": 3
+      },
+      {
+        "query": "조용필 노래모음",
+        "ratio": 0.0006448003489507771,
+        "rank": 19,
+        "rankChange": 21
+      },
+      {
+        "query": "만찬가",
+        "ratio": 0.0005594591262955272,
+        "rank": 20,
+        "rankChange": 34
+      }
+    ],
+    "어학·외국어": [
+      {
+        "query": "라우럴 뜻",
+        "ratio": 0.0034745959371060503,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "토익 준비물",
+        "ratio": 0.0028035097182065065,
+        "rank": 2,
+        "rankChange": 12
+      },
+      {
+        "query": "라우럴",
+        "ratio": 0.0024397433565600244,
+        "rank": 3,
+        "rankChange": 0
+      },
+      {
+        "query": "하트 특수기호",
+        "ratio": 0.0018878219802688108,
+        "rank": 4,
+        "rankChange": -2
+      },
+      {
+        "query": "나카가와 마사시치",
+        "ratio": 0.001517783784800838,
+        "rank": 5,
+        "rankChange": 62
+      },
+      {
+        "query": "모니모 영어 11월28일",
+        "ratio": 0.001429978111299963,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "그냥사람친구 기본정보",
+        "ratio": 0.001342172437799088,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "지수 라우럴 뜻",
+        "ratio": 0.0013170851025131238,
+        "rank": 8,
+        "rankChange": 57
+      },
+      {
+        "query": "지텔프 레벨2",
+        "ratio": 0.001229279429012249,
+        "rank": 9,
+        "rankChange": 30
+      },
+      {
+        "query": "토익 시험 시간",
+        "ratio": 0.0011352019216898828,
+        "rank": 10,
+        "rankChange": 36
+      },
+      {
+        "query": "티배깅 뜻",
+        "ratio": 0.001053668082010499,
+        "rank": 11,
+        "rankChange": 26
+      },
+      {
+        "query": "토익",
+        "ratio": 0.0010160370790815527,
+        "rank": 12,
+        "rankChange": -7
+      },
+      {
+        "query": "지텔프",
+        "ratio": 0.0009470469070451509,
+        "rank": 13,
+        "rankChange": 7
+      },
+      {
+        "query": "토익 수험표",
+        "ratio": 0.0008216102306153296,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "전기기능사",
+        "ratio": 0.0008027947291508565,
+        "rank": 15,
+        "rankChange": 66
+      },
+      {
+        "query": "먼작귀 뜻",
+        "ratio": 0.0007965228953293654,
+        "rank": 16,
+        "rankChange": 56
+      },
+      {
+        "query": "붕은우",
+        "ratio": 0.0007714355600434011,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "brace",
+        "ratio": 0.0007463482247574368,
+        "rank": 18,
+        "rankChange": -9
+      },
+      {
+        "query": "다혜 유세윤 양말",
+        "ratio": 0.0007400763909359457,
+        "rank": 19,
+        "rankChange": -4
+      },
+      {
+        "query": "일본어 숫자",
+        "ratio": 0.0007338045571144547,
+        "rank": 20,
+        "rankChange": 6
+      }
+    ],
+    "만화·애니": [
+      {
+        "query": "치이카와 클리닉",
+        "ratio": 0.0032310501916554615,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "반딧불이의 혼례",
+        "ratio": 0.0031307070180015655,
+        "rank": 2,
+        "rankChange": 13
+      },
+      {
+        "query": "모몽가",
+        "ratio": 0.002930020670693773,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "포켓몬 오케스트라",
+        "ratio": 0.002923331125783513,
+        "rank": 4,
+        "rankChange": 21
+      },
+      {
+        "query": "풀나이트",
+        "ratio": 0.0027560925030270193,
+        "rank": 5,
+        "rankChange": -2
+      },
+      {
+        "query": "반딧불이의 혼례 결말",
+        "ratio": 0.0027494029581167593,
+        "rank": 6,
+        "rankChange": 27
+      },
+      {
+        "query": "약사의 혼잣말",
+        "ratio": 0.0018931412096035106,
+        "rank": 7,
+        "rankChange": 27
+      },
+      {
+        "query": "치이카와 클리닉 팝업",
+        "ratio": 0.0016523175928341595,
+        "rank": 8,
+        "rankChange": 61
+      },
+      {
+        "query": "풀 나이트 애니",
+        "ratio": 0.0013713567066032499,
+        "rank": 9,
+        "rankChange": -5
+      },
+      {
+        "query": "에레키맨의 무겐",
+        "ratio": 0.0013646671616929901,
+        "rank": 10,
+        "rankChange": -3
+      },
+      {
+        "query": "먼작귀",
+        "ratio": 0.0013579776167827304,
+        "rank": 11,
+        "rankChange": 6
+      },
+      {
+        "query": "귀멸의 칼날 무한성2",
+        "ratio": 0.0013445985269622109,
+        "rank": 12,
+        "rankChange": -7
+      },
+      {
+        "query": "맘스터치 주술회전",
+        "ratio": 0.0013445985269622109,
+        "rank": 13,
+        "rankChange": 37
+      },
+      {
+        "query": "더현대 치이카와 팝업",
+        "ratio": 0.0011773599042057168,
+        "rank": 14,
+        "rankChange": 5
+      },
+      {
+        "query": "치이카와 팝업",
+        "ratio": 0.001170670359295457,
+        "rank": 15,
+        "rankChange": 6
+      },
+      {
+        "query": "가면라이더 마이스",
+        "ratio": 0.0010970853652825998,
+        "rank": 16,
+        "rankChange": -7
+      },
+      {
+        "query": "풀 나이트",
+        "ratio": 0.00109039582037234,
+        "rank": 17,
+        "rankChange": 26
+      },
+      {
+        "query": "더현대 치이카와",
+        "ratio": 0.001063637640731301,
+        "rank": 18,
+        "rankChange": 5
+      },
+      {
+        "query": "블리치 순서",
+        "ratio": 0.000983363101808184,
+        "rank": 19,
+        "rankChange": 11
+      },
+      {
+        "query": "치이카와 캐릭터",
+        "ratio": 0.000983363101808184,
+        "rank": 20,
+        "rankChange": 2
+      }
+    ],
+    "좋은글·이미지": [
+      {
+        "query": "뿌링클 만원",
+        "ratio": 0.003525689317462709,
+        "rank": 1,
+        "rankChange": 55
+      },
+      {
+        "query": "11월 마지막주 대표기도",
+        "ratio": 0.0030535884686856514,
+        "rank": 2,
+        "rankChange": 30
+      },
+      {
+        "query": "주일대표기도문",
+        "ratio": 0.0029631861784942997,
+        "rank": 3,
+        "rankChange": 32
+      },
+      {
+        "query": "하트 이모티콘",
+        "ratio": 0.002762292200291296,
+        "rank": 4,
+        "rankChange": -2
+      },
+      {
+        "query": "엄토르",
+        "ratio": 0.0027120687057405456,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "특수 이모티콘",
+        "ratio": 0.002631711114459344,
+        "rank": 6,
+        "rankChange": -2
+      },
+      {
+        "query": "헬로키티 리유저블컵",
+        "ratio": 0.00240068303952589,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "토스 베라 할인",
+        "ratio": 0.0023102807493345385,
+        "rank": 8,
+        "rankChange": 37
+      },
+      {
+        "query": "동탄 캐스퍼",
+        "ratio": 0.002209833760233037,
+        "rank": 9,
+        "rankChange": 89
+      },
+      {
+        "query": "하트 특수기호",
+        "ratio": 0.002149565566772136,
+        "rank": 10,
+        "rankChange": -7
+      },
+      {
+        "query": "스타벅스 키티 리유저블컵",
+        "ratio": 0.0019386268896589825,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "이부진",
+        "ratio": 0.00178795640600673,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "윤석열 무죄",
+        "ratio": 0.001366079051780423,
+        "rank": 13,
+        "rankChange": 3
+      },
+      {
+        "query": "상식퀴즈 모음",
+        "ratio": 0.0013560343528702728,
+        "rank": 14,
+        "rankChange": -3
+      },
+      {
+        "query": "크리스마스 배경화면",
+        "ratio": 0.001315855557229672,
+        "rank": 15,
+        "rankChange": -8
+      },
+      {
+        "query": "11월주일대표기도문",
+        "ratio": 0.0012756767615890714,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "11월 마지막주 기도문",
+        "ratio": 0.0012053638692180201,
+        "rank": 17,
+        "rankChange": 80
+      },
+      {
+        "query": "대표기도문",
+        "ratio": 0.00118527447139772,
+        "rank": 18,
+        "rankChange": 49
+      },
+      {
+        "query": "스타벅스 키티",
+        "ratio": 0.00118527447139772,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "11월 다섯째주 대표기도문",
+        "ratio": 0.0011752297724875696,
+        "rank": 20,
+        "rankChange": null
+      }
+    ],
+    "사진": [
+      {
+        "query": "운전면허증 사진",
+        "ratio": 0.0013787228318742784,
+        "rank": 1,
+        "rankChange": 0
+      },
+      {
+        "query": "리코 gr4",
+        "ratio": 0.0010424489704415276,
+        "rank": 2,
+        "rankChange": 3
+      },
+      {
+        "query": "북성포구",
+        "ratio": 0.000829475524867452,
+        "rank": 3,
+        "rankChange": null
+      },
+      {
+        "query": "화담숲",
+        "ratio": 0.0007173842377232017,
+        "rank": 4,
+        "rankChange": -2
+      },
+      {
+        "query": "아이폰 배경화면",
+        "ratio": 0.0006837568515799267,
+        "rank": 5,
+        "rankChange": 21
+      },
+      {
+        "query": "밸런스게임",
+        "ratio": 0.0006725477228655016,
+        "rank": 6,
+        "rankChange": 39
+      },
+      {
+        "query": "다카마쓰 마운자로",
+        "ratio": 0.0006613385941510767,
+        "rank": 7,
+        "rankChange": -4
+      },
+      {
+        "query": "카시오 엑슬림 z2300",
+        "ratio": 0.0006501294654366516,
+        "rank": 8,
+        "rankChange": 0
+      },
+      {
+        "query": "커플 밸런스게임",
+        "ratio": 0.0006165020792933766,
+        "rank": 9,
+        "rankChange": 3
+      },
+      {
+        "query": "캐논 익서스 70",
+        "ratio": 0.0006052929505789515,
+        "rank": 10,
+        "rankChange": -4
+      },
+      {
+        "query": "여권사진",
+        "ratio": 0.0005940838218645264,
+        "rank": 11,
+        "rankChange": -7
+      },
+      {
+        "query": "강릉 안반데기",
+        "ratio": 0.0005716655644356764,
+        "rank": 12,
+        "rankChange": 13
+      },
+      {
+        "query": "이베이 디카 직구 -원투바이",
+        "ratio": 0.0005268290495779763,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "고독스 c100",
+        "ratio": 0.0005156199208635512,
+        "rank": 14,
+        "rankChange": null
+      },
+      {
+        "query": "로모72",
+        "ratio": 0.0005156199208635512,
+        "rank": 15,
+        "rankChange": null
+      },
+      {
+        "query": "고메스퀘어 광명",
+        "ratio": 0.0004932016634347012,
+        "rank": 16,
+        "rankChange": null
+      },
+      {
+        "query": "인천북성포구",
+        "ratio": 0.0004932016634347012,
+        "rank": 17,
+        "rankChange": null
+      },
+      {
+        "query": "세운상가 디카",
+        "ratio": 0.0004483651485770011,
+        "rank": 18,
+        "rankChange": -2
+      },
+      {
+        "query": "아사히 스타일프리",
+        "ratio": 0.0004483651485770011,
+        "rank": 19,
+        "rankChange": 4
+      },
+      {
+        "query": "리코 cx5",
+        "ratio": 0.00043715601986257606,
+        "rank": 20,
+        "rankChange": 51
+      }
+    ],
+    "원예·재배": [
+      {
+        "query": "코레일 파업",
+        "ratio": 0.0029787181664881895,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "반드시 오고야 말 행복",
+        "ratio": 0.0028063956279310216,
+        "rank": 2,
+        "rankChange": null
+      },
+      {
+        "query": "포인세티아 키우기",
+        "ratio": 0.0024002067870462686,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "남대문 꽃시장",
+        "ratio": 0.0019694004406533485,
+        "rank": 4,
+        "rankChange": -3
+      },
+      {
+        "query": "ktx 파업",
+        "ratio": 0.0016493728690471793,
+        "rank": 5,
+        "rankChange": null
+      },
+      {
+        "query": "메리골드",
+        "ratio": 0.0015139765887522618,
+        "rank": 6,
+        "rankChange": null
+      },
+      {
+        "query": "고속터미널 꽃시장",
+        "ratio": 0.0014155065667195944,
+        "rank": 7,
+        "rankChange": -4
+      },
+      {
+        "query": "포인세티아",
+        "ratio": 0.0010708614896052582,
+        "rank": 8,
+        "rankChange": -2
+      },
+      {
+        "query": "절임배추 물 빼는 시간",
+        "ratio": 0.001033935231343008,
+        "rank": 9,
+        "rankChange": 2
+      },
+      {
+        "query": "겨울배추보관법",
+        "ratio": 0.0009970089730807576,
+        "rank": 10,
+        "rankChange": 6
+      },
+      {
+        "query": "꽃 말 반드시오고야말 행복",
+        "ratio": 0.0009477739620644241,
+        "rank": 11,
+        "rankChange": null
+      },
+      {
+        "query": "메리골드 꽃말",
+        "ratio": 0.0009354652093103406,
+        "rank": 12,
+        "rankChange": null
+      },
+      {
+        "query": "반드시 오고야 말 행복 꽃말",
+        "ratio": 0.0008739214455399235,
+        "rank": 13,
+        "rankChange": null
+      },
+      {
+        "query": "몬스테라 가지치기",
+        "ratio": 0.0008493039400317566,
+        "rank": 14,
+        "rankChange": 4
+      },
+      {
+        "query": "양재꽃시장",
+        "ratio": 0.0008369951872776732,
+        "rank": 15,
+        "rankChange": -8
+      },
+      {
+        "query": "양재 꽃시장",
+        "ratio": 0.0008246864345235897,
+        "rank": 16,
+        "rankChange": -11
+      },
+      {
+        "query": "포인세티아 물주기",
+        "ratio": 0.0007877601762613395,
+        "rank": 17,
+        "rankChange": -9
+      },
+      {
+        "query": "금잔화 꽃말",
+        "ratio": 0.000689290154228672,
+        "rank": 18,
+        "rankChange": null
+      },
+      {
+        "query": "대봉 곶감 만들기",
+        "ratio": 0.0006769814014745886,
+        "rank": 19,
+        "rankChange": 25
+      },
+      {
+        "query": "조인폴리아",
+        "ratio": 0.0006769814014745886,
+        "rank": 20,
+        "rankChange": 9
+      }
+    ],
+    "미술·디자인": [
+      {
+        "query": "판교하우징",
+        "ratio": 0.002439804815614751,
+        "rank": 1,
+        "rankChange": null
+      },
+      {
+        "query": "따니네만들기",
+        "ratio": 0.0020931658800629285,
+        "rank": 2,
+        "rankChange": 6
+      },
+      {
+        "query": "어반스케치",
+        "ratio": 0.00167986561075114,
+        "rank": 3,
+        "rankChange": -1
+      },
+      {
+        "query": "제25회 서울디자인페스티벌",
+        "ratio": 0.0014265525424632696,
+        "rank": 4,
+        "rankChange": 38
+      },
+      {
+        "query": "서울디자인페스티벌",
+        "ratio": 0.001373223475455297,
+        "rank": 5,
+        "rankChange": 5
+      },
+      {
+        "query": "스퀴시 도안",
+        "ratio": 0.0011199104071674265,
+        "rank": 6,
+        "rankChange": 1
+      },
+      {
+        "query": "판교 하우징",
+        "ratio": 0.0010799136069114472,
+        "rank": 7,
+        "rankChange": null
+      },
+      {
+        "query": "종이 강아지 만들기",
+        "ratio": 0.0008799296056315495,
+        "rank": 8,
+        "rankChange": 14
+      },
+      {
+        "query": "개구리 접기",
+        "ratio": 0.0008532650721275631,
+        "rank": 9,
+        "rankChange": 14
+      },
+      {
+        "query": "인스타 스토리 꾸미기",
+        "ratio": 0.0008532650721275631,
+        "rank": 10,
+        "rankChange": null
+      },
+      {
+        "query": "아이폰 카톡 테마 무료",
+        "ratio": 0.00083993280537557,
+        "rank": 11,
+        "rankChange": 7
+      },
+      {
+        "query": "우사기 카톡테마",
+        "ratio": 0.0007999360051195904,
+        "rank": 12,
+        "rankChange": 5
+      },
+      {
+        "query": "한예종 조형예술과",
+        "ratio": 0.0007732714716156041,
+        "rank": 13,
+        "rankChange": 17
+      },
+      {
+        "query": "12월 달력",
+        "ratio": 0.0007599392048636109,
+        "rank": 14,
+        "rankChange": -11
+      },
+      {
+        "query": "종이접기",
+        "ratio": 0.0007199424046076314,
+        "rank": 15,
+        "rankChange": 5
+      },
+      {
+        "query": "이악크래프트",
+        "ratio": 0.0007066101378556382,
+        "rank": 16,
+        "rankChange": 8
+      },
+      {
+        "query": "서도호",
+        "ratio": 0.000693277871103645,
+        "rank": 17,
+        "rankChange": -4
+      },
+      {
+        "query": "클로드 모네, 모던 아트의 탄생",
+        "ratio": 0.0006399488040956723,
+        "rank": 18,
+        "rankChange": 11
+      },
+      {
+        "query": "다이소 모니터 받침대",
+        "ratio": 0.0006266165373436792,
+        "rank": 19,
+        "rankChange": null
+      },
+      {
+        "query": "서울 크리스마스 명소",
+        "ratio": 0.0006266165373436792,
+        "rank": 20,
+        "rankChange": null
+      }
+    ]
+  },
+  "demo_inflow_ranks": [
+    "f_05",
+    "f_06",
+    "f_07",
+    "f_04",
+    "f_08",
+    "m_07",
+    "m_06",
+    "f_09",
+    "f_03",
+    "m_05",
+    "m_08",
+    "f_10",
+    "m_04",
+    "m_09",
+    "f_11",
+    "m_11",
+    "m_10",
+    "m_03",
+    "f_02",
+    "m_02",
+    "f_01",
+    "m_01"
+  ],
+  "demo_queries": {
+    "f_05": {
+      "label": "30-34세 여자",
+      "queries": [
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0007556826287180329,
+          "rank": 1,
+          "rankChange": 0
+        },
+        {
+          "query": "지그재그 뽑기",
+          "ratio": 0.00041823251414472277,
+          "rank": 2,
+          "rankChange": 1
+        },
+        {
+          "query": "지그재그",
+          "ratio": 0.0003139497801525355,
+          "rank": 3,
+          "rankChange": 3
+        },
+        {
+          "query": "지그재그 포인트",
+          "ratio": 0.00020599511890710226,
+          "rank": 4,
+          "rankChange": 1
+        },
+        {
+          "query": "승리 아내 임신과 혼인신고",
+          "ratio": 0.00017496733361717332,
+          "rank": 5,
+          "rankChange": null
+        },
+        {
+          "query": "손연재 부부 30억 기부",
+          "ratio": 0.00017221338817723878,
+          "rank": 6,
+          "rankChange": -2
+        },
+        {
+          "query": "지그재그 포인트 뽑기",
+          "ratio": 0.00017074461727594037,
+          "rank": 7,
+          "rankChange": 5
+        },
+        {
+          "query": "블루래빗 패밀리세일",
+          "ratio": 0.00016376795549477292,
+          "rank": 8,
+          "rankChange": null
+        },
+        {
+          "query": "자라 세일",
+          "ratio": 0.0001630335700441237,
+          "rank": 9,
+          "rankChange": -7
+        },
+        {
+          "query": "슈 외모 변화",
+          "ratio": 0.00016266637731879912,
+          "rank": 10,
+          "rankChange": null
+        },
+        {
+          "query": "부산 크리스마스 빌리지",
+          "ratio": 0.00015605690826295626,
+          "rank": 11,
+          "rankChange": -1
+        },
+        {
+          "query": "연애남매2",
+          "ratio": 0.00015146699919639872,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "수육 삶는법",
+          "ratio": 0.00014338875923925745,
+          "rank": 13,
+          "rankChange": 21
+        },
+        {
+          "query": "홍민기 전 여자친구 실종 수색",
+          "ratio": 0.00014228718106328364,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "nid studio",
+          "ratio": 0.00014210358470062134,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "그것이 알고 싶다 1513회",
+          "ratio": 0.00013457613383146698,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "돈키호테 추천템",
+          "ratio": 0.00013072061021555866,
+          "rank": 17,
+          "rankChange": 2
+        },
+        {
+          "query": "푸른길 결말",
+          "ratio": 0.00012484552661036502,
+          "rank": 18,
+          "rankChange": 21
+        },
+        {
+          "query": "100일의 거짓말",
+          "ratio": 0.00011768526846653525,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "홀드랩 써마3 단점",
+          "ratio": 0.00011750167210387295,
+          "rank": 20,
+          "rankChange": -5
+        }
+      ]
+    },
+    "f_06": {
+      "label": "35-39세 여자",
+      "queries": [
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0007901882645412886,
+          "rank": 1,
+          "rankChange": 2
+        },
+        {
+          "query": "슈 외모 변화",
+          "ratio": 0.0005755165404990158,
+          "rank": 2,
+          "rankChange": null
+        },
+        {
+          "query": "손연재 부부 30억 기부",
+          "ratio": 0.00037812951789553424,
+          "rank": 3,
+          "rankChange": -1
+        },
+        {
+          "query": "승리 아내 임신과 혼인신고",
+          "ratio": 0.00034526724602425193,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "홍민기 전 여자친구 실종 수색",
+          "ratio": 0.000343346723642164,
+          "rank": 5,
+          "rankChange": 47
+        },
+        {
+          "query": "그것이 알고 싶다 1513회",
+          "ratio": 0.00027506148339014877,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "임찬규 손새은 결혼",
+          "ratio": 0.00024540008215567967,
+          "rank": 7,
+          "rankChange": null
+        },
+        {
+          "query": "지나 외모 변화 해명",
+          "ratio": 0.00024433312527674195,
+          "rank": 8,
+          "rankChange": null
+        },
+        {
+          "query": "지그재그 뽑기",
+          "ratio": 0.00023195642548106419,
+          "rank": 9,
+          "rankChange": 19
+        },
+        {
+          "query": "자라 세일",
+          "ratio": 0.00021531189816963547,
+          "rank": 10,
+          "rankChange": -9
+        },
+        {
+          "query": "100일의 거짓말",
+          "ratio": 0.00020165485011923242,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "슈 비주얼 변화",
+          "ratio": 0.00020122806736765734,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "부산 크리스마스 빌리지",
+          "ratio": 0.00019269241233615543,
+          "rank": 13,
+          "rankChange": 1
+        },
+        {
+          "query": "수육 삶는법",
+          "ratio": 0.0001911986727056426,
+          "rank": 14,
+          "rankChange": 11
+        },
+        {
+          "query": "홍민기 전 연인 실종",
+          "ratio": 0.00018970493307512976,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.00018778441069304183,
+          "rank": 16,
+          "rankChange": 66
+        },
+        {
+          "query": "곽시양 유지애 오늘 결혼",
+          "ratio": 0.00016281761972589877,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "승리 아내 추정 사진 진위논란",
+          "ratio": 0.00015833640083436027,
+          "rank": 18,
+          "rankChange": null
+        },
+        {
+          "query": "홍민기 전 연인",
+          "ratio": 0.0001553489215733346,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "돈키호테 추천템",
+          "ratio": 0.00015342839919124668,
+          "rank": 20,
+          "rankChange": 14
+        }
+      ]
+    },
+    "f_07": {
+      "label": "40-44세 여자",
+      "queries": [
+        {
+          "query": "슈 외모 변화",
+          "ratio": 0.001461634090070825,
+          "rank": 1,
+          "rankChange": null
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0009212505236018418,
+          "rank": 2,
+          "rankChange": 0
+        },
+        {
+          "query": "손연재 부부 30억 기부",
+          "ratio": 0.000697253595559712,
+          "rank": 3,
+          "rankChange": -2
+        },
+        {
+          "query": "홍민기 전 여자친구 실종 수색",
+          "ratio": 0.0006895544530276517,
+          "rank": 4,
+          "rankChange": 32
+        },
+        {
+          "query": "승리 아내 임신과 혼인신고",
+          "ratio": 0.0005562630479413576,
+          "rank": 5,
+          "rankChange": null
+        },
+        {
+          "query": "임찬규 손새은 결혼",
+          "ratio": 0.0005088652017283613,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "그것이 알고 싶다 1513회",
+          "ratio": 0.00048721136335694163,
+          "rank": 7,
+          "rankChange": null
+        },
+        {
+          "query": "지나 외모 변화 해명",
+          "ratio": 0.0004708506854763135,
+          "rank": 8,
+          "rankChange": 77
+        },
+        {
+          "query": "홍민기 전 연인 실종",
+          "ratio": 0.0004544900075956853,
+          "rank": 9,
+          "rankChange": null
+        },
+        {
+          "query": "슈 비주얼 변화",
+          "ratio": 0.0004374075351026765,
+          "rank": 10,
+          "rankChange": null
+        },
+        {
+          "query": "홍민기 전 연인",
+          "ratio": 0.0003933780637474566,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "수육 삶는법",
+          "ratio": 0.00035584474390366254,
+          "rank": 12,
+          "rankChange": 12
+        },
+        {
+          "query": "100일의 거짓말",
+          "ratio": 0.0003517545744335055,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.0003390028696147806,
+          "rank": 14,
+          "rankChange": 70
+        },
+        {
+          "query": "지그재그",
+          "ratio": 0.0003166272366309803,
+          "rank": 15,
+          "rankChange": 2
+        },
+        {
+          "query": "자라 세일",
+          "ratio": 0.0002687481940097303,
+          "rank": 16,
+          "rankChange": -12
+        },
+        {
+          "query": "이동연 팬레터 분리수거 논란",
+          "ratio": 0.0002653798191519539,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "승리 아내 추정 사진 진위논란",
+          "ratio": 0.00025118452510846767,
+          "rank": 18,
+          "rankChange": null
+        },
+        {
+          "query": "곽시양 유지애 오늘 결혼",
+          "ratio": 0.00025022213229196013,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "홍민기",
+          "ratio": 0.00023434265081958576,
+          "rank": 20,
+          "rankChange": 0
+        }
+      ]
+    },
+    "f_04": {
+      "label": "25-29세 여자",
+      "queries": [
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0011671245449640622,
+          "rank": 1,
+          "rankChange": 0
+        },
+        {
+          "query": "지그재그 포인트 뽑기",
+          "ratio": 0.00026790531531587403,
+          "rank": 2,
+          "rankChange": 1
+        },
+        {
+          "query": "지그재그 포인트",
+          "ratio": 0.0002319365461299465,
+          "rank": 3,
+          "rankChange": 1
+        },
+        {
+          "query": "지그재그",
+          "ratio": 0.00019621583742116327,
+          "rank": 4,
+          "rankChange": 13
+        },
+        {
+          "query": "자라 세일",
+          "ratio": 0.00019423135360400865,
+          "rank": 5,
+          "rankChange": -3
+        },
+        {
+          "query": "스타벅스 헬로키티",
+          "ratio": 0.0001882779021525448,
+          "rank": 6,
+          "rankChange": 3
+        },
+        {
+          "query": "연애남매2",
+          "ratio": 0.00016719276159527692,
+          "rank": 7,
+          "rankChange": null
+        },
+        {
+          "query": "부산 크리스마스 빌리지",
+          "ratio": 0.00016223155205239039,
+          "rank": 8,
+          "rankChange": -3
+        },
+        {
+          "query": "영화 폭설 결말",
+          "ratio": 0.00015404555630662756,
+          "rank": 9,
+          "rankChange": null
+        },
+        {
+          "query": "비짓재팬",
+          "ratio": 0.0001473479234237307,
+          "rank": 10,
+          "rankChange": 5
+        },
+        {
+          "query": "nid studio",
+          "ratio": 0.00014288283483513282,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "돈키호테 추천템",
+          "ratio": 0.0001394099881551122,
+          "rank": 12,
+          "rankChange": 4
+        },
+        {
+          "query": "홀드랩 써마3 단점",
+          "ratio": 0.00013519296004365866,
+          "rank": 13,
+          "rankChange": -5
+        },
+        {
+          "query": "미닛뮤트",
+          "ratio": 0.00012551860143502987,
+          "rank": 14,
+          "rankChange": -3
+        },
+        {
+          "query": "세븐일레븐 키티 다이어리",
+          "ratio": 0.00012527054095788553,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "미닛뮤트 케이스",
+          "ratio": 0.00011832484759784436,
+          "rank": 16,
+          "rankChange": 24
+        },
+        {
+          "query": "푸른길 결말",
+          "ratio": 0.00011534812187211243,
+          "rank": 17,
+          "rankChange": 20
+        },
+        {
+          "query": "승리",
+          "ratio": 0.0001151000613949681,
+          "rank": 18,
+          "rankChange": 40
+        },
+        {
+          "query": "치이카와 클리닉",
+          "ratio": 0.00011311557757781347,
+          "rank": 19,
+          "rankChange": -7
+        },
+        {
+          "query": "승리 아내 임신과 혼인신고",
+          "ratio": 0.0001088985494663599,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    },
+    "f_08": {
+      "label": "45-49세 여자",
+      "queries": [
+        {
+          "query": "슈 외모 변화",
+          "ratio": 0.0020099917757338544,
+          "rank": 1,
+          "rankChange": null
+        },
+        {
+          "query": "손연재 부부 30억 기부",
+          "ratio": 0.0009161486532174493,
+          "rank": 2,
+          "rankChange": -1
+        },
+        {
+          "query": "홍민기 전 여자친구 실종 수색",
+          "ratio": 0.0008557639840043528,
+          "rank": 3,
+          "rankChange": 33
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0007485182954540093,
+          "rank": 4,
+          "rankChange": -1
+        },
+        {
+          "query": "홍민기 전 연인 실종",
+          "ratio": 0.000684988591386064,
+          "rank": 5,
+          "rankChange": null
+        },
+        {
+          "query": "승리 아내 임신과 혼인신고",
+          "ratio": 0.0006198863698906943,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "임찬규 손새은 결혼",
+          "ratio": 0.0006170558385213304,
+          "rank": 7,
+          "rankChange": null
+        },
+        {
+          "query": "홍민기 전 연인",
+          "ratio": 0.0005878070143712368,
+          "rank": 8,
+          "rankChange": null
+        },
+        {
+          "query": "슈 비주얼 변화",
+          "ratio": 0.0005406314915485051,
+          "rank": 9,
+          "rankChange": null
+        },
+        {
+          "query": "그것이 알고 싶다 1513회",
+          "ratio": 0.000530567380012989,
+          "rank": 10,
+          "rankChange": null
+        },
+        {
+          "query": "수육 삶는법",
+          "ratio": 0.0005050925976887139,
+          "rank": 11,
+          "rankChange": 13
+        },
+        {
+          "query": "지나 외모 변화 해명",
+          "ratio": 0.00048559338158865145,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "100일의 거짓말",
+          "ratio": 0.0004749002630821656,
+          "rank": 13,
+          "rankChange": 84
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.0003616790083076096,
+          "rank": 14,
+          "rankChange": 65
+        },
+        {
+          "query": "라이어",
+          "ratio": 0.00034343780614948667,
+          "rank": 15,
+          "rankChange": null
+        },
+        {
+          "query": "홍민기 전 연인 실종 수색",
+          "ratio": 0.00032362408656393934,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "곽시양 유지애 결혼",
+          "ratio": 0.0003113584506300291,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "자라 세일",
+          "ratio": 0.0003022378495509677,
+          "rank": 18,
+          "rankChange": -12
+        },
+        {
+          "query": "라이어 강지선 살해 용의자 체포",
+          "ratio": 0.00030192334606548275,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "승리 아내 추정 사진 진위논란",
+          "ratio": 0.0002868271787622086,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    },
+    "m_07": {
+      "label": "40-44세 남자",
+      "queries": [
+        {
+          "query": "슈 외모 변화",
+          "ratio": 0.0007743650764139368,
+          "rank": 1,
+          "rankChange": null
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.000612612947607184,
+          "rank": 2,
+          "rankChange": 1
+        },
+        {
+          "query": "손연재 부부 30억 기부",
+          "ratio": 0.0005382441527535046,
+          "rank": 3,
+          "rankChange": -1
+        },
+        {
+          "query": "그것이 알고 싶다 1513회",
+          "ratio": 0.000490834046034284,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "임찬규 손새은 결혼",
+          "ratio": 0.0004838619715167516,
+          "rank": 5,
+          "rankChange": null
+        },
+        {
+          "query": "지나 외모 변화 해명",
+          "ratio": 0.0004322686200870115,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "승리 아내 임신과 혼인신고",
+          "ratio": 0.0003592942401368386,
+          "rank": 7,
+          "rankChange": null
+        },
+        {
+          "query": "LG 박동원 4년 55억 잔류설",
+          "ratio": 0.00034070204142341875,
+          "rank": 8,
+          "rankChange": null
+        },
+        {
+          "query": "손흥민 유럽 복귀설 발생",
+          "ratio": 0.00025238909753467445,
+          "rank": 9,
+          "rankChange": null
+        },
+        {
+          "query": "홍민기 전 여자친구 실종 수색",
+          "ratio": 0.000245417023017142,
+          "rank": 10,
+          "rankChange": null
+        },
+        {
+          "query": "DL이앤씨 부진",
+          "ratio": 0.00023844494849960957,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "슈 비주얼 변화",
+          "ratio": 0.00023844494849960957,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "임찬규 손새은 12월 결혼",
+          "ratio": 0.00023798014353177408,
+          "rank": 13,
+          "rankChange": 14
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.00022728962927155764,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "케이뱅크 돈나무",
+          "ratio": 0.00022450079946454468,
+          "rank": 15,
+          "rankChange": 0
+        },
+        {
+          "query": "자라 세일",
+          "ratio": 0.0001956828914587439,
+          "rank": 16,
+          "rankChange": -8
+        },
+        {
+          "query": "불꽃야구2 현역 선수 12명 출연 논란",
+          "ratio": 0.00019010523184471797,
+          "rank": 17,
+          "rankChange": -11
+        },
+        {
+          "query": "대학로 백골 28구",
+          "ratio": 0.00018034432752017253,
+          "rank": 18,
+          "rankChange": null
+        },
+        {
+          "query": "이지아 유튜브 데뷔",
+          "ratio": 0.00016686498345294315,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "이해욱 프로필",
+          "ratio": 0.00016407615364593016,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    },
+    "m_06": {
+      "label": "35-39세 남자",
+      "queries": [
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0008794674747814308,
+          "rank": 1,
+          "rankChange": 0
+        },
+        {
+          "query": "슈 외모 변화",
+          "ratio": 0.000393016662423405,
+          "rank": 2,
+          "rankChange": null
+        },
+        {
+          "query": "손연재 부부 30억 기부",
+          "ratio": 0.0003356708349503044,
+          "rank": 3,
+          "rankChange": 2
+        },
+        {
+          "query": "지나 외모 변화 해명",
+          "ratio": 0.0003282554262253345,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "승리 아내 임신과 혼인신고",
+          "ratio": 0.0003015599548154428,
+          "rank": 5,
+          "rankChange": null
+        },
+        {
+          "query": "그것이 알고 싶다 1513회",
+          "ratio": 0.00027980808922219776,
+          "rank": 6,
+          "rankChange": null
+        },
+        {
+          "query": "임찬규 손새은 결혼",
+          "ratio": 0.00023877616094403098,
+          "rank": 7,
+          "rankChange": null
+        },
+        {
+          "query": "손흥민 유럽 복귀설 발생",
+          "ratio": 0.00017006004009264316,
+          "rank": 8,
+          "rankChange": null
+        },
+        {
+          "query": "메르 블로그",
+          "ratio": 0.00016857695834764918,
+          "rank": 9,
+          "rankChange": 4
+        },
+        {
+          "query": "자라 세일",
+          "ratio": 0.0001611615496226793,
+          "rank": 10,
+          "rankChange": -3
+        },
+        {
+          "query": "프로레슬링 뉴스레터",
+          "ratio": 0.00015572358322436802,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "LG 박동원 4년 55억 잔류설",
+          "ratio": 0.0001512743379893861,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "DL이앤씨 부진",
+          "ratio": 0.00014682509275440412,
+          "rank": 13,
+          "rankChange": null
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.00014633073217273947,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "수육 삶는법",
+          "ratio": 0.00013891532344776958,
+          "rank": 15,
+          "rankChange": 68
+        },
+        {
+          "query": "임찬규 손새은 12월 결혼",
+          "ratio": 0.00012952247239614103,
+          "rank": 16,
+          "rankChange": 35
+        },
+        {
+          "query": "사카미치 미루",
+          "ratio": 0.00012902811181447635,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "대학로 백골 28구",
+          "ratio": 0.00012803939065114705,
+          "rank": 18,
+          "rankChange": null
+        },
+        {
+          "query": "슈 비주얼 변화",
+          "ratio": 0.00012507322716115906,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "손새은",
+          "ratio": 0.00012309578483450044,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    },
+    "f_09": {
+      "label": "50-54세 여자",
+      "queries": [
+        {
+          "query": "슈 외모 변화",
+          "ratio": 0.0018202629889164969,
+          "rank": 1,
+          "rankChange": null
+        },
+        {
+          "query": "손연재 부부 30억 기부",
+          "ratio": 0.0009735818217350365,
+          "rank": 2,
+          "rankChange": 0
+        },
+        {
+          "query": "홍민기 전 여자친구 실종 수색",
+          "ratio": 0.0009502321012971785,
+          "rank": 3,
+          "rankChange": 32
+        },
+        {
+          "query": "홍민기 전 연인 실종",
+          "ratio": 0.0007075980497907408,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "수육 삶는법",
+          "ratio": 0.0005654693166907355,
+          "rank": 5,
+          "rankChange": 14
+        },
+        {
+          "query": "100일의 거짓말",
+          "ratio": 0.0005634389062178783,
+          "rank": 6,
+          "rankChange": 87
+        },
+        {
+          "query": "홍민기 전 연인",
+          "ratio": 0.0005461804171985919,
+          "rank": 7,
+          "rankChange": null
+        },
+        {
+          "query": "임찬규 손새은 결혼",
+          "ratio": 0.000531459941270377,
+          "rank": 8,
+          "rankChange": null
+        },
+        {
+          "query": "라이어",
+          "ratio": 0.0005086178234507333,
+          "rank": 9,
+          "rankChange": null
+        },
+        {
+          "query": "승리 아내 임신과 혼인신고",
+          "ratio": 0.0004893289239585898,
+          "rank": 10,
+          "rankChange": null
+        },
+        {
+          "query": "그것이 알고 싶다 1513회",
+          "ratio": 0.0004883137187221612,
+          "rank": 11,
+          "rankChange": null
+        },
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0004593803694839458,
+          "rank": 12,
+          "rankChange": -2
+        },
+        {
+          "query": "라이어 기본정보",
+          "ratio": 0.0004284166097728732,
+          "rank": 13,
+          "rankChange": 10
+        },
+        {
+          "query": "동치미담그는법",
+          "ratio": 0.000414711339081087,
+          "rank": 14,
+          "rankChange": 0
+        },
+        {
+          "query": "승리 임신한 아내와 입국",
+          "ratio": 0.000414711339081087,
+          "rank": 15,
+          "rankChange": 84
+        },
+        {
+          "query": "김장 레시피",
+          "ratio": 0.00040557449195322947,
+          "rank": 16,
+          "rankChange": -4
+        },
+        {
+          "query": "지나 외모 변화 해명",
+          "ratio": 0.0003933920291160862,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "홍민기 전 연인 실종 수색",
+          "ratio": 0.00038019436104251423,
+          "rank": 18,
+          "rankChange": null
+        },
+        {
+          "query": "슈 비주얼 변화",
+          "ratio": 0.0003741031296239426,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "케이뱅크 돈나무",
+          "ratio": 0.00035633703798644193,
+          "rank": 20,
+          "rankChange": -5
+        }
+      ]
+    },
+    "f_03": {
+      "label": "19-24세 여자",
+      "queries": [
+        {
+          "query": "승리 와이프",
+          "ratio": 0.0016392725194337365,
+          "rank": 1,
+          "rankChange": 0
+        },
+        {
+          "query": "자라 세일",
+          "ratio": 0.00031319648650486955,
+          "rank": 2,
+          "rankChange": 0
+        },
+        {
+          "query": "하트 특수기호",
+          "ratio": 0.0002520335362783294,
+          "rank": 3,
+          "rankChange": 8
+        },
+        {
+          "query": "한능검",
+          "ratio": 0.0002520335362783294,
+          "rank": 4,
+          "rankChange": null
+        },
+        {
+          "query": "임용고시 일정",
+          "ratio": 0.00023779733234628985,
+          "rank": 5,
+          "rankChange": null
+        },
+        {
+          "query": "볶음너구리 매콤마요",
+          "ratio": 0.0002362155319093966,
+          "rank": 6,
+          "rankChange": 2
+        },
+        {
+          "query": "설빙 네이버페이",
+          "ratio": 0.00022461566203884587,
+          "rank": 7,
+          "rankChange": 9
+        },
+        {
+          "query": "스타벅스 헬로키티",
+          "ratio": 0.00019719778779936231,
+          "rank": 8,
+          "rankChange": 6
+        },
+        {
+          "query": "기묘한이야기 팝업",
+          "ratio": 0.00019297965330098023,
+          "rank": 9,
+          "rankChange": null
+        },
+        {
+          "query": "연애남매2",
+          "ratio": 0.00018981605242719368,
+          "rank": 10,
+          "rankChange": null
+        },
+        {
+          "query": "설빙 50%",
+          "ratio": 0.00018665245155340712,
+          "rank": 11,
+          "rankChange": 6
+        },
+        {
+          "query": "중등임용 시간표",
+          "ratio": 0.00018454338430421607,
+          "rank": 12,
+          "rankChange": null
+        },
+        {
+          "query": "부산 크리스마스 빌리지",
+          "ratio": 0.0001829615838673228,
+          "rank": 13,
+          "rankChange": 0
+        },
+        {
+          "query": "한능검 81회 난이도",
+          "ratio": 0.0001813797834304295,
+          "rank": 14,
+          "rankChange": null
+        },
+        {
+          "query": "px 화장품",
+          "ratio": 0.00018032524980583398,
+          "rank": 15,
+          "rankChange": 14
+        },
+        {
+          "query": "승리",
+          "ratio": 0.00017927071618123848,
+          "rank": 16,
+          "rankChange": null
+        },
+        {
+          "query": "한능검 시험시간",
+          "ratio": 0.00017874344936894072,
+          "rank": 17,
+          "rankChange": null
+        },
+        {
+          "query": "밸런스게임",
+          "ratio": 0.00017716164893204743,
+          "rank": 18,
+          "rankChange": 4
+        },
+        {
+          "query": "nid studio",
+          "ratio": 0.00017452531487055864,
+          "rank": 19,
+          "rankChange": null
+        },
+        {
+          "query": "토익 준비물",
+          "ratio": 0.00015818004368932807,
+          "rank": 20,
+          "rankChange": null
+        }
+      ]
+    }
+  },
+  "main_inflow_referrer_domains": [
+    {
+      "referrerDomain": "네이버 메인_모바일_홈판",
+      "rank": 1,
+      "ratio": 0.8237410435282461
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일",
+      "rank": 2,
+      "ratio": 0.0351180468257153
+    },
+    {
+      "referrerDomain": "네이버 메인_PC",
+      "rank": 3,
+      "ratio": 0.03215284977185848
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일_스포츠판",
+      "rank": 4,
+      "ratio": 0.02024137364246839
+    },
+    {
+      "referrerDomain": "네이버 메인_모바일_엔터판",
+      "rank": 5,
+      "ratio": 0.019287485870284855
+    }
+  ],
+  "main_inflow_contents": [
+    {
+      "title": "알고보니 중국산 ㅠㅠ 창억떡 호박인절미 웨이팅 안하고 5년째 쿠팡 구매 내돈내산 찐후기 가격 칼로리까지",
+      "url": "http://blog.naver.com/zhujioz335/224487559793"
+    },
+    {
+      "title": "양악 아니고 하악수술 한 나솔 33기 영철.. 대체 얼마나 잘생겨질까?",
+      "url": "http://blog.naver.com/lovelyrael/224491522313"
+    },
+    {
+      "title": "드레스 잘못 입은 줄 알았는데...제니가 입자 난리 난 역대급 드레스",
+      "url": "http://blog.naver.com/pflog/224486915352"
+    },
+    {
+      "title": "\"1970~1973년생은 날벼락 맞겠네\" 국민연금 60세부터 생활비로 쓰려 했는데... 정상수령은 65세라니 '걱정'",
+      "url": "http://blog.naver.com/yoonkone/224475104226"
+    },
+    {
+      "title": "\"65세부터 무조건 세금뗀다?“ 국민연금 150만 원 과세 기준이라는데",
+      "url": "http://blog.naver.com/qkqk0456/224489863687"
+    },
+    {
+      "title": "다이어트가 성형 백배인 이유 ..ㄷㄷ",
+      "url": "http://blog.naver.com/jayuyu/224494128571"
+    },
+    {
+      "title": "\"돈 쓰지 마\" 하던 남대문 스카프 아저씨 한 달 수익, 따져봤더니..",
+      "url": "http://blog.naver.com/jk881822/224476531770"
+    },
+    {
+      "title": "천만원어치 입고 국방색 아줌마룩 소리 들은 여배우 패션",
+      "url": "http://blog.naver.com/dabiniii-559/224489544399"
+    },
+    {
+      "title": "\"사돈 처녀 결혼식에 축의금 150만원을 냈는데..\" 며느리가 다음 날 보낸 문자에 굳었다",
+      "url": "http://blog.naver.com/rkdmfskfdp42/224469572462"
+    },
+    {
+      "title": "코스트코 에르노 패딩 다시 들어왔어요… 가격 실화인가요?",
+      "url": "http://blog.naver.com/tock1004/224489954845"
+    },
+    {
+      "title": "KT 위즈 내야수 오윤석, KIA 타이거즈와 FA 계약 맺고 새로운 도전을 할까? 김도영 대신 3루수 맡을까?",
+      "url": "http://blog.naver.com/gaoblade/224495023422"
+    },
+    {
+      "title": "몸에 천만원을 걸치는 재력... 전도연의 어른 여자 패션",
+      "url": "http://blog.naver.com/miming_z/224493911114"
+    },
+    {
+      "title": "\"전국민이 사기당했나\" 국민연금 조기수령 미처 몰랐던 치명적인 함정",
+      "url": "http://blog.naver.com/swifty_7/224492097835"
+    },
+    {
+      "title": "충격적 결말! 日 명장 매직 끝났다! \"김연경 원더독스에 지는 수준\" 완전히 망한 흥국생명, 5연패 수렁...선수들 발전이 없다!",
+      "url": "http://blog.naver.com/sports_complex/224495331187"
+    },
+    {
+      "title": "[계약결혼] 16기 상철 아이즈매거진 영숙 소개팅 영상 삭제 요구, 미수용시 법적 대응 예고",
+      "url": "http://blog.naver.com/dodongtak0/224495027322"
+    },
+    {
+      "title": "191만원대 같은 옷인데 머리가 다 했네.. 김현주·송지효·채정안 원피스",
+      "url": "http://blog.naver.com/choyam_/224495275219"
+    },
+    {
+      "title": "드레스 300벌 입어 보고 고른 게..'이끼색' 드레스?? 칸 첫 레드카펫 아이유",
+      "url": "http://blog.naver.com/jbidea/224489601399"
+    },
+    {
+      "title": "'안 어울린다'욕 엄청 먹었다! 100일의 거짓말 송지효가 떠올리게 한 시청률 50% 국민 사극",
+      "url": "http://blog.naver.com/odri2058/224491192859"
+    },
+    {
+      "title": "시부모님 패딩은 180만원.. 저희 아빠 점퍼는 19만원 ..이거 맞나요?",
+      "url": "http://blog.naver.com/crimori/224479488900"
+    },
+    {
+      "title": "이애영은 살아 있다?.. 스즈키가 13년 버틴 이유까지, 반전 예측 쏟아진 100일의 거짓말",
+      "url": "http://blog.naver.com/businessfinder/224491888728"
+    }
+  ],
+  "category_comparison": [
+    {
+      "group": "취미·여가·여행",
+      "category": "맛집",
+      "cv_index": 100,
+      "duration_ms": 111081
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "패션·미용",
+      "cv_index": 76,
+      "duration_ms": 97283
+    },
+    {
+      "group": "지식·동향",
+      "category": "비즈니스·경제",
+      "cv_index": 59,
+      "duration_ms": 164785
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "상품리뷰",
+      "cv_index": 46,
+      "duration_ms": 111475
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "일상·생각",
+      "cv_index": 44,
+      "duration_ms": 136393
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "국내여행",
+      "cv_index": 42,
+      "duration_ms": 131841
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "세계여행",
+      "cv_index": 34,
+      "duration_ms": 167012
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "육아·결혼",
+      "cv_index": 32,
+      "duration_ms": 130092
+    },
+    {
+      "group": "지식·동향",
+      "category": "건강·의학",
+      "cv_index": 24,
+      "duration_ms": 171921
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "스타·연예인",
+      "cv_index": 23,
+      "duration_ms": 131065
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "인테리어·DIY",
+      "cv_index": 22,
+      "duration_ms": 127120
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "스포츠",
+      "cv_index": 22,
+      "duration_ms": 133020
+    },
+    {
+      "group": "지식·동향",
+      "category": "교육·학문",
+      "cv_index": 21,
+      "duration_ms": 175444
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "요리·레시피",
+      "cv_index": 19,
+      "duration_ms": 218788
+    },
+    {
+      "group": "지식·동향",
+      "category": "IT·컴퓨터",
+      "cv_index": 16,
+      "duration_ms": 184830
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "자동차",
+      "cv_index": 16,
+      "duration_ms": 135489
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "드라마",
+      "cv_index": 14,
+      "duration_ms": 163710
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "방송",
+      "cv_index": 13,
+      "duration_ms": 153546
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "취미",
+      "cv_index": 11,
+      "duration_ms": 132931
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "게임",
+      "cv_index": 10,
+      "duration_ms": 341961
+    },
+    {
+      "group": "지식·동향",
+      "category": "사회·정치",
+      "cv_index": 6,
+      "duration_ms": 166257
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "문학·책",
+      "cv_index": 6,
+      "duration_ms": 162002
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "영화",
+      "cv_index": 5,
+      "duration_ms": 173659
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "공연·전시",
+      "cv_index": 4,
+      "duration_ms": 131941
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "반려동물",
+      "cv_index": 4,
+      "duration_ms": 127478
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "음악",
+      "cv_index": 4,
+      "duration_ms": 199823
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "만화·애니",
+      "cv_index": 4,
+      "duration_ms": 147525
+    },
+    {
+      "group": "지식·동향",
+      "category": "어학·외국어",
+      "cv_index": 3,
+      "duration_ms": 189419
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "좋은글·이미지",
+      "cv_index": 3,
+      "duration_ms": 151978
+    },
+    {
+      "group": "취미·여가·여행",
+      "category": "사진",
+      "cv_index": 2,
+      "duration_ms": 110825
+    },
+    {
+      "group": "생활·노하우·쇼핑",
+      "category": "원예·재배",
+      "cv_index": 2,
+      "duration_ms": 148649
+    },
+    {
+      "group": "엔터테인먼트·예술",
+      "category": "미술·디자인",
+      "cv_index": 2,
+      "duration_ms": 155316
+    }
+  ],
+  "interest_category_timeseries": {
+    "요리·레시피": [
+      {
+        "date": "2026-11-14",
+        "metricValue": 98
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 99
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-20",
+        "metricValue": 88
+      },
+      {
+        "date": "2026-11-21",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-22",
+        "metricValue": 99
+      },
+      {
+        "date": "2026-11-23",
+        "metricValue": 99
+      },
+      {
+        "date": "2026-11-24",
+        "metricValue": 96
+      },
+      {
+        "date": "2026-11-25",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-26",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-27",
+        "metricValue": 86
+      },
+      {
+        "date": "2026-11-28",
+        "metricValue": 92
+      }
+    ],
+    "IT·컴퓨터": [
+      {
+        "date": "2026-11-14",
+        "metricValue": 84
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 83
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 97
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 96
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 94
+      },
+      {
+        "date": "2026-11-20",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-21",
+        "metricValue": 78
+      },
+      {
+        "date": "2026-11-22",
+        "metricValue": 80
+      },
+      {
+        "date": "2026-11-23",
+        "metricValue": 95
+      },
+      {
+        "date": "2026-11-24",
+        "metricValue": 93
+      },
+      {
+        "date": "2026-11-25",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-26",
+        "metricValue": 90
+      },
+      {
+        "date": "2026-11-27",
+        "metricValue": 88
+      },
+      {
+        "date": "2026-11-28",
+        "metricValue": 78
+      }
+    ],
+    "패션·미용": [
+      {
+        "date": "2026-11-14",
+        "metricValue": 95
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 94
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 86
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 87
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 90
+      },
+      {
+        "date": "2026-11-20",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-21",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-22",
+        "metricValue": 98
+      },
+      {
+        "date": "2026-11-23",
+        "metricValue": 97
+      },
+      {
+        "date": "2026-11-24",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-25",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-26",
+        "metricValue": 96
+      },
+      {
+        "date": "2026-11-27",
+        "metricValue": 97
+      },
+      {
+        "date": "2026-11-28",
+        "metricValue": 94
+      }
+    ],
+    "비즈니스·경제": [
+      {
+        "date": "2026-11-14",
+        "metricValue": 74
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 78
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 95
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 88
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 86
+      },
+      {
+        "date": "2026-11-20",
+        "metricValue": 82
+      },
+      {
+        "date": "2026-11-21",
+        "metricValue": 69
+      },
+      {
+        "date": "2026-11-22",
+        "metricValue": 71
+      },
+      {
+        "date": "2026-11-23",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-24",
+        "metricValue": 90
+      },
+      {
+        "date": "2026-11-25",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-26",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-27",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-28",
+        "metricValue": 80
+      }
+    ],
+    "영화": [
+      {
+        "date": "2026-11-14",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 97
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 76
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 74
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 79
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 75
+      },
+      {
+        "date": "2026-11-20",
+        "metricValue": 80
+      },
+      {
+        "date": "2026-11-21",
+        "metricValue": 87
+      },
+      {
+        "date": "2026-11-22",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-23",
+        "metricValue": 75
+      },
+      {
+        "date": "2026-11-24",
+        "metricValue": 80
+      },
+      {
+        "date": "2026-11-25",
+        "metricValue": 83
+      },
+      {
+        "date": "2026-11-26",
+        "metricValue": 80
+      },
+      {
+        "date": "2026-11-27",
+        "metricValue": 83
+      },
+      {
+        "date": "2026-11-28",
+        "metricValue": 97
+      }
+    ],
+    "게임": [
+      {
+        "date": "2026-11-14",
+        "metricValue": 93
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 80
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 75
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 75
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 76
+      },
+      {
+        "date": "2026-11-20",
+        "metricValue": 75
+      },
+      {
+        "date": "2026-11-21",
+        "metricValue": 85
+      },
+      {
+        "date": "2026-11-22",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-23",
+        "metricValue": 79
+      },
+      {
+        "date": "2026-11-24",
+        "metricValue": 72
+      },
+      {
+        "date": "2026-11-25",
+        "metricValue": 71
+      },
+      {
+        "date": "2026-11-26",
+        "metricValue": 70
+      },
+      {
+        "date": "2026-11-27",
+        "metricValue": 70
+      },
+      {
+        "date": "2026-11-28",
+        "metricValue": 81
+      }
+    ],
+    "국내여행": [
+      {
+        "date": "2026-11-14",
+        "metricValue": 97
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 90
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 84
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 81
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 78
+      },
+      {
+        "date": "2026-11-20",
+        "metricValue": 85
+      },
+      {
+        "date": "2026-11-21",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-22",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-23",
+        "metricValue": 82
+      },
+      {
+        "date": "2026-11-24",
+        "metricValue": 78
+      },
+      {
+        "date": "2026-11-25",
+        "metricValue": 76
+      },
+      {
+        "date": "2026-11-26",
+        "metricValue": 77
+      },
+      {
+        "date": "2026-11-27",
+        "metricValue": 81
+      },
+      {
+        "date": "2026-11-28",
+        "metricValue": 90
+      }
+    ],
+    "세계여행": [
+      {
+        "date": "2026-11-14",
+        "metricValue": 89
+      },
+      {
+        "date": "2026-11-15",
+        "metricValue": 96
+      },
+      {
+        "date": "2026-11-16",
+        "metricValue": 100
+      },
+      {
+        "date": "2026-11-17",
+        "metricValue": 95
+      },
+      {
+        "date": "2026-11-18",
+        "metricValue": 92
+      },
+      {
+        "date": "2026-11-19",
+        "metricValue": 87
+      },
+      {
+        "date": "2026-11-20",
+        "metricValue": 86
+      },
+      {
+        "date": "2026-11-21",
+        "metricValue": 82
+      },
+      {
+        "date": "2026-11-22",
+        "metricValue": 94
+      },
+      {
+        "date": "2026-11-23",
+        "metricValue": 99
+      },
+      {
+        "date": "2026-11-24",
+        "metricValue": 91
+      },
+      {
+        "date": "2026-11-25",
+        "metricValue": 87
+      },
+      {
+        "date": "2026-11-26",
+        "metricValue": 85
+      },
+      {
+        "date": "2026-11-27",
+        "metricValue": 82
+      },
+      {
+        "date": "2026-11-28",
+        "metricValue": 82
+      }
+    ]
+  }
+}

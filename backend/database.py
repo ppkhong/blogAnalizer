@@ -1,9 +1,6 @@
 """
-blogAnalysis 로컬 SQLite 데이터베이스 모듈
-- 등록한 블로그 영구 저장 (saved_blogs)
-- 순위 모니터링 궤적 (rank_monitors, rank_history)
-- 키워드 노출 내역 회차 기록 (keyword_exposure_history)
-- AI 브리핑 메이트 월간 명단 기록 (mate_snapshots)
+blogAnalizer 로컬 SQLite 데이터베이스 모듈
+- 등록한 내 블로그 영구 저장 (saved_blogs)
 """
 import os
 import sqlite3
@@ -22,7 +19,6 @@ def get_conn() -> sqlite3.Connection:
 def init_db() -> None:
     conn = get_conn()
     cur = conn.cursor()
-
     cur.execute(
         """
         CREATE TABLE IF NOT EXISTS saved_blogs (
@@ -38,72 +34,6 @@ def init_db() -> None:
         )
         """
     )
-
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS rank_monitors (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            blog_id TEXT NOT NULL,
-            keyword TEXT NOT NULL,
-            pinned INTEGER DEFAULT 1,
-            created_at TEXT NOT NULL,
-            UNIQUE(blog_id, keyword)
-        )
-        """
-    )
-
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS rank_history (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            blog_id TEXT NOT NULL,
-            keyword TEXT NOT NULL,
-            main_rank INTEGER,
-            blog_tab_rank INTEGER,
-            smartblock_rank INTEGER,
-            ai_briefing_cited INTEGER DEFAULT 0,
-            post_title TEXT,
-            post_url TEXT,
-            measured_at TEXT NOT NULL
-        )
-        """
-    )
-
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS keyword_exposure_history (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            keyword TEXT NOT NULL,
-            round_label TEXT NOT NULL,
-            rank_pos INTEGER NOT NULL,
-            source_type TEXT NOT NULL,
-            blog_id TEXT NOT NULL,
-            author_name TEXT NOT NULL,
-            post_title TEXT NOT NULL,
-            post_url TEXT NOT NULL,
-            measured_at TEXT NOT NULL
-        )
-        """
-    )
-
-
-
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS mate_snapshots (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            month_label TEXT NOT NULL,
-            category TEXT NOT NULL,
-            blog_id TEXT NOT NULL,
-            nickname TEXT NOT NULL,
-            total_citations INTEGER NOT NULL,
-            top_citations INTEGER NOT NULL,
-            sub_citations INTEGER NOT NULL,
-            measured_at TEXT NOT NULL
-        )
-        """
-    )
-
     conn.commit()
     conn.close()
 
@@ -128,32 +58,45 @@ def upsert_saved_blog(
     cur.execute("SELECT * FROM saved_blogs WHERE blog_id = ?", (bid,))
     existing = cur.fetchone()
 
-    cur.execute("SELECT COUNT(*) AS cnt FROM saved_blogs")
-    total_cnt = cur.fetchone()["cnt"]
-    make_primary = 1 if (is_primary or total_cnt == 0) else (existing["is_primary"] if existing else 0)
-
-    if make_primary == 1:
+    if is_primary:
         cur.execute("UPDATE saved_blogs SET is_primary = 0")
 
-    final_title = blog_title.strip() if blog_title.strip() else (existing["blog_title"] if existing else f"{bid}님의 블로그")
-    final_nick = nickname.strip() if nickname.strip() else (existing["nickname"] if existing else bid)
-    final_cat = category.strip() if (category.strip() and category != "미분류") else (existing["category"] if existing else "미분류")
-    final_memo = memo.strip() if memo.strip() else (existing["memo"] if existing else "")
+    if existing:
+        final_title = blog_title.strip() if blog_title and blog_title.strip() else existing["blog_title"]
+        final_nick = nickname.strip() if nickname and nickname.strip() else existing["nickname"]
+        final_cat = category.strip() if category and category.strip() and category != "미분류" else existing["category"]
+        final_primary = 1 if is_primary else existing["is_primary"]
+        final_memo = memo if memo is not None else existing["memo"]
+        cur.execute(
+            """
+            UPDATE saved_blogs
+            SET blog_title = ?, nickname = ?, category = ?, blog_url = ?,
+                is_primary = ?, memo = ?, last_analyzed_at = ?
+            WHERE blog_id = ?
+            """,
+            (final_title, final_nick, final_cat, blog_url, final_primary, final_memo, now_str, bid),
+        )
+    else:
+        cur.execute("SELECT COUNT(*) AS cnt FROM saved_blogs")
+        cnt = cur.fetchone()["cnt"]
+        final_primary = 1 if (is_primary or cnt == 0) else 0
+        cur.execute(
+            """
+            INSERT INTO saved_blogs (blog_id, blog_title, nickname, category, blog_url, is_primary, memo, last_analyzed_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                bid,
+                blog_title.strip() or f"{bid}의 블로그",
+                nickname.strip() or bid,
+                category.strip() or "네이버 블로그",
+                blog_url,
+                final_primary,
+                memo or "",
+                now_str,
+            ),
+        )
 
-    cur.execute(
-        """
-        INSERT INTO saved_blogs (blog_id, blog_title, nickname, category, blog_url, is_primary, memo, last_analyzed_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(blog_id) DO UPDATE SET
-            blog_title = excluded.blog_title,
-            nickname = excluded.nickname,
-            category = excluded.category,
-            is_primary = excluded.is_primary,
-            memo = excluded.memo,
-            last_analyzed_at = excluded.last_analyzed_at
-        """,
-        (bid, final_title, final_nick, final_cat, blog_url, make_primary, final_memo, now_str),
-    )
     conn.commit()
     conn.close()
     return list_saved_blogs()
@@ -162,37 +105,26 @@ def upsert_saved_blog(
 def list_saved_blogs() -> List[Dict[str, Any]]:
     conn = get_conn()
     cur = conn.cursor()
-    cur.execute(
-        "SELECT blog_id, blog_title, nickname, category, blog_url, is_primary, memo, last_analyzed_at FROM saved_blogs ORDER BY is_primary DESC, last_analyzed_at DESC"
-    )
+    cur.execute("SELECT * FROM saved_blogs ORDER BY is_primary DESC, last_analyzed_at DESC, id DESC")
     rows = [dict(r) for r in cur.fetchall()]
     conn.close()
     return rows
 
 
 def delete_saved_blog(blog_id: str) -> List[Dict[str, Any]]:
-    bid = (blog_id or "").strip()
     conn = get_conn()
     cur = conn.cursor()
-    cur.execute("DELETE FROM saved_blogs WHERE blog_id = ?", (bid,))
-    # 만약 대표 블로그가 없으면 가장 최근 블로그를 대표로 승격
-    cur.execute("SELECT blog_id FROM saved_blogs WHERE is_primary = 1")
-    if not cur.fetchone():
-        cur.execute("SELECT blog_id FROM saved_blogs ORDER BY last_analyzed_at DESC LIMIT 1")
-        top_row = cur.fetchone()
-        if top_row:
-            cur.execute("UPDATE saved_blogs SET is_primary = 1 WHERE blog_id = ?", (top_row["blog_id"],))
+    cur.execute("DELETE FROM saved_blogs WHERE blog_id = ?", (blog_id.strip(),))
     conn.commit()
     conn.close()
     return list_saved_blogs()
 
 
 def set_primary_saved_blog(blog_id: str) -> List[Dict[str, Any]]:
-    bid = (blog_id or "").strip()
     conn = get_conn()
     cur = conn.cursor()
     cur.execute("UPDATE saved_blogs SET is_primary = 0")
-    cur.execute("UPDATE saved_blogs SET is_primary = 1 WHERE blog_id = ?", (bid,))
+    cur.execute("UPDATE saved_blogs SET is_primary = 1 WHERE blog_id = ?", (blog_id.strip(),))
     conn.commit()
     conn.close()
     return list_saved_blogs()

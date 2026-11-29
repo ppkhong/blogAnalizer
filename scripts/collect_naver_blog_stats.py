@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
 네이버 블로그 공식 통계 (https://admin.blog.naver.com/<blog_id>/stat/today -> https://blog.stat.naver.com) 수집기
-- 일간 현황 (오늘 실시간 + 선택한 날짜): 조회수(CV), 방문횟수(Visit), 순방문자수(UV), 평균 사용시간(초)
-- 이웃/피이웃/기타 방문 분포, 시간대별(00시~23시) 조회수 분포 (당일 vs 전일 vs 월평균)
-- 성별·연령별(0~12세 ~ 60세+) 조회 분포, 모바일/PC 기기별 분포
-- 유입 경로(도메인) 및 유입 검색어 상세, 게시물 조회수·공감·댓글 순위
-- 네이버 블로그 전체 평균 및 상위 그룹(TOP) 비교 벤치마크
+- 기본 동작: 사람이 실제 브라우저에서 통계 탭을 하나씩 클릭하며 읽는 것과 동일한 시간차(Human Pacing) 적용
+  * 실제 프론트엔드(blog.stat.naver.com)와 동일한 캐시 버스터 `&_=<epoch_ms>_<rand5>` 및 탭별 실제 `Referer` 헤더 전송
+  * 호출 간 1.5~3.8초 비균일(가우시안 지터) 대기
+  * 메뉴/탭 전환 시 3.2~6.4초 화면 확인 휴지기
+  * 4~5회 요청마다 3.5~6.8초 차트 독해(Reading Pause) 휴지기
+  * 다중 날짜 이동 시 5.0~9.5초 캘린더 조작 대기, 다중 계정 전환 시 12.0~22.0초 휴지기
 """
 import argparse
 import datetime
@@ -15,7 +16,7 @@ import sys
 import time
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
@@ -34,6 +35,42 @@ AGE_CODE_LABELS: Dict[str, str] = {
     "10": "55-59세",
     "11": "60세 이상",
 }
+
+# 각 API가 호출되는 실제 블로그 통계 화면의 탭 경로(Referer) 매핑
+ENDPOINT_REFERER_PATHS: Dict[str, str] = {
+    "blog/user-info": "/blog/stat/today",
+    "blog/daily/visit": "/blog/daily/visit",
+    "blog/daily/rankCv": "/blog/daily/rankCv",
+    "blog/daily/referer/total": "/blog/daily/referer",
+    "blog/daily/demo": "/blog/daily/demo",
+    "blog/visit/cv": "/blog/visit/cv",
+    "blog/visit/uv": "/blog/visit/uv",
+    "blog/visit/averageDuration": "/blog/visit/averageDuration",
+    "blog/user/referer/search": "/blog/user/referer/search",
+    "blog/user/device/mobile": "/blog/user/device",
+    "blog/user/hour/cv": "/blog/user/hour/cv",
+    "blog/user/relationDelta": "/blog/user/relationDelta",
+    "blog/average/upperGroup": "/blog/average/upperGroup",
+    "blog/rank/likePc": "/blog/rank/like",
+    "blog/rank/commentPc": "/blog/rank/comment",
+}
+
+
+def human_sleep(
+    min_sec: float = 1.5,
+    max_sec: float = 3.8,
+    reason: str = "",
+    enabled: bool = True,
+) -> None:
+    if not enabled:
+        return
+    mean = (min_sec + max_sec) / 2.0
+    sigma = (max_sec - min_sec) / 3.2
+    wait_s = random.gauss(mean, sigma)
+    wait_s = max(min_sec, min(max_sec * 1.15, wait_s))
+    if reason:
+        print(f"[PACE] {reason} ({wait_s:.1f}초 대기)...", file=sys.stderr, flush=True)
+    time.sleep(wait_s)
 
 
 def load_cookie_header(blog_id: str = "lifenknow") -> str:
@@ -58,7 +95,6 @@ def load_cookie_header(blog_id: str = "lifenknow") -> str:
                     return str(raw["cookie_header"])
             except Exception:
                 pass
-    # Fallback to get_cookie_header from collect_creator_advisor_trends
     try:
         sys.path.insert(0, str(BASE_DIR / "scripts"))
         from collect_creator_advisor_trends import get_cookie_header
@@ -67,11 +103,25 @@ def load_cookie_header(blog_id: str = "lifenknow") -> str:
         raise RuntimeError(f"네이버 로그인 쿠키를 찾을 수 없습니다 ({blog_id}): {e}")
 
 
-def fetch_stat_json(path: str, cookie_hdr: str, blog_id: str, params: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
-    url = f"https://blog.stat.naver.com/api/{path.lstrip('/')}"
+def fetch_stat_json(
+    path: str,
+    cookie_hdr: str,
+    blog_id: str,
+    params: Optional[Dict[str, str]] = None,
+) -> Dict[str, Any]:
+    clean_path = path.lstrip("/")
+    url = f"https://blog.stat.naver.com/api/{clean_path}"
     if params:
         qs = "&".join(f"{k}={v}" for k, v in params.items())
-        url = f"{url}?{qs}&exclude="
+        # 실제 blog.stat.naver.com JS 번들(app.81aee6347f6846ae271a.js)과 동일한 쿼리 포맷:
+        # ?timeDimension=...&startDate=...&exclude=&_=<epoch_ms>_<Math.ceil(1e5*Math.random())>
+        ts_ms = int(time.time() * 1000)
+        rand_num = random.randint(10000, 99999)
+        url = f"{url}?{qs}&exclude=&_={ts_ms}_{rand_num}"
+
+    ref_subpath = ENDPOINT_REFERER_PATHS.get(clean_path, "/blog/stat/today")
+    referer_url = f"https://blog.stat.naver.com{ref_subpath}?blogId={blog_id}"
+
     req = urllib.request.Request(
         url,
         headers={
@@ -80,8 +130,12 @@ def fetch_stat_json(path: str, cookie_hdr: str, blog_id: str, params: Optional[D
                 "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                 "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
             ),
-            "Referer": f"https://blog.stat.naver.com/blog/stat/today?blogId={blog_id}",
+            "Referer": referer_url,
             "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "same-origin",
         },
     )
     with urllib.request.urlopen(req, timeout=12) as resp:
@@ -97,10 +151,23 @@ def _extract_stat_item(resp: Dict[str, Any], data_id: str) -> Dict[str, Any]:
     return items[0].get("data") or {} if items else {}
 
 
+def find_missing_blog_stat_dates(blog_id: str = "lifenknow", max_lookback_days: int = 7) -> List[str]:
+    today = datetime.date.today()
+    missing: List[str] = []
+    for offset in range(max_lookback_days, 0, -1):
+        d_obj = today - datetime.timedelta(days=offset)
+        d_compact = d_obj.strftime("%Y%m%d")
+        json_file = DATA_DIR / f"naver_blog_stats_{blog_id}_{d_compact}.json"
+        if not json_file.exists():
+            missing.append(d_obj.strftime("%Y-%m-%d"))
+    return missing
+
+
 def collect_naver_blog_stats(
     blog_id: str = "lifenknow",
     target_date: Optional[str] = None,
-    human_pace: bool = False,
+    human_pace: bool = True,
+    delay_range: Tuple[float, float] = (1.5, 3.6),
 ) -> Dict[str, Any]:
     if not target_date:
         target_date = datetime.date.today().strftime("%Y-%m-%d")
@@ -108,34 +175,50 @@ def collect_naver_blog_stats(
         target_date = f"{target_date[:4]}-{target_date[4:6]}-{target_date[6:8]}"
 
     cookie_hdr = load_cookie_header(blog_id)
+    print(f"[INFO] [{blog_id}] 네이버 블로그 통계 페이지 진입 중 (기준일: {target_date})...", file=sys.stderr, flush=True)
     user_info = fetch_stat_json("blog/user-info", cookie_hdr, blog_id)
     actual_blog_id = user_info.get("blogId") or blog_id
+    human_sleep(1.8, 3.4, reason="통계 초기 화면 로딩 및 요약 확인", enabled=human_pace)
 
     base_params = {"timeDimension": "DATE", "startDate": target_date}
+    call_counter = 0
 
-    def _call(ep: str) -> Dict[str, Any]:
-        if human_pace:
-            time.sleep(random.uniform(0.6, 1.4))
+    def _call(ep: str, label: str = "", menu_transition: bool = False) -> Dict[str, Any]:
+        nonlocal call_counter
+        call_counter += 1
+        if menu_transition:
+            human_sleep(3.0, 5.6, reason=f"메뉴 탭 이동 ({label or ep})", enabled=human_pace)
+        elif call_counter % 4 == 0:
+            human_sleep(3.2, 6.0, reason=f"통계 차트 및 수치 확인 ({label or ep})", enabled=human_pace)
+        else:
+            human_sleep(delay_range[0], delay_range[1], reason=f"{label or ep} 탭 조회", enabled=human_pace)
         try:
             return fetch_stat_json(ep, cookie_hdr, actual_blog_id, base_params)
         except Exception as e:
-            print(f"[WARN] {ep} 호출 실패: {e}", file=sys.stderr)
+            print(f"[WARN] {ep} 호출 실패: {e}", file=sys.stderr, flush=True)
             return {}
 
-    raw_visit_cv = _call("blog/visit/cv")
-    raw_visit_uv = _call("blog/visit/uv")
-    raw_daily_visit = _call("blog/daily/visit")
-    raw_avg_dur = _call("blog/visit/averageDuration")
-    raw_rank_cv = _call("blog/daily/rankCv")
-    raw_ref_total = _call("blog/daily/referer/total")
-    raw_ref_search = _call("blog/user/referer/search")
-    raw_demo = _call("blog/daily/demo")
-    raw_device_mo = _call("blog/user/device/mobile")
-    raw_hour_cv = _call("blog/user/hour/cv")
-    raw_upper = _call("blog/average/upperGroup")
-    raw_rel_delta = _call("blog/user/relationDelta")
-    raw_like = _call("blog/rank/likePc")
-    raw_comment = _call("blog/rank/commentPc")
+    # 1) 일간 현황 탭 (방문횟수, 게시물 조회 순위, 유입경로, 성별·연령)
+    raw_daily_visit = _call("blog/daily/visit", label="일간 현황 > 방문 분석")
+    raw_rank_cv = _call("blog/daily/rankCv", label="일간 현황 > 조회수 순위")
+    raw_ref_total = _call("blog/daily/referer/total", label="일간 현황 > 유입경로")
+    raw_demo = _call("blog/daily/demo", label="일간 현황 > 성별·연령 분포")
+
+    # 2) 방문 분석 탭 (조회수 CV, 순방문자수 UV, 평균 사용시간)
+    raw_visit_cv = _call("blog/visit/cv", label="방문 분석 > 조회수(CV)", menu_transition=True)
+    raw_visit_uv = _call("blog/visit/uv", label="방문 분석 > 순방문자수(UV)")
+    raw_avg_dur = _call("blog/visit/averageDuration", label="방문 분석 > 평균 사용시간")
+
+    # 3) 사용자 분석 탭 (검색어 유입 상세, 기기별 분포, 시간대별 조회수, 이웃 증감)
+    raw_ref_search = _call("blog/user/referer/search", label="사용자 분석 > 검색 유입어", menu_transition=True)
+    raw_device_mo = _call("blog/user/device/mobile", label="사용자 분석 > 모바일/PC 기기 분포")
+    raw_hour_cv = _call("blog/user/hour/cv", label="사용자 분석 > 시간대별(0~23시) 조회수")
+    raw_rel_delta = _call("blog/user/relationDelta", label="사용자 분석 > 이웃 증감 추이")
+
+    # 4) 순위 & 블로그 평균 비교 탭
+    raw_upper = _call("blog/average/upperGroup", label="블로그 평균 > 상위 그룹 비교", menu_transition=True)
+    raw_like = _call("blog/rank/likePc", label="순위 > 공감 순위")
+    raw_comment = _call("blog/rank/commentPc", label="순위 > 댓글 순위")
 
     # 1. 15-day series (CV, UV, Visit, Avg Duration, Relation Delta)
     cv_rows = _extract_stat_item(raw_visit_cv, "cv").get("rows") or {}
@@ -282,6 +365,7 @@ def collect_naver_blog_stats(
         "blog_id": actual_blog_id,
         "target_date": target_date,
         "collected_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "human_paced": human_pace,
         "today_summary": today_summary,
         "prev_day_summary": prev_summary,
         "period_15d_summary": {
@@ -311,20 +395,54 @@ def collect_naver_blog_stats(
     d_compact = target_date.replace("-", "")
     out_json = DATA_DIR / f"naver_blog_stats_{actual_blog_id}_{d_compact}.json"
     out_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[SAVED JSON] {out_json}")
+    print(f"[SAVED JSON] {out_json}", flush=True)
     return payload
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="네이버 블로그 공식 통계(blog.stat.naver.com) 수집기")
-    parser.add_argument("--blog-id", default="lifenknow", help="대상 블로그 ID (기본: lifenknow)")
+    parser = argparse.ArgumentParser(description="네이버 블로그 공식 통계(blog.stat.naver.com) 수집기 (Human Pacing 기본 적용)")
+    parser.add_argument("--blog-id", default="lifenknow", help="대상 블로그 ID 또는 all (기본: lifenknow)")
     parser.add_argument("--date", default=None, help="조회 기준일 (YYYY-MM-DD 또는 콤마 구분 다중 날짜, 생략 시 오늘 실시간)")
-    parser.add_argument("--fast", action="store_true", help="빠른 수집 모드")
+    parser.add_argument("--backfill", action="store_true", help="최근 누락된 날짜들을 자동으로 찾아서 순차 수집 (기본 최근 7일)")
+    parser.add_argument("--backfill-days", type=int, default=7, help="--backfill 시 확인할 최근 일수 (기본 7일)")
+    parser.add_argument("--fast", action="store_true", help="Human Pacing을 끄고 빠르게 수집 (기본값: 꺼짐 — 사람 속도 유지)")
+    parser.add_argument("--delay-min", type=float, default=1.5, help="요청 간 최소 대기 시간(초, 기본 1.5)")
+    parser.add_argument("--delay-max", type=float, default=3.6, help="요청 간 최대 대기 시간(초, 기본 3.6)")
     args = parser.parse_args()
 
-    dates = [d.strip() for d in args.date.split(",") if d.strip()] if args.date else [None]
-    for d in dates:
-        collect_naver_blog_stats(blog_id=args.blog_id, target_date=d, human_pace=not args.fast)
+    human_pace = not args.fast
+
+    if args.blog_id.strip().lower() == "all":
+        cached_ch = [
+            p.stem.replace(".ca_cookies_", "")
+            for p in sorted(DATA_DIR.glob(".ca_cookies_*.json"))
+            if p.stem.replace(".ca_cookies_", "")
+        ]
+        blog_list = cached_ch if cached_ch else ["lifenknow"]
+    else:
+        blog_list = [b.strip() for b in args.blog_id.split(",") if b.strip()]
+
+    for b_idx, b_id in enumerate(blog_list):
+        if b_idx > 0 and human_pace:
+            human_sleep(12.0, 22.0, reason=f"블로그 계정 전환 휴지기 ({blog_list[b_idx - 1]} -> {b_id})", enabled=True)
+
+        if args.date:
+            dates: List[Optional[str]] = [d.strip() for d in args.date.split(",") if d.strip()]
+        elif args.backfill:
+            missing = find_missing_blog_stat_dates(b_id, max_lookback_days=args.backfill_days)
+            dates = missing if missing else [datetime.date.today().strftime("%Y-%m-%d")]
+        else:
+            dates = [None]
+
+        for d_idx, d in enumerate(dates):
+            if d_idx > 0 and human_pace:
+                human_sleep(5.0, 9.5, reason=f"캘린더 기준일 변경 ({d})", enabled=True)
+            collect_naver_blog_stats(
+                blog_id=b_id,
+                target_date=d,
+                human_pace=human_pace,
+                delay_range=(args.delay_min, args.delay_max),
+            )
     return 0
 
 

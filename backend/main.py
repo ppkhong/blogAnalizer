@@ -915,7 +915,7 @@ class AnalyticsCollectRequest(BaseModel):
     target: str = "both"  # "channel_stats" | "trends" | "both"
     dates: List[str] = Field(default_factory=list)  # ["2026-11-28", "2026-11-26"]
     channel_id: str = "lifenknow"
-    fast: bool = True  # 웹 UI에서 선택한 날짜 즉시 재수집 시 빠른 응답을 위해 기본 True (사람 속도 옵션 선택 가능)
+    fast: bool = False  # 기본값 False: AI/봇처럼 보이지 않도록 항상 사람 속도(Human Pacing)로 시간차를 두고 수집
 
 
 def _normalize_trends_obj(raw_t: Dict[str, Any], file_name: str) -> Dict[str, Any]:
@@ -1129,6 +1129,26 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
     coverage["missing_blog_stat_dates"] = missing_blog_stats_by_blog
     coverage["today_date"] = today_str
 
+    all_chs = coverage["available_channels"]
+    trend_set = set(collected_trend_dates)
+    full_matrix: List[Dict[str, Any]] = []
+    for d in recent_with_today:
+        is_today = (d == today_str)
+        full_matrix.append({
+            "date": d,
+            "is_today": is_today,
+            "trends_collected": (d in trend_set) if not is_today else None,
+            "channels_collected": {
+                ch: (d in set(collected_channel_dates.get(ch, []))) if not is_today else None
+                for ch in all_chs
+            },
+            "blog_stats_collected": {
+                ch: (d in set(collected_blog_stat_dates.get(ch, [])))
+                for ch in all_chs
+            },
+        })
+    coverage["calendar_rows"] = full_matrix
+
     return {
         "files": files,
         "latest_channel_stats": latest_channel_stats,
@@ -1191,30 +1211,42 @@ def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str,
     has_error = False
     err_msg = None
 
-    for label, cmd in scripts_to_run:
-        logs.append(f"▶ [{label}] 수집 시작 (기준일: {date_arg})...")
+    import random, time
+    for s_idx, (label, cmd) in enumerate(scripts_to_run):
+        if s_idx > 0 and not fast:
+            pause_s = random.uniform(4.5, 8.5)
+            logs.append(f"[PACE] 다음 통계 서비스로 이동하기 전 {pause_s:.1f}초 자연 대기...")
+            _COLLECTION_STATE["logs"] = list(logs)
+            time.sleep(pause_s)
+        pace_label = "사람 속도(Human Pacing · 비균일 시간차)" if not fast else "빠른 수집(--fast)"
+        logs.append(f"▶ [{label}] 수집 시작 (기준일: {date_arg} · 모드: {pace_label})...")
         _COLLECTION_STATE["logs"] = list(logs)
         try:
-            proc = subprocess.run(
+            proc = subprocess.Popen(
                 cmd,
                 cwd=str(PROJECT_ROOT_DIR),
-                capture_output=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
                 text=True,
-                timeout=300,
+                bufsize=1,
             )
-            combined_out = (proc.stdout or "") + "\n" + (proc.stderr or "")
-            for line in combined_out.splitlines():
-                line_s = line.strip()
+            assert proc.stdout is not None
+            for raw_line in proc.stdout:
+                line_s = raw_line.strip()
                 if not line_s:
                     continue
                 if "[SAVED JSON]" in line_s or "[SAVED MARKDOWN]" in line_s:
                     saved_files.append(line_s)
                     logs.append(line_s)
+                    _COLLECTION_STATE["saved_files"] = list(saved_files)
+                    _COLLECTION_STATE["logs"] = list(logs)
                 elif any(tag in line_s for tag in ("[INFO]", "[WARN]", "[ERROR]", "[PACE]")):
                     logs.append(line_s)
-            if proc.returncode != 0:
+                    _COLLECTION_STATE["logs"] = list(logs)
+            ret = proc.wait(timeout=1800)
+            if ret != 0:
                 has_error = True
-                err_msg = f"{label} 스크립트가 코드 {proc.returncode}로 종료되었습니다."
+                err_msg = f"{label} 스크립트가 코드 {ret}로 종료되었습니다."
                 logs.append(f"❌ {err_msg}")
             else:
                 logs.append(f"✅ [{label}] 수집 완료 ({date_arg})")

@@ -881,6 +881,14 @@ export default function App() {
             </button>
             <button
               type="button"
+              className={`sidebar-menu-btn ${activeTab === 'data-collection-center' ? 'active' : ''}`}
+              onClick={() => setActiveTab('data-collection-center')}
+            >
+              <span>날짜별 미수집 · 재수집</span>
+              <span className="sidebar-menu-tag">사람속도</span>
+            </button>
+            <button
+              type="button"
               className={`sidebar-menu-btn ${activeTab === 'raw-data-viewer' ? 'active' : ''}`}
               onClick={() => setActiveTab('raw-data-viewer')}
             >

@@ -481,6 +481,18 @@ async def fetch_live_blog_rss_info(blog_input: str) -> Dict[str, Any]:
     }
 
 
+
+def clean_naver_link_title(raw_text: str) -> str:
+    if not raw_text:
+        return ""
+    txt = re.sub(r"새\s*창\s*열림|Keep에\s*저장|Keep에\s*바로가기|문서\s*저장하기", " ", raw_text)
+    txt = re.sub(r"^(?:\d+\s*(?:초|분|시간|일|주|개월|달|년)\s*전|\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\.?|어제|방금\s*전?)\s*", "", txt.strip())
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if re.fullmatch(r"(?:\d+\s*(?:초|분|시간|일|주|개월|달|년)\s*전|\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\.?|어제|방금\s*전?|이미지|썸네일|동영상|클립)+", txt):
+        return ""
+    return txt
+
+
 async def fetch_live_naver_serp(keyword: str) -> Dict[str, Any]:
     """
     실제 네이버 통합검색(where=nexearch) 및 블로그탭(ssc=tab.blog.all)을 실시간 호출하여:
@@ -532,7 +544,7 @@ async def fetch_live_naver_serp(keyword: str) -> Dict[str, Any]:
                 seen_urls = set()
                 for a_tag in soup_main.find_all("a", href=True):
                     href = a_tag["href"]
-                    txt = a_tag.get_text(" ", strip=True)
+                    txt = clean_naver_link_title(a_tag.get_text(" ", strip=True))
                     if len(txt) < 8:
                         continue
                     m_blog = re.search(r"blog\.naver\.com/([A-Za-z0-9_-]+)/(\d+)", href)
@@ -586,7 +598,7 @@ async def fetch_live_naver_serp(keyword: str) -> Dict[str, Any]:
                 seen_urls = {it["post_url"] for it in items}
                 for a_tag in soup_blog.find_all("a", href=True):
                     href = a_tag["href"]
-                    txt = a_tag.get_text(" ", strip=True)
+                    txt = clean_naver_link_title(a_tag.get_text(" ", strip=True))
                     if len(txt) < 8:
                         continue
                     m_blog = re.search(r"blog\.naver\.com/([A-Za-z0-9_-]+)/(\d+)", href)

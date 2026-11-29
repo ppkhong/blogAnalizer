@@ -16,7 +16,7 @@ import time
 import httpx
 from bs4 import BeautifulSoup
 
-from analyzers.naver_blog_scraper import DEFAULT_HEADERS, parse_naver_blog_input
+from analyzers.naver_blog_scraper import clean_naver_link_title, DEFAULT_HEADERS, parse_naver_blog_input
 
 
 def _generate_searchad_headers(
@@ -433,7 +433,7 @@ async def _check_single_keyword_rank(
                 if m:
                     b_id, l_no = m.group(1), m.group(2)
                     key = f"{b_id}/{l_no}"
-                    txt = a_tag.get_text(" ", strip=True)
+                    txt = clean_naver_link_title(a_tag.get_text(" ", strip=True))
                     if key not in seen_blog and len(txt) >= 4:
                         seen_blog.add(key)
                         rank_num = len(blog_entries) + 1

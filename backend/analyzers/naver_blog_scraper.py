@@ -21,6 +21,18 @@ DEFAULT_HEADERS = {
 }
 
 
+
+def clean_naver_link_title(raw_text: str) -> str:
+    if not raw_text:
+        return ""
+    txt = re.sub(r"새\s*창\s*열림|Keep에\s*저장|Keep에\s*바로가기|문서\s*저장하기", " ", raw_text)
+    txt = re.sub(r"^(?:\d+\s*(?:초|분|시간|일|주|개월|달|년)\s*전|\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\.?|어제|방금\s*전?)\s*", "", txt.strip())
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if re.fullmatch(r"(?:\d+\s*(?:초|분|시간|일|주|개월|달|년)\s*전|\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\.?|어제|방금\s*전?|이미지|썸네일|동영상|클립)+", txt):
+        return ""
+    return txt
+
+
 def parse_naver_blog_input(raw_input: str) -> Tuple[str, Optional[str]]:
     """
     블로그 ID 또는 URL에서 (blog_id, log_no)를 추출합니다.
@@ -267,7 +279,7 @@ async def check_post_exposure(
                 key = f"{b_id}/{l_no}"
                 if key not in seen_urls:
                     seen_urls.add(key)
-                    link_text = a_tag.get_text(" ", strip=True)
+                    link_text = clean_naver_link_title(a_tag.get_text(" ", strip=True))
                     blog_links.append({
                         "rank": len(blog_links) + 1,
                         "blog_id": b_id,

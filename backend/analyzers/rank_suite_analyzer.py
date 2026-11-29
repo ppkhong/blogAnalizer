@@ -13,7 +13,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from database import get_conn
-from analyzers.naver_blog_scraper import DEFAULT_HEADERS, parse_naver_blog_input
+from analyzers.naver_blog_scraper import clean_naver_link_title, DEFAULT_HEADERS, parse_naver_blog_input
 from analyzers.keyword_analyzer import check_bulk_keyword_ranks
 
 
@@ -331,7 +331,7 @@ async def analyze_integrated_search_exposure(
                 seen_href = set()
                 for a in links:
                     href = (a.get("href") or "").strip()
-                    txt = a.get_text(" ", strip=True)
+                    txt = clean_naver_link_title(a.get_text(" ", strip=True))
                     if len(txt) < 4 or href in seen_href:
                         continue
                     seen_href.add(href)

@@ -2180,19 +2180,58 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
                 fontSize: '0.82rem',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.55rem' }}>
                 <strong>
                   {collectJobState.running
-                    ? '⏳ 사람 속도(Human Pacing)로 시간차를 두고 수집을 진행하고 있습니다...'
+                    ? '⏳ 서비스별 독립 격리 모드 + 사람 속도(Human Pacing)로 수집 진행 중...'
                     : collectJobState.status === 'completed'
                       ? '✅ 선택한 날짜 재수집이 모두 완료되었습니다!'
-                      : '⚠️ 재수집 중 일부 오류가 발생했습니다.'}
+                      : collectJobState.status === 'partial'
+                        ? '⚠️ 일부 서비스 실패 후 나머지 서비스는 정상 수집 완료되었습니다 (개별 격리 완료)'
+                        : '⚠️ 재수집 중 오류가 발생했습니다.'}
                 </strong>
                 <span style={{ color: '#94a3b8', fontSize: '0.78rem' }}>
                   대상일: {(collectJobState.dates || []).join(', ')}
                   {collectJobState.finished_at ? ` · 완료 시각: ${collectJobState.finished_at}` : ''}
                 </span>
               </div>
+              {Array.isArray(collectJobState.service_results) && collectJobState.service_results.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.55rem' }}>
+                  {collectJobState.service_results.map((sr: any, idx: number) => {
+                    const bg =
+                      sr.status === 'completed'
+                        ? '#166534'
+                        : sr.status === 'running'
+                          ? '#1d4ed8'
+                          : sr.status === 'failed'
+                            ? '#991b1b'
+                            : '#334155';
+                    const icon =
+                      sr.status === 'completed'
+                        ? '✅'
+                        : sr.status === 'running'
+                          ? '⏳'
+                          : sr.status === 'failed'
+                            ? '❌'
+                            : '•';
+                    return (
+                      <span
+                        key={idx}
+                        style={{
+                          background: bg,
+                          color: '#ffffff',
+                          padding: '0.22rem 0.6rem',
+                          borderRadius: '999px',
+                          fontSize: '0.76rem',
+                          fontWeight: 600,
+                        }}
+                      >
+                        {icon} {sr.service}: {sr.message}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
               <div style={{ maxHeight: '180px', overflowY: 'auto', fontFamily: 'monospace', lineHeight: 1.5 }}>
                 {(collectJobState.logs || []).slice(-12).map((ln: string, i: number) => (
                   <div key={i}>{ln}</div>
@@ -2271,50 +2310,62 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
                         )}
                       </td>
                       <td onClick={(e) => e.stopPropagation()}>
-                        <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-                          {!hasBlogStat && (
-                            <button
-                              type="button"
-                              className="secondary-btn"
-                              style={{ fontSize: '0.76rem', padding: '0.22rem 0.5rem' }}
-                              disabled={isJobRunning}
-                              onClick={() => {
-                                setSelectedDates([dStr]);
-                                setCollectTargetMode('blog_stats');
-                                handleStartRecollect([dStr], 'blog_stats');
-                              }}
-                            >
-                              공식통계 수집
-                            </button>
-                          )}
-                          {!row.is_today && (!hasChannelStat || !hasTrendStat) && (
-                            <button
-                              type="button"
-                              className="secondary-btn"
-                              style={{ fontSize: '0.76rem', padding: '0.22rem 0.5rem' }}
-                              disabled={isJobRunning}
-                              onClick={() => {
-                                setSelectedDates([dStr]);
-                                setCollectTargetMode('both');
-                                handleStartRecollect([dStr], 'both');
-                              }}
-                            >
-                              어드바이저 수집
-                            </button>
-                          )}
+                        <div style={{ display: 'flex', gap: '0.32rem', flexWrap: 'wrap' }}>
                           <button
                             type="button"
                             className="secondary-btn"
-                            style={{ fontSize: '0.76rem', padding: '0.22rem 0.5rem' }}
+                            style={{ fontSize: '0.75rem', padding: '0.2rem 0.48rem' }}
                             disabled={isJobRunning}
                             onClick={() => {
-                              const mode = row.is_today ? 'blog_stats' : 'all';
                               setSelectedDates([dStr]);
-                              setCollectTargetMode(mode);
-                              handleStartRecollect([dStr], mode);
+                              setCollectTargetMode('blog_stats');
+                              handleStartRecollect([dStr], 'blog_stats');
                             }}
+                            title={`${dStr} 네이버 블로그 공식 통계(stat/today)만 단독 수집`}
                           >
-                            전체 재수집
+                            ① 공식통계
+                          </button>
+                          <button
+                            type="button"
+                            className="secondary-btn"
+                            style={{ fontSize: '0.75rem', padding: '0.2rem 0.48rem' }}
+                            disabled={isJobRunning}
+                            onClick={() => {
+                              setSelectedDates([dStr]);
+                              setCollectTargetMode('channel_stats');
+                              handleStartRecollect([dStr], 'channel_stats');
+                            }}
+                            title={`${dStr} 크리에이터 어드바이저 내 채널 성과만 단독 수집`}
+                          >
+                            ② 채널성과
+                          </button>
+                          <button
+                            type="button"
+                            className="secondary-btn"
+                            style={{ fontSize: '0.75rem', padding: '0.2rem 0.48rem' }}
+                            disabled={isJobRunning}
+                            onClick={() => {
+                              setSelectedDates([dStr]);
+                              setCollectTargetMode('trends');
+                              handleStartRecollect([dStr], 'trends');
+                            }}
+                            title={`${dStr} 크리에이터 어드바이저 전체 트렌드만 단독 수집`}
+                          >
+                            ③ 전체트렌드
+                          </button>
+                          <button
+                            type="button"
+                            className="secondary-btn"
+                            style={{ fontSize: '0.75rem', padding: '0.2rem 0.48rem', fontWeight: 700, color: '#1e40af' }}
+                            disabled={isJobRunning}
+                            onClick={() => {
+                              setSelectedDates([dStr]);
+                              setCollectTargetMode('all');
+                              handleStartRecollect([dStr], 'all');
+                            }}
+                            title={`${dStr} 3종 통계 순차 수집 (중간에 하나가 실패해도 나머지는 계속 수집)`}
+                          >
+                            3종 모두
                           </button>
                         </div>
                       </td>

@@ -1316,17 +1316,25 @@ def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str,
     saved_files: List[str] = []
     logs: List[str] = []
     has_error = False
+    success_services = 0
     err_msg = None
+    service_results: List[Dict[str, Any]] = [
+        {"service": label, "status": "pending", "message": "대기 중"}
+        for label, _ in scripts_to_run
+    ]
+    _COLLECTION_STATE["service_results"] = list(service_results)
 
     import random, time
     for s_idx, (label, cmd) in enumerate(scripts_to_run):
         if s_idx > 0 and not fast:
             pause_s = random.uniform(4.5, 8.5)
-            logs.append(f"[PACE] 다음 통계 서비스로 이동하기 전 {pause_s:.1f}초 자연 대기...")
+            logs.append(f"[PACE] 앞선 작업 완료 후 다음 서비스({label})로 독립 이동하기 전 {pause_s:.1f}초 자연 대기...")
             _COLLECTION_STATE["logs"] = list(logs)
             time.sleep(pause_s)
         pace_label = "사람 속도(Human Pacing · 비균일 시간차)" if not fast else "빠른 수집(--fast)"
-        logs.append(f"▶ [{label}] 수집 시작 (기준일: {date_arg} · 모드: {pace_label})...")
+        service_results[s_idx] = {"service": label, "status": "running", "message": "수집 진행 중"}
+        _COLLECTION_STATE["service_results"] = list(service_results)
+        logs.append(f"▶ [{s_idx + 1}/{len(scripts_to_run)}] [{label}] 독립 수집 시작 (기준일: {date_arg} · 모드: {pace_label})...")
         _COLLECTION_STATE["logs"] = list(logs)
         try:
             proc = subprocess.Popen(
@@ -1353,20 +1361,30 @@ def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str,
             ret = proc.wait(timeout=1800)
             if ret != 0:
                 has_error = True
-                err_msg = f"{label} 스크립트가 코드 {ret}로 종료되었습니다."
-                logs.append(f"❌ {err_msg}")
+                err_msg = f"{label} 수집 실패 (코드 {ret})"
+                service_results[s_idx] = {"service": label, "status": "failed", "message": f"실패 (다음 서비스 계속 진행)"}
+                logs.append(f"⚠️ [{label}] 실패 (코드 {ret}) — 중단하지 않고 다음 수집 서비스를 계속 실행합니다.")
             else:
+                success_services += 1
+                service_results[s_idx] = {"service": label, "status": "completed", "message": "수집 완료"}
                 logs.append(f"✅ [{label}] 수집 완료 ({date_arg})")
         except Exception as e:
             has_error = True
             err_msg = str(e)
-            logs.append(f"❌ [{label}] 실행 오류: {e}")
+            service_results[s_idx] = {"service": label, "status": "failed", "message": f"오류: {e}"}
+            logs.append(f"⚠️ [{label}] 실행 오류 ({e}) — 중단하지 않고 다음 수집 서비스를 계속 실행합니다.")
+        _COLLECTION_STATE["service_results"] = list(service_results)
         _COLLECTION_STATE["logs"] = list(logs)
         _COLLECTION_STATE["saved_files"] = list(saved_files)
 
     _COLLECTION_STATE["running"] = False
     _COLLECTION_STATE["finished_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    _COLLECTION_STATE["status"] = "error" if has_error else "completed"
+    if not has_error:
+        _COLLECTION_STATE["status"] = "completed"
+    elif success_services > 0:
+        _COLLECTION_STATE["status"] = "partial"
+    else:
+        _COLLECTION_STATE["status"] = "error"
     _COLLECTION_STATE["error"] = err_msg
 
 

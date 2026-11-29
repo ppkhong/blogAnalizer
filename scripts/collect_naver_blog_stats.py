@@ -434,6 +434,8 @@ def main() -> int:
     else:
         blog_list = [b.strip() for b in args.blog_id.split(",") if b.strip()]
 
+    exit_code = 0
+    success_count = 0
     for b_idx, b_id in enumerate(blog_list):
         if b_idx > 0 and human_pace:
             human_sleep(12.0, 22.0, reason=f"블로그 계정 전환 휴지기 ({blog_list[b_idx - 1]} -> {b_id})", enabled=True)
@@ -449,13 +451,19 @@ def main() -> int:
         for d_idx, d in enumerate(dates):
             if d_idx > 0 and human_pace:
                 human_sleep(5.0, 9.5, reason=f"캘린더 기준일 변경 ({d})", enabled=True)
-            collect_naver_blog_stats(
-                blog_id=b_id,
-                target_date=d,
-                human_pace=human_pace,
-                delay_range=(args.delay_min, args.delay_max),
-            )
-    return 0
+            try:
+                collect_naver_blog_stats(
+                    blog_id=b_id,
+                    target_date=d,
+                    human_pace=human_pace,
+                    delay_range=(args.delay_min, args.delay_max),
+                )
+                success_count += 1
+            except Exception as e:
+                print(f"[ERROR] [{b_id}] 기준일 {d or 'D-1'} 블로그 공식 통계 수집 실패 (다음 작업 계속 진행): {e}", file=sys.stderr, flush=True)
+                exit_code = 1
+                continue
+    return 0 if success_count > 0 else exit_code
 
 
 if __name__ == "__main__":

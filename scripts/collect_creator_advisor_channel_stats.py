@@ -467,10 +467,9 @@ def main() -> int:
                         if len(date_list) == 1 and len(channel_list) == 1:
                             print(md_text)
                     except Exception as sub_e:
-                        if args.backfill and len(date_list) > 1:
-                            print(f"[WARN] [{ch_id}] 기준일 {d_item} 수집 건너뜀: {sub_e}", file=sys.stderr)
-                            continue
-                        raise
+                        print(f"[WARN] [{ch_id}] 기준일 {d_item} 채널 성과 수집 실패 (다음 날짜 계속 진행): {sub_e}", file=sys.stderr, flush=True)
+                        exit_code = 1
+                        continue
                 if args.json_out and len(date_list) == 1 and len(channel_list) == 1:
                     jp = Path(args.json_out)
                     jp.parent.mkdir(parents=True, exist_ok=True)

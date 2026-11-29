@@ -169,10 +169,20 @@ def collect_naver_blog_stats(
     human_pace: bool = True,
     delay_range: Tuple[float, float] = (1.5, 3.6),
 ) -> Dict[str, Any]:
+    yesterday_str = (datetime.date.today() - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+    today_str = datetime.date.today().strftime("%Y-%m-%d")
     if not target_date:
-        target_date = datetime.date.today().strftime("%Y-%m-%d")
+        target_date = yesterday_str
     elif len(target_date) == 8 and target_date.isdigit():
         target_date = f"{target_date[:4]}-{target_date[4:6]}-{target_date[6:8]}"
+
+    if target_date >= today_str:
+        print(
+            f"[INFO] 오늘({today_str}) 통계는 내일 오전에 집계·생성되므로 최신 마감일인 어제({yesterday_str}) 기준으로 수집합니다.",
+            file=sys.stderr,
+            flush=True,
+        )
+        target_date = yesterday_str
 
     cookie_hdr = load_cookie_header(blog_id)
     print(f"[INFO] [{blog_id}] 네이버 블로그 통계 페이지 진입 중 (기준일: {target_date})...", file=sys.stderr, flush=True)
@@ -430,7 +440,7 @@ def main() -> int:
             dates: List[Optional[str]] = [d.strip() for d in args.date.split(",") if d.strip()]
         elif args.backfill:
             missing = find_missing_blog_stat_dates(b_id, max_lookback_days=args.backfill_days)
-            dates = missing if missing else [datetime.date.today().strftime("%Y-%m-%d")]
+            dates = missing if missing else [(datetime.date.today() - datetime.timedelta(days=1)).strftime("%Y-%m-%d")]
         else:
             dates = [None]
 

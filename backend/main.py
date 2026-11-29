@@ -1191,14 +1191,11 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
     coverage = _compute_date_coverage(collected_channel_dates, collected_trend_dates, lookback_days=30)
 
     today_str = date.today().strftime("%Y-%m-%d")
-    recent_with_today = [
-        (date.today() - timedelta(days=offset)).strftime("%Y-%m-%d")
-        for offset in range(0, 30)
-    ]
+    d1_recent_dates: List[str] = coverage["recent_dates"]  # D-1 (yesterday) down to D-30
     missing_blog_stats_by_blog: Dict[str, List[str]] = {}
     for ch in coverage["available_channels"]:
         b_set = set(collected_blog_stat_dates.get(ch, []))
-        missing_blog_stats_by_blog[ch] = [d for d in recent_with_today if d not in b_set]
+        missing_blog_stats_by_blog[ch] = [d for d in d1_recent_dates if d not in b_set]
     coverage["collected_blog_stat_dates"] = {
         ch: sorted(set(dts), reverse=True)
         for ch, dts in collected_blog_stat_dates.items()
@@ -1209,14 +1206,13 @@ def _build_unified_analytics_payload() -> Dict[str, Any]:
     all_chs = coverage["available_channels"]
     trend_set = set(collected_trend_dates)
     full_matrix: List[Dict[str, Any]] = []
-    for d in recent_with_today:
-        is_today = (d == today_str)
+    for d in d1_recent_dates:
         full_matrix.append({
             "date": d,
-            "is_today": is_today,
-            "trends_collected": (d in trend_set) if not is_today else None,
+            "is_today": False,
+            "trends_collected": (d in trend_set),
             "channels_collected": {
-                ch: (d in set(collected_channel_dates.get(ch, []))) if not is_today else None
+                ch: (d in set(collected_channel_dates.get(ch, [])))
                 for ch in all_chs
             },
             "blog_stats_collected": {
@@ -1350,8 +1346,13 @@ async def api_trigger_analytics_collect(req: AnalyticsCollectRequest):
             clean_dates.append(ds)
         elif re.fullmatch(r"\d{8}", ds):
             clean_dates.append(f"{ds[:4]}-{ds[4:6]}-{ds[6:8]}")
+    today_str = date.today().strftime("%Y-%m-%d")
+    clean_dates = [d for d in clean_dates if d < today_str]
     if not clean_dates:
-        raise HTTPException(status_code=400, detail="재수집할 날짜(YYYY-MM-DD)를 1개 이상 선택해 주세요.")
+        raise HTTPException(
+            status_code=400,
+            detail=f"오늘({today_str}) 통계는 내일 오전에 생성됩니다. 어제(D-1) 이전의 날짜를 선택해 주세요.",
+        )
 
     target = req.target if req.target in ("blog_stats", "channel_stats", "trends", "both", "all") else "both"
     channel_id = (req.channel_id or "lifenknow").strip() or "lifenknow"

@@ -1523,7 +1523,7 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
           <div className="kpi-card highlight">
             <span className="kpi-label">① 네이버 블로그 공식 통계 ({collectChannelId})</span>
             <strong className="kpi-value">수집 {collectedBlogStats.length}일 / 미수집 {missingBlogStats.length}일</strong>
-            <span className="kpi-sub">오늘 실시간({cov.today_date || '-'}) 포함 최근 30일 기준</span>
+            <span className="kpi-sub">어제({cov.latest_target_date || '-'})부터 최근 30일 기준 (당일 통계는 익일 오전 생성)</span>
           </div>
           <div className="kpi-card">
             <span className="kpi-label">② 어드바이저 내 채널 성과 ({collectChannelId})</span>
@@ -1706,7 +1706,7 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
                 className="text-input"
                 aria-label="재수집할 특정 날짜 선택"
                 value={customDateInput}
-                max={cov.today_date || undefined}
+                max={cov.latest_target_date || undefined}
                 onChange={(e) => setCustomDateInput(e.target.value)}
                 style={{ width: '155px', padding: '0.38rem 0.55rem', fontSize: '0.85rem' }}
               />

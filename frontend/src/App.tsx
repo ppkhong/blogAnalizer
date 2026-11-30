@@ -76,22 +76,7 @@ export default function App() {
               <span>날짜별 미수집 · 재수집</span>
               <span className="sidebar-menu-tag">사람속도</span>
             </button>
-            <button
-              type="button"
-              className={`sidebar-menu-btn ${activeTab === 'posts-ops' ? 'active' : ''}`}
-              onClick={() => setActiveTab('posts-ops')}
-            >
-              <span>발행 콘텐츠·원고 관리</span>
-              <span className="sidebar-menu-tag">포스트102</span>
-            </button>
-            <button
-              type="button"
-              className={`sidebar-menu-btn ${activeTab === 'raw-data-viewer' ? 'active' : ''}`}
-              onClick={() => setActiveTab('raw-data-viewer')}
-            >
-              <span>수집 원본 파일 뷰어</span>
-              <span className="sidebar-menu-tag">JSON·MD</span>
-            </button>
+
           </div>
         </aside>
 

@@ -872,8 +872,7 @@ class CreatorAdvisorClient:
 
     def human_pause(self, min_s: float | None = None, max_s: float | None = None, reason: str = "") -> None:
         """사람이 화면(차트/표)을 읽고 탭을 클릭하는 것과 동일한 랜덤 지터(Jitter) 대기."""
-        if not self.human_pace:
-            return
+        # 쿠키 기반 모든 API 호출은 항상 사람 속도 시간차 강제 적용
         lo = min_s if min_s is not None else self.delay_range[0]
         hi = max_s if max_s is not None else self.delay_range[1]
         wait_s = random.uniform(lo, hi)
@@ -1475,14 +1474,14 @@ def main() -> int:
         else:
             date_list = [None]
         for idx, d_item in enumerate(date_list):
-            if idx > 0 and not args.fast:
+            if idx > 0:
                 wait_d = random.uniform(5.0, 10.0)
                 print(f"[PACE] 다음 날짜 조회 전 {wait_d:.1f}초 대기...", file=sys.stderr)
                 time.sleep(wait_d)
             try:
                 _, out_path, date_str = collect_trends_markdown(
                     target_date=d_item,
-                    human_pace=not args.fast,
+                    human_pace=True,
                     delay_range=(args.delay_min, args.delay_max),
                 )
                 msg = f"기준일 {date_str} 트렌드 리포트 저장 완료: {out_path.name}"

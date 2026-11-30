@@ -149,7 +149,6 @@ import threading
 
 PROJECT_ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_REPO_DIR = PROJECT_ROOT_DIR / "data"
-POSTS_DASHBOARD_JSON = DATA_REPO_DIR / "posts_dashboard.json"
 
 _COLLECTION_LOCK = threading.Lock()
 _COLLECTION_STATE: Dict[str, Any] = {
@@ -166,15 +165,10 @@ _COLLECTION_STATE: Dict[str, Any] = {
 }
 
 
-class AnalyticsFileRequest(BaseModel):
-    name: str
-
-
 class AnalyticsCollectRequest(BaseModel):
-    target: str = "both"  # "channel_stats" | "trends" | "both"
-    dates: List[str] = Field(default_factory=list)  # ["2026-11-28", "2026-11-26"]
-    channel_id: str = "lifenknow"
-    fast: bool = False  # 기본값 False: AI/봇처럼 보이지 않도록 항상 사람 속도(Human Pacing)로 시간차를 두고 수집
+    target: str = "all"  # "blog_stats" | "channel_stats" | "trends" | "both" | "all"
+    dates: List[str] = Field(default_factory=list)
+    channel_id: str = "lifenknow" 
 
 
 def _normalize_trends_obj(raw_t: Dict[str, Any], file_name: str) -> Dict[str, Any]:
@@ -544,8 +538,7 @@ def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str,
             "--date",
             date_arg,
         ]
-        if fast:
-            cmd.append("--fast")
+
         scripts_to_run.append(("네이버 블로그 공식 통계 (stat/today)", cmd))
 
     if target in ("channel_stats", "both", "all"):
@@ -557,8 +550,7 @@ def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str,
             "--date",
             date_arg,
         ]
-        if fast:
-            cmd.append("--fast")
+
         scripts_to_run.append(("내 채널 유입·조회 성과", cmd))
 
     if target in ("trends", "both", "all"):
@@ -568,8 +560,7 @@ def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str,
             "--date",
             date_arg,
         ]
-        if fast:
-            cmd.append("--fast")
+
         scripts_to_run.append(("네이버 전체 유입 트렌드", cmd))
 
     saved_files: List[str] = []
@@ -585,12 +576,12 @@ def _run_collection_worker(target: str, clean_dates: List[str], channel_id: str,
 
     import random, time
     for s_idx, (label, cmd) in enumerate(scripts_to_run):
-        if s_idx > 0 and not fast:
+        if s_idx > 0:
             pause_s = random.uniform(4.5, 8.5)
             logs.append(f"[PACE] 앞선 작업 완료 후 다음 서비스({label})로 독립 이동하기 전 {pause_s:.1f}초 자연 대기...")
             _COLLECTION_STATE["logs"] = list(logs)
             time.sleep(pause_s)
-        pace_label = "사람 속도(Human Pacing · 비균일 시간차)" if not fast else "빠른 수집(--fast)"
+        pace_label = "사람 속도(Human Pacing · 1.5~6.0초 비균일 시간차 강제 적용)"
         service_results[s_idx] = {"service": label, "status": "running", "message": "수집 진행 중"}
         _COLLECTION_STATE["service_results"] = list(service_results)
         logs.append(f"▶ [{s_idx + 1}/{len(scripts_to_run)}] [{label}] 독립 수집 시작 (기준일: {date_arg} · 모드: {pace_label})...")
@@ -691,7 +682,7 @@ async def api_trigger_analytics_collect(req: AnalyticsCollectRequest):
     # 날짜가 1~2개이고 fast 모드일 때는 즉시 실행 후 결과를 바로 반환하거나, 백그라운드 스레드로 실행
     worker = threading.Thread(
         target=_run_collection_worker,
-        args=(target, clean_dates, channel_id, req.fast),
+        args=(target, clean_dates, channel_id, False),
         daemon=True,
     )
     worker.start()
@@ -714,71 +705,7 @@ async def api_get_analytics():
     return _build_unified_analytics_payload()
 
 
-@app.get("/api/analytics/file")
-async def api_get_analytics_file_get(name: str = ""):
-    return _read_analytics_file(name)
 
-
-@app.post("/api/analytics/file")
-async def api_get_analytics_file_post(req: AnalyticsFileRequest):
-    return _read_analytics_file(req.name)
-
-
-def _read_analytics_file(fname: str) -> Dict[str, Any]:
-    fname = (fname or "").strip()
-    if (
-        not fname
-        or "/" in fname
-        or "\\" in fname
-        or fname.startswith(".")
-        or not fname.endswith((".json", ".md"))
-    ):
-        raise HTTPException(status_code=400, detail="유효하지 않은 파일명입니다.")
-    fpath = DATA_REPO_DIR / fname
-    if not fpath.is_file():
-        raise HTTPException(status_code=404, detail="요청한 수집 파일을 찾을 수 없습니다.")
-    raw_text = fpath.read_text(encoding="utf-8", errors="ignore")
-    parsed = None
-    if fname.endswith(".json"):
-        try:
-            parsed = json.loads(raw_text)
-        except Exception:
-            parsed = None
-    return {"name": fname, "content": raw_text, "parsed": parsed}
-
-
-def _load_or_generate_posts() -> List[Dict[str, Any]]:
-    if not POSTS_DASHBOARD_JSON.is_file():
-        try:
-            gen_script = PROJECT_ROOT_DIR / "scripts" / "generate_posts.py"
-            if gen_script.is_file():
-                subprocess.run([sys.executable, str(gen_script)], check=False, timeout=15)
-        except Exception:
-            pass
-    if POSTS_DASHBOARD_JSON.is_file():
-        try:
-            payload = json.loads(POSTS_DASHBOARD_JSON.read_text(encoding="utf-8"))
-            if isinstance(payload.get("posts"), list):
-                return payload["posts"]
-        except Exception:
-            pass
-    return []
-
-
-@app.get("/api/posts")
-@app.post("/api/posts")
-async def api_get_posts():
-    posts = _load_or_generate_posts()
-    return {"posts": posts, "total": len(posts)}
-
-
-@app.post("/api/posts/refresh")
-async def api_refresh_posts():
-    gen_script = PROJECT_ROOT_DIR / "scripts" / "generate_posts.py"
-    if gen_script.is_file():
-        subprocess.run([sys.executable, str(gen_script)], check=False, timeout=20)
-    posts = _load_or_generate_posts()
-    return {"posts": posts, "total": len(posts)}
 
 
 

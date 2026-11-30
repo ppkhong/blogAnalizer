@@ -426,7 +426,7 @@ def main() -> int:
         exit_code = 0
 
         for ch_idx, ch_id in enumerate(channel_list):
-            if ch_idx > 0 and not args.fast:
+            if ch_idx > 0:
                 acct_pause = random.uniform(12.0, 22.0)
                 print(f"[PACE] 계정/채널 전환 휴지기 ({channel_list[ch_idx-1]} -> {ch_id}, {acct_pause:.1f}초 대기)...", file=sys.stderr)
                 time.sleep(acct_pause)
@@ -435,7 +435,7 @@ def main() -> int:
                 cookie_header = get_cookie_header(prefer_cache=not args.sync_profiles, channel_id=ch_id)
                 shared_client = CreatorAdvisorClient(
                     cookie_header,
-                    human_pace=not args.fast,
+                    human_pace=True,
                     delay_range=(args.delay_min, args.delay_max),
                     service="naver_blog",
                     channel_id=ch_id,
@@ -454,7 +454,7 @@ def main() -> int:
                     date_list = [None]
 
                 for d_idx, d_item in enumerate(date_list):
-                    if d_idx > 0 and not args.fast:
+                    if d_idx > 0:
                         shared_client.human_pause(4.0, 8.0, reason=f"캘린더 날짜 변경 ({d_item})")
                     try:
                         md_text, out_path, payload = collect_channel_stats(

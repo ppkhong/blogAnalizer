@@ -62,8 +62,8 @@ def human_sleep(
     reason: str = "",
     enabled: bool = True,
 ) -> None:
-    if not enabled:
-        return
+    # 쿠키 기반 수집은 항상 시간차(Human Pacing) 강제 적용
+    enabled = True
     mean = (min_sec + max_sec) / 2.0
     sigma = (max_sec - min_sec) / 3.2
     wait_s = random.gauss(mean, sigma)
@@ -422,7 +422,7 @@ def main() -> int:
     parser.add_argument("--delay-max", type=float, default=3.6, help="요청 간 최대 대기 시간(초, 기본 3.6)")
     args = parser.parse_args()
 
-    human_pace = not args.fast
+    human_pace = True  # 쿠키 기반 수집은 항상 사람 속도(Human Pacing) 시간차 강제 적용
 
     if args.blog_id.strip().lower() == "all":
         cached_ch = [

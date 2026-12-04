@@ -27,15 +27,11 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="top-header">
-        <div className="header-inner">
-          <div className="brand-group">
-            <span className="brand-badge">DATA COLLECTOR</span>
-            <div>
-              <h1 className="brand-title">blogAnalizer — 네이버 블로그 통계 &amp; 트렌드 데이터 수집 포털</h1>
-              <p className="brand-subtitle">
-                네이버 블로그 공식 통계(stat/today) · 크리에이터 어드바이저 채널 성과 &amp; 32개 주제 트렌드 · 사람 속도(Human Pacing) 재수집 센터
-              </p>
-            </div>
+        <div className="brand-group">
+          <span className="brand-badge" aria-hidden="true">BA</span>
+          <div>
+            <h1 className="brand-title">blogAnalizer</h1>
+            <p className="brand-subtitle">네이버 블로그 통계 · 트렌드 데이터 수집</p>
           </div>
         </div>
       </header>
@@ -43,15 +39,26 @@ export default function App() {
       <div className="workspace-layout">
         <aside className="workspace-sidebar" aria-label="데이터 수집 포털 메뉴">
           <div className="sidebar-group">
-            <div className="sidebar-cat-title">수집 데이터 &amp; 콘텐츠 포털</div>
+            <div className="sidebar-cat-title">블로그 공식 통계</div>
             <button
               type="button"
               className={`sidebar-menu-btn ${activeTab === 'blog-official-stats' ? 'active' : ''}`}
               onClick={() => setActiveTab('blog-official-stats')}
             >
-              <span>네이버 블로그 공식 통계</span>
-              <span className="sidebar-menu-tag">stat/today</span>
+              <span>통계 대시보드</span>
+              <span className="sidebar-menu-tag">그래프</span>
             </button>
+            <button
+              type="button"
+              className={`sidebar-menu-btn ${activeTab === 'blog-daily-detail' ? 'active' : ''}`}
+              onClick={() => setActiveTab('blog-daily-detail')}
+            >
+              <span>날짜별 상세</span>
+              <span className="sidebar-menu-tag">일별</span>
+            </button>
+          </div>
+          <div className="sidebar-group">
+            <div className="sidebar-cat-title">채널 · 트렌드 · 수집</div>
             <button
               type="button"
               className={`sidebar-menu-btn ${activeTab === 'ca-channel-stats' ? 'active' : ''}`}

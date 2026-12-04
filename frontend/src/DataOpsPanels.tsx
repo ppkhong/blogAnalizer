@@ -14,6 +14,29 @@ import {
   RefreshCw,
   TrendingUp,
 } from 'lucide-react';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+
+const CHART = {
+  cv: '#03c75a',
+  uv: '#6366f1',
+  muted: '#cbd5e1',
+  grid: '#e2e8f0',
+  blogs: ['#03c75a', '#6366f1', '#f59e0b', '#ec4899'],
+};
+
+const PANEL_MENUS = ['blog-official-stats', 'blog-daily-detail', 'ca-channel-stats', 'ca-trends', 'data-collection-center'];
+const BLOG_SWITCHER_MENUS = ['blog-official-stats', 'blog-daily-detail', 'ca-channel-stats', 'data-collection-center'];
 
 interface DataOpsPanelsProps {
   activeMenu: string;
@@ -41,6 +64,8 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
   // 1-0. 네이버 블로그 공식 통계 상태 (스냅샷 인덱스 + 15일 표 내 선택된 조회 날짜)
   const [selectedBlogStatIdx, setSelectedBlogStatIdx] = useState(0);
   const [selectedBlogViewDate, setSelectedBlogViewDate] = useState<string>('');
+  const [dashRange, setDashRange] = useState<number>(15);
+  const [compareMetric, setCompareMetric] = useState<'cv' | 'uv'>('cv');
 
   // 1-1. 내 채널 성과 상태
   const [selectedSnapshotIdx, setSelectedSnapshotIdx] = useState(0);
@@ -235,13 +260,11 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
     }
   };
 
-  const renderMyBlogsBar = () => {
+  const getBlogEntries = () => {
     const savedBlogs: any[] = analyticsData?.saved_blogs || [];
     const availChannels: string[] = analyticsData?.date_coverage?.available_channels || ['lifenknow', 'khnav0516'];
     const cookieStatusMap: Record<string, any> = analyticsData?.cookie_status || {};
-
-    // Merge savedBlogs with availChannels so all blogs appear
-    const blogEntries = availChannels.map((cid) => {
+    return availChannels.map((cid) => {
       const found = savedBlogs.find((b) => b.blog_id === cid);
       return {
         blog_id: cid,
@@ -252,79 +275,33 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
         updated_at: cookieStatusMap[cid]?.updated_at || null,
       };
     });
+  };
+
+  const renderMyBlogsBar = () => {
+    const blogEntries = getBlogEntries();
 
     return (
-      <div
-        className="card-box"
-        style={{
-          marginTop: '0.9rem',
-          padding: '0.85rem 1rem',
-          background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
-          border: '1px solid #cbd5e1',
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <strong style={{ fontSize: '0.88rem', color: '#0f172a' }}>
-              내 블로그 선택 ({blogEntries.length}개 등록됨 / 최대 3개+ 멀티 운영):
-            </strong>
+      <div className="blog-switcher">
+        <div className="blog-switcher-row">
+          <span className="blog-switcher-label">블로그</span>
+          <div className="blog-chip-group" role="group" aria-label="블로그 선택">
             {blogEntries.map((b) => {
               const isSelected = activeBlogId === b.blog_id;
               return (
                 <button
                   key={b.blog_id}
                   type="button"
+                  className={`blog-chip ${isSelected ? 'active' : ''}`}
+                  aria-pressed={isSelected}
                   onClick={() => handleSelectActiveBlog(b.blog_id)}
-                  style={{
-                    cursor: 'pointer',
-                    padding: '0.34rem 0.75rem',
-                    borderRadius: '999px',
-                    fontSize: '0.83rem',
-                    fontWeight: isSelected ? 700 : 500,
-                    border: isSelected ? '2px solid #1d4ed8' : '1px solid #cbd5e1',
-                    background: isSelected ? '#2563eb' : '#ffffff',
-                    color: isSelected ? '#ffffff' : '#1e293b',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.38rem',
-                  }}
-                  title={`${b.blog_title} — 클릭하면 해당 블로그의 통계 및 미수집 현황으로 즉시 전환합니다.`}
+                  title={`@${b.blog_id} · ${b.has_cookie ? '쿠키 연동됨' : '쿠키 미연동'}`}
                 >
-                  <span>
-                    {b.is_primary ? '★' : '•'} @{b.blog_id}
-                    {b.blog_title && b.blog_title !== b.blog_id ? ` (${b.blog_title.slice(0, 10)})` : ''}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '0.72rem',
-                      padding: '0.08rem 0.4rem',
-                      borderRadius: '999px',
-                      background: b.has_cookie
-                        ? isSelected
-                          ? 'rgba(255,255,255,0.22)'
-                          : '#dcfce7'
-                        : isSelected
-                          ? 'rgba(255,255,255,0.22)'
-                          : '#fef3c7',
-                      color: b.has_cookie
-                        ? isSelected
-                          ? '#ffffff'
-                          : '#15803d'
-                        : isSelected
-                          ? '#fde047'
-                          : '#b45309',
-                    }}
-                  >
-                    {b.has_cookie ? '🔑 쿠키연동' : '⚠️ 쿠키미연동'}
-                  </span>
+                  <span className={`status-dot ${b.has_cookie ? 'ok' : 'warn'}`} aria-hidden="true" />
+                  <span>{b.blog_title && b.blog_title !== b.blog_id ? b.blog_title : `@${b.blog_id}`}</span>
                   {blogEntries.length > 1 && (
                     <span
+                      className="blog-chip-remove"
                       onClick={(e) => handleDeleteBlog(b.blog_id, e)}
-                      style={{
-                        marginLeft: '0.15rem',
-                        color: isSelected ? '#fecaca' : '#dc2626',
-                        fontWeight: 700,
-                      }}
                       title="내 블로그 목록에서 제거"
                     >
                       ×
@@ -335,11 +312,12 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
             })}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+          <div className="blog-switcher-actions">
             <input
               type="text"
               className="text-input"
-              placeholder="3번째 블로그 ID 또는 주소 입력"
+              placeholder="블로그 ID 또는 주소"
+              aria-label="추가할 블로그 ID 또는 주소"
               value={newBlogInput}
               onChange={(e) => setNewBlogInput(e.target.value)}
               onKeyDown={(e) => {
@@ -348,15 +326,9 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
                   handleRegisterNewBlog();
                 }
               }}
-              style={{ width: '215px', padding: '0.34rem 0.6rem', fontSize: '0.82rem' }}
             />
-            <button
-              type="button"
-              className="primary-btn"
-              onClick={handleRegisterNewBlog}
-              style={{ padding: '0.35rem 0.75rem', fontSize: '0.82rem' }}
-            >
-              <Plus size={14} /> 내 블로그 추가
+            <button type="button" className="secondary-btn" onClick={handleRegisterNewBlog}>
+              <Plus size={14} /> 추가
             </button>
             <button
               type="button"
@@ -365,19 +337,13 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
                 setCookieTargetBlog(activeBlogId);
                 setShowCookieModal((prev) => !prev);
               }}
-              style={{ padding: '0.35rem 0.7rem', fontSize: '0.81rem' }}
             >
-              🔐 블로그별 쿠키 연동 {showCookieModal ? '닫기' : '열기'}
+              🔐 쿠키 연동 {showCookieModal ? '닫기' : ''}
             </button>
           </div>
         </div>
 
-        {blogActionMsg && (
-          <div style={{ marginTop: '0.5rem', fontSize: '0.82rem', fontWeight: 600, color: '#1d4ed8' }}>
-            {blogActionMsg}
-          </div>
-        )}
-
+        {blogActionMsg && <div className="blog-switcher-msg">{blogActionMsg}</div>}
         {/* 블로그별 네이버 로그인 쿠키 연동 패널 (토글) */}
         {showCookieModal && (
           <div
@@ -480,6 +446,47 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
     );
   };
 
+  const renderNoBlogStats = (latestDate: string) => {
+    const hasCookie = Boolean(analyticsData?.cookie_status?.[activeBlogId]?.has_cookie);
+    return (
+          <div className="card-box" style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <div>
+              <strong style={{ fontSize: '0.95rem', color: '#0f172a' }}>
+                📌 현재 선택한 블로그(<code>@{activeBlogId}</code>)의 네이버 블로그 공식 통계 스냅샷이 아직 수집되지 않았습니다.
+              </strong>
+              <p className="text-muted" style={{ margin: '0.35rem 0 0 0', fontSize: '0.85rem' }}>
+                {hasCookie
+                  ? `@${activeBlogId} 로그인 쿠키가 연동되어 있습니다. 우측 버튼을 누르면 최신 마감일(어제 D-1) 통계를 사람 속도로 즉시 수집합니다.`
+                  : `@${activeBlogId} 소유 네이버 계정의 로그인 쿠키가 아직 연동되지 않았습니다. 상단 '🔐 블로그별 쿠키 연동 열기'를 눌러 쿠키를 먼저 연동해 주세요.`}
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              {!hasCookie && (
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={() => {
+                    setCookieTargetBlog(activeBlogId);
+                    setShowCookieModal(true);
+                  }}
+                >
+                  🔐 @{activeBlogId} 쿠키 연동하기
+                </button>
+              )}
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={() =>
+                  jumpToCollectionCenterWithDate(latestDate, 'blog_stats')
+                }
+              >
+                <Play size={14} /> @{activeBlogId} 통계 수집하러 가기
+              </button>
+            </div>
+          </div>
+    );
+  };
+
   const toggleDateSelection = (dateStr: string) => {
     setSelectedDates((prev) =>
       prev.includes(dateStr) ? prev.filter((d) => d !== dateStr) : [...prev, dateStr].sort().reverse()
@@ -538,6 +545,7 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
   useEffect(() => {
     if (
       activeMenu === 'blog-official-stats' ||
+      activeMenu === 'blog-daily-detail' ||
       activeMenu === 'ca-channel-stats' ||
       activeMenu === 'ca-trends' ||
       activeMenu === 'data-collection-center'
@@ -549,24 +557,266 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeMenu]);
 
-  if (
-    activeMenu !== 'blog-official-stats' &&
-    activeMenu !== 'ca-channel-stats' &&
-    activeMenu !== 'ca-trends' &&
-    activeMenu !== 'data-collection-center'
-  ) {
+  if (!PANEL_MENUS.includes(activeMenu)) {
     return null;
+  }
+
+  const panelBody = (() => {
+
+  // =====================================================================
+  // 1-0. 통계 대시보드 (blog-official-stats) — 기간 추이 그래프 + 블로그 비교
+  // =====================================================================
+  if (activeMenu === 'blog-official-stats') {
+    const allSnaps: any[] = analyticsData?.blog_stats_snapshots || [];
+    const blogEntries = getBlogEntries();
+    const blogName = (bid: string) => {
+      const b = blogEntries.find((x) => x.blog_id === bid);
+      return b && b.blog_title !== bid ? b.blog_title : `@${bid}`;
+    };
+
+    // 블로그별 최신 스냅샷의 일별 시계열 (오래된 날짜 → 최신, 선택 기간만)
+    const seriesOf = (bid: string): any[] => {
+      const list = allSnaps
+        .filter((s) => s.blog_id === bid && (s.data?.daily_series || []).length > 0)
+        .sort((a, b) => String(b.target_date).localeCompare(String(a.target_date)));
+      const daily: any[] = list[0]?.data?.daily_series || [];
+      return [...daily].sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(-dashRange);
+    };
+
+    const series = seriesOf(activeBlogId);
+    const hasData = series.length > 0;
+    const trendData = series.map((d) => ({
+      date: d.date,
+      label: String(d.date).slice(5),
+      조회수: Number(d.cv || 0),
+      순방문자: Number(d.uv || 0),
+      체류분: Math.round(Number(d.avg_duration_sec || 0) / 6) / 10,
+    }));
+    const totalCv = trendData.reduce((a, d) => a + d.조회수, 0);
+    const totalUv = trendData.reduce((a, d) => a + d.순방문자, 0);
+    const avgDurSec = series.length
+      ? series.reduce((a, d) => a + Number(d.avg_duration_sec || 0), 0) / series.length
+      : 0;
+    const fmtMinSec = (sec: number) => `${Math.floor(sec / 60)}분 ${Math.round(sec % 60)}초`;
+
+    // 기간 내 상세 스냅샷의 기기·성별 합계
+    const rangeDates = new Set(series.map((d) => d.date));
+    const detailInRange = allSnaps.filter(
+      (s) => s.blog_id === activeBlogId && rangeDates.has(s.target_date) && s.data?.device_summary
+    );
+    const sum = (key: string, group: string) =>
+      detailInRange.reduce((a, s) => a + Number(s.data?.[group]?.[key] || 0), 0);
+    const mobile = sum('mobile_cv', 'device_summary');
+    const pc = sum('pc_cv', 'device_summary');
+    const female = sum('female_cv', 'gender_summary');
+    const male = sum('male_cv', 'gender_summary');
+    const pct = (a: number, b: number) => (a + b > 0 ? Math.round((a / (a + b)) * 1000) / 10 : 0);
+    const shareData = [
+      { name: '기기', A: pct(mobile, pc), B: pct(pc, mobile), aLabel: '모바일', bLabel: 'PC' },
+      { name: '성별', A: pct(female, male), B: pct(male, female), aLabel: '여성', bLabel: '남성' },
+    ];
+
+    // 블로그 비교: 날짜별로 블로그마다 선택 지표 값
+    const compareMetricKey = compareMetric === 'cv' ? 'cv' : 'uv';
+    const compareSeries = blogEntries.map((b) => ({ id: b.blog_id, rows: seriesOf(b.blog_id) }));
+    const compareDates = Array.from(
+      new Set(compareSeries.flatMap((c) => c.rows.map((r) => r.date)))
+    ).sort().slice(-dashRange);
+    const compareData = compareDates.map((date) => {
+      const row: any = { date, label: String(date).slice(5) };
+      compareSeries.forEach((c) => {
+        const hit = c.rows.find((r) => r.date === date);
+        if (hit) row[c.id] = Number(hit[compareMetricKey] || 0);
+      });
+      return row;
+    });
+
+    const goDetail = (date: string) => {
+      if (!date) return;
+      setSelectedBlogViewDate(date);
+      const snaps = allSnaps.filter((s) => s.blog_id === activeBlogId);
+      const idx = snaps.findIndex((s) => s.target_date === date);
+      if (idx >= 0) setSelectedBlogStatIdx(idx);
+      onNavigate?.('blog-daily-detail');
+    };
+    const onChartClick = (e: any) => goDetail(e?.activePayload?.[0]?.payload?.date);
+
+    return (
+      <section className="panel-card">
+        <div className="section-header-row">
+          <div>
+            <h2 className="section-title">
+              <BarChart3 size={20} /> 통계 대시보드
+            </h2>
+            <p className="section-desc">
+              최근 {dashRange}일 추이를 그래프로 봅니다. 그래프의 날짜를 누르면 그 날의 상세 통계로 이동합니다.
+            </p>
+          </div>
+          <div className="toolbar">
+            <div className="mode-switch" role="group" aria-label="조회 기간">
+              {[7, 15].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  className={`mode-btn ${dashRange === n ? 'active' : ''}`}
+                  onClick={() => setDashRange(n)}
+                >
+                  {n}일
+                </button>
+              ))}
+            </div>
+            <button type="button" className="secondary-btn" onClick={loadAnalytics} disabled={loading}>
+              <RefreshCw size={15} /> {loading ? '불러오는 중...' : '새로고침'}
+            </button>
+          </div>
+        </div>
+
+        {errorMsg && <div className="alert-banner danger" style={{ marginTop: '1rem' }}>{errorMsg}</div>}
+
+        {hasData ? (
+          <>
+            <div className="kpi-grid" style={{ marginTop: '1.25rem' }}>
+              <div className="kpi-card">
+                <span className="kpi-label">{dashRange}일 조회수</span>
+                <strong className="kpi-value">{totalCv.toLocaleString()}회</strong>
+                <span className="kpi-sub">{series[0]?.date} ~ {series[series.length - 1]?.date}</span>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">{dashRange}일 순방문자</span>
+                <strong className="kpi-value">{totalUv.toLocaleString()}명</strong>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">일 평균 조회수</span>
+                <strong className="kpi-value">{(Math.round((totalCv / series.length) * 10) / 10).toLocaleString()}회</strong>
+              </div>
+              <div className="kpi-card">
+                <span className="kpi-label">평균 체류시간</span>
+                <strong className="kpi-value">{fmtMinSec(avgDurSec)}</strong>
+              </div>
+            </div>
+
+            <div className="card-box chart-card" style={{ marginTop: '1.25rem' }}>
+              <h3 className="subsection-title">일별 조회수 · 순방문자</h3>
+              <ResponsiveContainer width="100%" height={280}>
+                <LineChart data={trendData} onClick={onChartClick} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={CHART.grid} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11 }} tickLine={false} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+                  <Tooltip labelFormatter={(_: any, p: any) => p?.[0]?.payload?.date || ''} />
+                  <Legend wrapperStyle={{ fontSize: 12 }} />
+                  <Line type="monotone" dataKey="순방문자" stroke={CHART.uv} strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} activeDot={{ r: 6, cursor: 'pointer' }} />
+                  <Line type="monotone" dataKey="조회수" stroke={CHART.cv} strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 6, cursor: 'pointer' }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="chart-grid">
+              <div className="card-box chart-card">
+                <h3 className="subsection-title">일별 평균 체류시간 (분)</h3>
+                <ResponsiveContainer width="100%" height={220}>
+                  <BarChart data={trendData} onClick={onChartClick} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={CHART.grid} />
+                    <XAxis dataKey="label" tick={{ fontSize: 11 }} tickLine={false} />
+                    <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+                    <Tooltip formatter={(v: any) => `${v}분`} labelFormatter={(_: any, p: any) => p?.[0]?.payload?.date || ''} />
+                    <Bar dataKey="체류분" name="평균 체류" fill={CHART.cv} radius={[3, 3, 0, 0]} cursor="pointer" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="card-box chart-card">
+                <h3 className="subsection-title">기기 · 성별 비중</h3>
+                {detailInRange.length > 0 ? (
+                  <>
+                    <ResponsiveContainer width="100%" height={180}>
+                      <BarChart data={shareData} layout="vertical" margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                        <XAxis type="number" domain={[0, 100]} unit="%" tick={{ fontSize: 11 }} />
+                        <YAxis type="category" dataKey="name" tick={{ fontSize: 12 }} width={40} />
+                        <Tooltip
+                          formatter={(v: any, key: any, item: any) => [`${v}%`, key === 'A' ? item.payload.aLabel : item.payload.bLabel]}
+                        />
+                        <Bar dataKey="A" stackId="s" fill={CHART.cv} />
+                        <Bar dataKey="B" stackId="s" fill={CHART.uv} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                    <p className="text-muted">
+                      모바일 {pct(mobile, pc)}% · PC {pct(pc, mobile)}% / 여성 {pct(female, male)}% · 남성 {pct(male, female)}%
+                      {' '}(상세 수집 {detailInRange.length}일 합계)
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-muted">이 기간에 상세 수집된 날짜가 없습니다.</p>
+                )}
+              </div>
+            </div>
+          </>
+        ) : (
+          renderNoBlogStats(analyticsData?.date_coverage?.latest_target_date || '')
+        )}
+
+        {blogEntries.length > 1 && (
+          <div className="card-box chart-card" style={{ marginTop: '1.25rem' }}>
+            <div className="section-header-row">
+              <h3 className="subsection-title" style={{ margin: 0 }}>블로그 비교</h3>
+              <div className="mode-switch" role="group" aria-label="비교 지표">
+                <button type="button" className={`mode-btn ${compareMetric === 'cv' ? 'active' : ''}`} onClick={() => setCompareMetric('cv')}>
+                  조회수
+                </button>
+                <button type="button" className={`mode-btn ${compareMetric === 'uv' ? 'active' : ''}`} onClick={() => setCompareMetric('uv')}>
+                  순방문자
+                </button>
+              </div>
+            </div>
+            <ResponsiveContainer width="100%" height={260}>
+              <LineChart data={compareData} margin={{ top: 12, right: 12, left: -12, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={CHART.grid} />
+                <XAxis dataKey="label" tick={{ fontSize: 11 }} tickLine={false} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+                <Tooltip labelFormatter={(_: any, p: any) => p?.[0]?.payload?.date || ''} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
+                {compareSeries.map((c, i) => (
+                  <Line
+                    key={c.id}
+                    type="monotone"
+                    dataKey={c.id}
+                    name={blogName(c.id)}
+                    stroke={CHART.blogs[i % CHART.blogs.length]}
+                    strokeWidth={c.id === activeBlogId ? 3 : 2}
+                    dot={{ r: 3 }}
+                    connectNulls
+                  />
+                ))}
+              </LineChart>
+            </ResponsiveContainer>
+            <div className="compare-summary">
+              {compareSeries.map((c, i) => {
+                const total = c.rows.reduce((a, r) => a + Number(r[compareMetricKey] || 0), 0);
+                return (
+                  <div key={c.id} className="compare-item">
+                    <span className="legend-swatch" style={{ background: CHART.blogs[i % CHART.blogs.length] }} />
+                    <strong>{blogName(c.id)}</strong>
+                    <span className="text-muted">
+                      {c.rows.length > 0
+                        ? `${dashRange}일 ${compareMetric === 'cv' ? '조회수' : '순방문자'} ${total.toLocaleString()}`
+                        : '수집 데이터 없음 (쿠키 연동 후 수집 필요)'}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
+    );
   }
 
   // =====================================================================
   // 1-0. 네이버 블로그 공식 통계 대시보드 (blog-official-stats)
   //      - 날짜별 자유 선택 네비게이션 바 + 15일 일별 표 클릭 시 해당 날짜로 즉시 전환
   // =====================================================================
-  if (activeMenu === 'blog-official-stats') {
+  if (activeMenu === 'blog-daily-detail') {
     const allSnapshots: any[] = analyticsData?.blog_stats_snapshots || [];
     const snapshots: any[] = allSnapshots.filter((s) => !activeBlogId || s.blog_id === activeBlogId);
     const currentSnap = snapshots[selectedBlogStatIdx]?.data || snapshots[0]?.data || null;
-    const hasCookieForBlog = Boolean(analyticsData?.cookie_status?.[activeBlogId]?.has_cookie);
     const dailySeries: any[] = currentSnap?.daily_series || [];
 
     // 사용자가 선택한 날짜(selectedBlogViewDate)가 있으면 그 날짜를 기준으로 조회
@@ -631,18 +881,16 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
       return `전일과 동일 (${prev.toLocaleString()}${unit})`;
     };
 
-    const maxDailyCv = Math.max(...dailySeries.map((d) => Number(d.cv || 0)), 1);
-    const maxHourlyCv = Math.max(...hourlySeries.map((h) => Math.max(Number(h.cv || 0), Number(h.cv_yesterday || 0))), 1);
 
     return (
       <section className="panel-card">
         <div className="section-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div>
             <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <BarChart3 size={20} /> 네이버 블로그 공식 통계 대시보드 (날짜별 상세 조회)
+              <Calendar size={20} /> 날짜별 상세 통계
             </h2>
             <p className="text-muted">
-              상단 날짜 버튼이나 아래 15일 일별 표에서 원하는 날짜를 클릭하면 해당 날짜의 조회수(CV), 순방문자수(UV), 평균 체류시간, 시간대별 추이, 게시물 순위 및 유입 검색어를 날짜별로 조회합니다.
+              날짜를 고르면 그 날의 조회수·방문자·체류시간, 시간대별 조회수, 게시물 순위, 유입 검색어를 봅니다. 기간 추이는 「통계 대시보드」에서 그래프로 봅니다.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -658,8 +906,6 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
             </button>
           </div>
         </div>
-
-        {renderMyBlogsBar()}
 
         {/* 날짜별 선택 & 이전/다음 날짜 네비게이션 바 */}
         {allSelectableDates.length > 0 && (
@@ -714,53 +960,7 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
                 </button>
               </div>
 
-              <div style={{ fontSize: '0.8rem', color: '#475569' }}>
-                <span className="pill-badge pass" style={{ marginRight: '0.4rem' }}>
-                  ● 파란색 날짜: 상세 스냅샷 보유 ({snapshots.length}일)
-                </span>
-                <span className="pill-badge">
-                  ○ 흰색 날짜: 15일 요약 보유 (클릭 시 조회 / 상세 재수집 가능)
-                </span>
-              </div>
-            </div>
-
-            {/* 날짜 알약(Pill) 빠른 전환 리스트 */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.38rem' }}>
-              {allSelectableDates.map((dStr) => {
-                const isSelected = dStr === activeDate;
-                const hasFullSnap = snapshots.some((s) => s.target_date === dStr);
-                return (
-                  <button
-                    key={dStr}
-                    type="button"
-                    onClick={() => handleSelectBlogDate(dStr)}
-                    style={{
-                      cursor: 'pointer',
-                      padding: '0.3rem 0.65rem',
-                      borderRadius: '999px',
-                      fontSize: '0.81rem',
-                      fontWeight: isSelected ? 700 : 500,
-                      border: isSelected
-                        ? '2px solid #1d4ed8'
-                        : hasFullSnap
-                          ? '1px solid #93c5fd'
-                          : '1px solid #cbd5e1',
-                      background: isSelected
-                        ? '#2563eb'
-                        : hasFullSnap
-                          ? '#eff6ff'
-                          : '#ffffff',
-                      color: isSelected
-                        ? '#ffffff'
-                        : hasFullSnap
-                          ? '#1e40af'
-                          : '#475569',
-                    }}
-                  >
-                    {dStr.slice(5)} {hasFullSnap ? '●' : ''}
-                  </button>
-                );
-              })}
+              <span className="text-muted">상세 수집 {snapshots.length}일 · ✅ 상세 / 📊 요약만</span>
             </div>
           </div>
         )}
@@ -855,114 +1055,34 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
               </div>
             )}
 
-            {/* 최근 15일 일별 CV/UV/체류시간 추이 (행 클릭 시 해당 날짜 선택!) & 시간대별(0~23시) 조회수 분포 */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '1.25rem', marginTop: '1.25rem' }}>
-              <div className="card-box">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                  <h3 className="subsection-title" style={{ margin: 0 }}>
-                    📅 일별 조회수(CV) · 순방문자(UV) · 체류시간 (행 클릭 시 날짜 전환)
-                  </h3>
-                  <span className="pill-badge">선택일: {activeDate}</span>
-                </div>
-                <div className="table-scroll-container" tabIndex={0} style={{ maxHeight: '380px', overflowY: 'auto' }}>
-                  <table className="data-table">
-                    <thead>
-                      <tr>
-                        <th>날짜 (클릭)</th>
-                        <th className="num-col">조회수 (CV)</th>
-                        <th className="num-col">순방문자 (UV)</th>
-                        <th className="num-col">방문횟수</th>
-                        <th className="num-col">평균 체류시간</th>
-                        <th>일별 추이 바</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {dailySeries.map((d: any) => {
-                        const pct = Math.round((Number(d.cv || 0) / maxDailyCv) * 100);
-                        const isRowActive = d.date === activeDate;
-                        const hasFull = snapshots.some((s) => s.target_date === d.date);
-                        return (
-                          <tr
-                            key={d.date}
-                            onClick={() => handleSelectBlogDate(d.date)}
-                            style={{
-                              cursor: 'pointer',
-                              background: isRowActive ? 'rgba(37, 99, 235, 0.12)' : undefined,
-                            }}
-                          >
-                            <td>
-                              <strong>{d.date}</strong>{' '}
-                              {hasFull && (
-                                <span className="pill-badge pass" style={{ fontSize: '0.7rem', padding: '0.1rem 0.35rem' }}>
-                                  상세
-                                </span>
-                              )}
-                            </td>
-                            <td className="num-col"><strong>{Number(d.cv || 0).toLocaleString()}</strong></td>
-                            <td className="num-col">{Number(d.uv || 0).toLocaleString()}</td>
-                            <td className="num-col">{Number(d.visit || 0).toLocaleString()}</td>
-                            <td className="num-col">{fmtDur(d.avg_duration_sec)}</td>
-                            <td style={{ minWidth: '110px' }}>
-                              <div style={{ background: '#e2e8f0', borderRadius: '999px', height: '10px', overflow: 'hidden' }}>
-                                <div style={{ width: `${pct}%`, background: isRowActive ? '#1d4ed8' : '#3b82f6', height: '100%' }} />
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="card-box">
-                <h3 className="subsection-title">
-                  ⏰ [{activeDate}] 시간대별(00시~23시) 조회수 분포 (당일 vs 전일)
-                </h3>
-                {hourlySeries.length > 0 ? (
-                  <div className="table-scroll-container" tabIndex={0} style={{ maxHeight: '380px', overflowY: 'auto' }}>
-                    <table className="data-table">
-                      <thead>
-                        <tr>
-                          <th>시간대</th>
-                          <th className="num-col">당일 조회수</th>
-                          <th className="num-col">전일 조회수</th>
-                          <th>시간대 비중 그래프</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {hourlySeries.map((h: any) => {
-                          const wCurr = Math.round((Number(h.cv || 0) / maxHourlyCv) * 100);
-                          const wYest = Math.round((Number(h.cv_yesterday || 0) / maxHourlyCv) * 100);
-                          return (
-                            <tr key={h.hour}>
-                              <td><strong>{h.hour}</strong></td>
-                              <td className="num-col"><strong>{h.cv}회</strong></td>
-                              <td className="num-col">{h.cv_yesterday}회</td>
-                              <td style={{ minWidth: '140px' }}>
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                                  <div style={{ background: '#e2e8f0', borderRadius: '999px', height: '7px', overflow: 'hidden' }} title={`당일 ${h.cv}회`}>
-                                    <div style={{ width: `${wCurr}%`, background: '#2563eb', height: '100%' }} />
-                                  </div>
-                                  <div style={{ background: '#f1f5f9', borderRadius: '999px', height: '5px', overflow: 'hidden' }} title={`전일 ${h.cv_yesterday}회`}>
-                                    <div style={{ width: `${wYest}%`, background: '#94a3b8', height: '100%' }} />
-                                  </div>
-                                </div>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : (
-                  <p className="text-muted">
-                    {detailSnap
-                      ? '해당 날짜는 당일 실시간 집계 중이거나 시간대별 데이터가 아직 생성되지 않았습니다. (어제 이전 날짜를 선택하면 00시~23시 전체 시간대 분포가 표시됩니다.)'
-                      : `${activeDate} 상세 스냅샷을 수집하면 00시~23시 시간대별 조회수 분포가 표시됩니다.`}
-                  </p>
-                )}
-              </div>
+            <div className="card-box" style={{ marginTop: '1.25rem' }}>
+              <h3 className="subsection-title">⏰ 시간대별 조회수 ({activeDate} vs 전일)</h3>
+              {hourlySeries.length > 0 ? (
+                <ResponsiveContainer width="100%" height={260}>
+                  <BarChart
+                    data={hourlySeries.map((h: any) => ({
+                      hour: String(h.hour).replace('시', ''),
+                      당일: Number(h.cv || 0),
+                      전일: Number(h.cv_yesterday || 0),
+                    }))}
+                    margin={{ top: 8, right: 8, left: -12, bottom: 0 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={CHART.grid} />
+                    <XAxis dataKey="hour" tick={{ fontSize: 11 }} tickLine={false} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+                    <Tooltip formatter={(v: any) => `${v}회`} labelFormatter={(l: any) => `${l}시`} />
+                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <Bar dataKey="당일" fill={CHART.cv} radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="전일" fill={CHART.muted} radius={[3, 3, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : (
+                <p className="text-muted">
+                  {detailSnap
+                    ? '시간대별 데이터가 아직 생성되지 않았습니다. 어제 이전 날짜를 고르면 00~23시 분포가 보입니다.'
+                    : `${activeDate} 상세 통계를 수집하면 시간대별 조회수가 보입니다.`}
+                </p>
+              )}
             </div>
 
             {/* 게시물 조회수 순위 & 유입 검색어 / 유입 도메인 */}
@@ -1123,44 +1243,7 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
             )}
           </>
         ) : (
-          <div className="card-box" style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
-            <div>
-              <strong style={{ fontSize: '0.95rem', color: '#0f172a' }}>
-                📌 현재 선택한 블로그(<code>@{activeBlogId}</code>)의 네이버 블로그 공식 통계 스냅샷이 아직 수집되지 않았습니다.
-              </strong>
-              <p className="text-muted" style={{ margin: '0.35rem 0 0 0', fontSize: '0.85rem' }}>
-                {hasCookieForBlog
-                  ? `@${activeBlogId} 로그인 쿠키가 연동되어 있습니다. 우측 버튼을 누르면 최신 마감일(어제 D-1) 통계를 사람 속도로 즉시 수집합니다.`
-                  : `@${activeBlogId} 소유 네이버 계정의 로그인 쿠키가 아직 연동되지 않았습니다. 상단 '🔐 블로그별 쿠키 연동 열기'를 눌러 쿠키를 먼저 연동해 주세요.`}
-              </p>
-            </div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              {!hasCookieForBlog && (
-                <button
-                  type="button"
-                  className="secondary-btn"
-                  onClick={() => {
-                    setCookieTargetBlog(activeBlogId);
-                    setShowCookieModal(true);
-                  }}
-                >
-                  🔐 @{activeBlogId} 쿠키 연동하기
-                </button>
-              )}
-              <button
-                type="button"
-                className="primary-btn"
-                onClick={() =>
-                  jumpToCollectionCenterWithDate(
-                    analyticsData?.date_coverage?.latest_target_date || '',
-                    'blog_stats'
-                  )
-                }
-              >
-                <Play size={14} /> @{activeBlogId} 통계 수집하러 가기
-              </button>
-            </div>
-          </div>
+          renderNoBlogStats(analyticsData?.date_coverage?.latest_target_date || '')
         )}
       </section>
     );
@@ -1226,8 +1309,6 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
             </button>
           </div>
         </div>
-
-        {renderMyBlogsBar()}
 
         {/* 수집된 날짜별 선택 바 */}
         {snapshots.length > 0 && (
@@ -1857,8 +1938,6 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
           </button>
         </div>
 
-        {renderMyBlogsBar()}
-
         {/* 3종 수집 데이터 현황 요약 KPI 카드 */}
         <div className="kpi-grid" style={{ marginTop: '1.25rem' }}>
           <div className="kpi-card highlight">
@@ -2320,4 +2399,12 @@ export function DataOpsPanels({ activeMenu, apiPost, onNavigate }: DataOpsPanels
   }
 
   return null;
+  })();
+
+  return (
+    <>
+      {BLOG_SWITCHER_MENUS.includes(activeMenu) && renderMyBlogsBar()}
+      {panelBody}
+    </>
+  );
 }
